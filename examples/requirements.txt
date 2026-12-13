@@ -1,0 +1,2 @@
+openai
+llama-cpp-python   # chỉ cần cho a05, a06
