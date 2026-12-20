@@ -14,7 +14,8 @@ for path in sorted((root / "content").glob("*.md")):
                     "official": meta["official"] == "yes",
                     "html": html.replace("<li>[ ] ", "<li>☐ ")})
 quiz = json.loads((root / "content/quiz.json").read_text(encoding="utf-8"))
+glossary = json.loads((root / "content/glossary.json").read_text(encoding="utf-8"))
+data = {"lessons": lessons, "quiz": quiz, "glossary": glossary}
 (root / "assets/data.js").write_text(
-    "window.DATA=" + json.dumps({"lessons": lessons, "quiz": quiz}, ensure_ascii=False) + ";\n",
-    encoding="utf-8")
-print(len(lessons), "bài,", len(quiz), "câu quiz")
+    "window.DATA=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
+print(len(lessons), "bài,", len(quiz), "câu quiz,", len(glossary), "thuật ngữ")

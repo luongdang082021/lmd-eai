@@ -1,0 +1,257 @@
+[
+[
+"AI (trí tuệ nhân tạo)",
+"Hệ thống máy tính làm các việc cần sự thông minh như hiểu ngôn ngữ, nhận diện ảnh.",
+0
+],
+[
+"Machine Learning",
+"Nhánh của AI học quy luật từ dữ liệu thay vì được viết luật bằng tay.",
+0
+],
+[
+"Deep Learning",
+"Machine learning dùng mạng nơ-ron nhiều lớp.",
+0
+],
+[
+"LLM",
+"Mô hình ngôn ngữ lớn, học từ lượng văn bản rất lớn để sinh văn bản.",
+0
+],
+[
+"Token",
+"Mẩu văn bản nhỏ mà mô hình xử lý; chi phí và giới hạn độ dài tính theo token.",
+0
+],
+[
+"Context window",
+"Số token tối đa mô hình xử lý trong một lượt, gồm cả prompt và câu trả lời.",
+0
+],
+[
+"Prompt",
+"Nội dung bạn gửi cho mô hình để yêu cầu nó làm việc.",
+1
+],
+[
+"System prompt",
+"Tin nhắn vai trò system, đặt vai trò và luật cho mô hình.",
+1
+],
+[
+"Temperature",
+"Tham số điều chỉnh độ ngẫu nhiên của đầu ra; thấp thì ổn định hơn.",
+1
+],
+[
+"Hallucination",
+"Mô hình đưa ra thông tin sai nhưng nghe rất chắc chắn.",
+0
+],
+[
+"API",
+"Cửa giao tiếp để chương trình này nhờ chương trình khác làm việc.",
+0
+],
+[
+"API key",
+"Chuỗi bí mật xác thực và tính phí cho tài khoản của bạn.",
+0
+],
+[
+"JSON",
+"Định dạng văn bản trao đổi dữ liệu, giống dict và list của Python.",
+0
+],
+[
+"SDK",
+"Thư viện đóng gói việc gọi API để bạn dùng như hàm thông thường.",
+1
+],
+[
+"Biến môi trường",
+"Giá trị cấu hình lưu ngoài code, thường dùng để cất API key.",
+0
+],
+[
+"Môi trường ảo (venv)",
+"Bộ thư viện Python riêng cho từng dự án.",
+0
+],
+[
+"Chain-of-thought",
+"Yêu cầu mô hình suy luận từng bước trước khi nêu đáp án.",
+1
+],
+[
+"Few-shot",
+"Kèm vài ví dụ mẫu vào prompt để mô hình bắt chước.",
+1
+],
+[
+"Function calling",
+"Mô hình đề xuất tên hàm và tham số; ứng dụng của bạn mới là nơi chạy hàm.",
+2
+],
+[
+"Tool (công cụ)",
+"Hàm hoặc dịch vụ mà mô hình/agent có thể yêu cầu gọi.",
+2
+],
+[
+"Moderation",
+"Bước kiểm tra nội dung có vi phạm quy định an toàn hay không.",
+2
+],
+[
+"Prompt injection",
+"Cố ý chèn chỉ dẫn để mô hình bỏ qua luật hoặc làm lộ dữ liệu.",
+2
+],
+[
+"Rate limit",
+"Giới hạn số yêu cầu hoặc token trong một khoảng thời gian (lỗi 429).",
+2
+],
+[
+"Retry / backoff",
+"Thử lại khi lỗi tạm thời, chờ lâu dần sau mỗi lần.",
+2
+],
+[
+"Open-weight",
+"Mô hình công bố trọng số để tải về chạy và tùy biến.",
+2
+],
+[
+"GGUF",
+"Định dạng file mô hình dùng để chạy trên máy với llama.cpp.",
+2
+],
+[
+"Quantization (lượng tử hóa)",
+"Giảm độ chính xác số trong mô hình để nhỏ và nhanh hơn, đổi lại có thể giảm chất lượng.",
+2
+],
+[
+"Embedding",
+"Danh sách số biểu diễn nghĩa của văn bản.",
+3
+],
+[
+"Vector",
+"Danh sách số; embedding là một vector nhiều chiều.",
+3
+],
+[
+"Cosine similarity / distance",
+"Đo độ giống qua góc giữa hai vector; distance = 1 - similarity, càng nhỏ càng giống.",
+3
+],
+[
+"Vector database",
+"Cơ sở dữ liệu lưu vector và tìm vector gần nhất nhanh.",
+3
+],
+[
+"Dimension (số chiều)",
+"Độ dài vector; phải khớp giữa model embedding và index.",
+3
+],
+[
+"Namespace",
+"Ngăn tách dữ liệu trong cùng một index (Pinecone).",
+3
+],
+[
+"Metadata",
+"Thông tin kèm theo vector dùng để lọc, như năm hay thể loại.",
+3
+],
+[
+"Upsert",
+"Thêm mới nếu chưa có, cập nhật nếu đã có.",
+3
+],
+[
+"Chunk",
+"Đoạn nhỏ của tài liệu sau khi chia để lưu và truy xuất.",
+4
+],
+[
+"Chunk overlap",
+"Phần chồng lấn giữa hai chunk liền kề để không mất ngữ cảnh.",
+4
+],
+[
+"RAG",
+"Truy xuất tài liệu liên quan rồi đưa vào prompt để mô hình trả lời dựa trên đó.",
+4
+],
+[
+"Retriever",
+"Thành phần tìm các chunk liên quan cho một câu hỏi.",
+4
+],
+[
+"LangChain",
+"Thư viện nối model, prompt, tool và retriever thành quy trình.",
+4
+],
+[
+"LCEL",
+"Cách nối các bước bằng toán tử |, ví dụ prompt | llm | parser.",
+4
+],
+[
+"BM25",
+"Thuật toán xếp hạng theo độ trùng từ khóa (sparse retrieval).",
+5
+],
+[
+"Faithfulness",
+"Mức độ câu trả lời được ngữ cảnh truy xuất chứng minh.",
+5
+],
+[
+"Context precision",
+"Mức độ tài liệu liên quan được xếp cao trong kết quả truy xuất.",
+5
+],
+[
+"Graph RAG",
+"RAG trên đồ thị tri thức gồm node và quan hệ.",
+5
+],
+[
+"Cypher",
+"Ngôn ngữ truy vấn của cơ sở dữ liệu đồ thị Neo4j.",
+5
+],
+[
+"Agent",
+"Hệ thống để mô hình tự chọn bước và công cụ tiếp theo.",
+5
+],
+[
+"ReAct",
+"Mẫu agent xen kẽ suy luận và hành động.",
+5
+],
+[
+"LangGraph",
+"Thư viện dựng agent dạng đồ thị gồm node, edge và state.",
+5
+],
+[
+"State / Node / Edge",
+"State là dữ liệu chung, node là bước xử lý, edge là đường nối giữa các bước.",
+5
+],
+[
+"Checkpointer (memory)",
+"Lưu trạng thái hội thoại theo thread_id để hỏi tiếp được.",
+5
+]
+]

@@ -1,27 +1,446 @@
 [
-["API","temperature=0 có tác dụng gì?",["Đầu ra ổn định hơn","Trả lời dài hơn","Đổi model","Giảm giá token"],0,"Giảm ngẫu nhiên, dù không đảm bảo giống hệt tuyệt đối."],
-["API","Kỹ thuật nào giúp model giải toán từng bước?",["Zero-shot","Chain-of-thought","max_tokens=1","Tăng n"],1,"Yêu cầu các bước trung gian trước đáp án."],
-["Function calling","Ai thực thi hàm trong function calling?",["Model","Ứng dụng của bạn","OpenAI Moderation","Vector database"],1,"Model chỉ đề xuất tên hàm và tham số."],
-["Function calling","Trích dữ liệu có cấu trúc từ email, nên dùng?",["Temperature cao","Function calling với schema","Tăng n","Bỏ ví dụ"],1,"Schema quy định trường và kiểu."],
-["Safety","Cách nào KHÔNG an toàn?",["Moderation API","Human-in-the-loop","Commit API key lên repo public","Giới hạn input"],2,"Key lộ phải thu hồi ngay."],
-["Safety","Nơi nên kiểm tra quyền xem dữ liệu?",["Trong prompt","Ở backend","Ở trình duyệt","Trong temperature"],1,"Prompt không phải ranh giới bảo mật."],
-["Production","Gặp lỗi rate limit nên làm gì?",["Retry ngay liên tục","Exponential backoff","Đổi API key của người khác","Bỏ qua"],1,"Chờ tăng dần, có giới hạn số lần."],
-["Llama 3","Lỗi KeyError khi lấy text từ response, kiểm tra gì?",["temperature","Cấu trúc và khóa của response","max_tokens","Dung lượng ổ đĩa"],1,"Completion và chat có khóa khác nhau."],
-["Llama 3","Ưu điểm của model tự host?",["Bắt buộc dùng cloud của một hãng","Dữ liệu có thể ở lại hạ tầng của bạn","Không cần phần cứng","Luôn chính xác hơn"],1,"Kiểm soát dữ liệu và tùy biến."],
-["Hugging Face","Lưu model đã fine-tune bằng?",["model.save_model()","model.save_pretrained()","pipeline.save_disk()","torch.push()"],1,"Nạp lại bằng from_pretrained."],
-["Embeddings","Cosine distance nhỏ nghĩa là?",["Ít liên quan","Rất giống nhau","Lỗi","Câu dài hơn"],1,"0 là cùng hướng."],
-["Embeddings","Lợi ích của embedding trong gợi ý?",["Nắm được tương đồng ngữ nghĩa","Sắp theo ngày","Bỏ qua input","Giảm ngẫu nhiên"],0,"Khác từ vẫn có thể gần nghĩa."],
-["Vector DB","Chroma: thêm nếu chưa có, cập nhật nếu có?",["add","upsert","peek","get"],1,"upsert = update + insert."],
-["Vector DB","Yếu tố quan trọng nhất khi đặt dimension?",["Giá lưu trữ","Khớp đầu ra model embedding","Tên index","Region"],1,"Lệch kích thước thì upsert/query lỗi."],
-["Vector DB","Lấy 3 bản ghi gần nhất trong Pinecone?",["update","delete","query","describe"],2,"index.query(top_k=3)."],
-["LangChain","Chain dùng để làm gì?",["Mã hóa dữ liệu","Nối tuần tự các bước","Quản lý API key","Lưu lịch sử"],1,"Ví dụ prompt | llm | parser."],
-["LangChain","Tham số đúng của PromptTemplate?",["input_vars","variables","input_variables","inputs_list"],2,"input_variables là danh sách tên biến."],
-["RAG","Splitter nào thử nhiều separator lần lượt?",["Character","RecursiveCharacter","CSVLoader","BM25"],1,"Lùi dần về đơn vị nhỏ hơn."],
-["RAG","BM25 xếp hạng chủ yếu theo?",["Từ khóa trùng khớp","Vector ngữ nghĩa","Ngày tạo","Ngẫu nhiên"],0,"Đây là sparse retrieval."],
-["RAG","Faithfulness đo điều gì?",["Độ trễ","Câu trả lời có dựa trên ngữ cảnh","Chi phí","Kích thước chunk"],1,"Mỗi khẳng định cần được ngữ cảnh chứng minh."],
-["RAG","Khi nối LLM với Neo4j để sinh Cypher, nên?",["Cấp quyền admin","Dùng tài khoản chỉ đọc","Tắt log","Bỏ schema"],1,"Truy vấn do LLM sinh có thể gây hại."],
-["Agent","Khi nào chọn Agent thay vì Chain?",["Thứ tự luôn cố định","Bước tiếp theo phụ thuộc đầu vào","Phân loại đơn giản","Suy luận một lượt"],1,"Agent quyết định lúc chạy."],
-["Agent","Thành phần nào tích hợp API thời tiết?",["Memory","Tool","Parser","Splitter"],1,"Agent quyết định khi nào gọi tool."],
-["Agent","LangGraph kẹt ở một node, kiểm tra gì?",["Cỡ model","Edge và điều kiện lặp","Màu sơ đồ","Tên repo"],1,"Cần đường thoát tới END."],
-["Agent","Để chatbot nhớ hội thoại trong LangGraph cần?",["checkpointer và thread_id","temperature","BM25","save_pretrained"],0,"Cùng thread_id dùng chung lịch sử."]
+[
+"Nền tảng",
+"LLM thực chất làm gì ở mức cơ bản nhất?",
+[
+"Dự đoán phần văn bản tiếp theo",
+"Tự tìm thông tin trên internet",
+"Tự chạy mọi đoạn code",
+"Lưu trữ dữ liệu của bạn"
+],
+0,
+"Mọi khả năng khác đều được tạo ra từ việc dự đoán và sinh văn bản."
+],
+[
+"Nền tảng",
+"Hallucination (bịa thông tin) là gì?",
+[
+"Mô hình trả lời sai nhưng nghe rất chắc chắn",
+"Mô hình từ chối trả lời",
+"Mô hình chạy chậm",
+"Mô hình hết token"
+],
+0,
+"Mô hình sinh văn bản hợp lý chứ không tra cứu sự thật."
+],
+[
+"Nền tảng",
+"Nơi nên cất API key?",
+[
+"Biến môi trường",
+"Trực tiếp trong code",
+"README công khai",
+"Tin nhắn nhóm"
+],
+0,
+"Key trong code dễ bị commit và lộ; lộ thì phải thu hồi ngay."
+],
+[
+"Nền tảng",
+"Mã HTTP 401 thường nghĩa là?",
+[
+"Xác thực thất bại, ví dụ key sai",
+"Quá nhiều yêu cầu",
+"Máy chủ lỗi",
+"Thành công"
+],
+0,
+"Kiểm tra lại key, khoảng trắng thừa hoặc key đã bị thu hồi."
+],
+[
+"Nền tảng",
+"Mã HTTP 429 thường nghĩa là?",
+[
+"Gọi quá nhanh hoặc hết hạn mức",
+"Sai tên model",
+"Key sai",
+"Dữ liệu bị mã hóa"
+],
+0,
+"Chờ rồi thử lại; nếu liên tục hãy kiểm tra credit và hạn mức."
+],
+[
+"Nền tảng",
+"Token là gì?",
+[
+"Mẩu văn bản nhỏ mô hình xử lý",
+"Mật khẩu đăng nhập",
+"Một câu hoàn chỉnh",
+"Một file mô hình"
+],
+0,
+"Chi phí và giới hạn độ dài đều tính theo token."
+],
+[
+"Nền tảng",
+"Vì sao chatbot 'nhớ' được hội thoại?",
+[
+"Ứng dụng gửi lại lịch sử messages mỗi lượt",
+"Mô hình tự lưu vĩnh viễn",
+"Do temperature bằng 0",
+"Do dùng JSON"
+],
+0,
+"Mô hình không tự nhớ các lượt trước nếu bạn không gửi lại."
+],
+[
+"Nền tảng",
+"Môi trường ảo (venv) dùng để?",
+[
+"Mỗi dự án có bộ thư viện riêng",
+"Tăng tốc CPU",
+"Mã hóa API key",
+"Chạy Python nhanh hơn"
+],
+0,
+"Tránh xung đột phiên bản thư viện giữa các dự án."
+],
+[
+"Nền tảng",
+"Quan hệ nào đúng?",
+[
+"Machine Learning là một nhánh của AI",
+"AI là một nhánh của LLM",
+"LLM rộng hơn AI",
+"Deep Learning không liên quan ML"
+],
+0,
+"AI ⊃ Machine Learning ⊃ Deep Learning ⊃ LLM."
+],
+[
+"Nền tảng",
+"RAG ra đời để giải quyết vấn đề nào?",
+[
+"Đưa dữ liệu riêng hoặc mới vào câu trả lời mà không huấn luyện lại",
+"Tăng tốc độ GPU",
+"Nén model",
+"Tạo API key"
+],
+0,
+"RAG truy xuất tài liệu liên quan rồi đưa vào prompt."
+],
+[
+"Nền tảng",
+"Cosine similarity gần 1 nghĩa là?",
+[
+"Hai vector gần cùng hướng, rất giống",
+"Không liên quan",
+"Ngược nghĩa",
+"Lỗi tính toán"
+],
+0,
+"Distance = 1 - similarity nên khi đó distance gần 0."
+],
+[
+"Nền tảng",
+"Khi gặp traceback, nên đọc phần nào trước?",
+[
+"Dòng cuối cùng",
+"Dòng đầu tiên",
+"Không cần đọc",
+"Chỉ đọc tên file"
+],
+0,
+"Dòng cuối nêu loại lỗi và chi tiết."
+],
+[
+"API",
+"temperature=0 có tác dụng gì?",
+[
+"Đầu ra ổn định hơn",
+"Trả lời dài hơn",
+"Đổi model",
+"Giảm giá token"
+],
+0,
+"Giảm ngẫu nhiên, dù không đảm bảo giống hệt tuyệt đối."
+],
+[
+"API",
+"Kỹ thuật nào giúp model giải toán từng bước?",
+[
+"Zero-shot",
+"Chain-of-thought",
+"max_tokens=1",
+"Tăng n"
+],
+1,
+"Yêu cầu các bước trung gian trước đáp án."
+],
+[
+"Function calling",
+"Ai thực thi hàm trong function calling?",
+[
+"Model",
+"Ứng dụng của bạn",
+"OpenAI Moderation",
+"Vector database"
+],
+1,
+"Model chỉ đề xuất tên hàm và tham số."
+],
+[
+"Function calling",
+"Trích dữ liệu có cấu trúc từ email, nên dùng?",
+[
+"Temperature cao",
+"Function calling với schema",
+"Tăng n",
+"Bỏ ví dụ"
+],
+1,
+"Schema quy định trường và kiểu."
+],
+[
+"Safety",
+"Cách nào KHÔNG an toàn?",
+[
+"Moderation API",
+"Human-in-the-loop",
+"Commit API key lên repo public",
+"Giới hạn input"
+],
+2,
+"Key lộ phải thu hồi ngay."
+],
+[
+"Safety",
+"Nơi nên kiểm tra quyền xem dữ liệu?",
+[
+"Trong prompt",
+"Ở backend",
+"Ở trình duyệt",
+"Trong temperature"
+],
+1,
+"Prompt không phải ranh giới bảo mật."
+],
+[
+"Production",
+"Gặp lỗi rate limit nên làm gì?",
+[
+"Retry ngay liên tục",
+"Exponential backoff",
+"Đổi API key của người khác",
+"Bỏ qua"
+],
+1,
+"Chờ tăng dần, có giới hạn số lần."
+],
+[
+"Llama 3",
+"Lỗi KeyError khi lấy text từ response, kiểm tra gì?",
+[
+"temperature",
+"Cấu trúc và khóa của response",
+"max_tokens",
+"Dung lượng ổ đĩa"
+],
+1,
+"Completion và chat có khóa khác nhau."
+],
+[
+"Llama 3",
+"Ưu điểm của model tự host?",
+[
+"Bắt buộc dùng cloud của một hãng",
+"Dữ liệu có thể ở lại hạ tầng của bạn",
+"Không cần phần cứng",
+"Luôn chính xác hơn"
+],
+1,
+"Kiểm soát dữ liệu và tùy biến."
+],
+[
+"Hugging Face",
+"Lưu model đã fine-tune bằng?",
+[
+"model.save_model()",
+"model.save_pretrained()",
+"pipeline.save_disk()",
+"torch.push()"
+],
+1,
+"Nạp lại bằng from_pretrained."
+],
+[
+"Embeddings",
+"Cosine distance nhỏ nghĩa là?",
+[
+"Ít liên quan",
+"Rất giống nhau",
+"Lỗi",
+"Câu dài hơn"
+],
+1,
+"0 là cùng hướng."
+],
+[
+"Embeddings",
+"Lợi ích của embedding trong gợi ý?",
+[
+"Nắm được tương đồng ngữ nghĩa",
+"Sắp theo ngày",
+"Bỏ qua input",
+"Giảm ngẫu nhiên"
+],
+0,
+"Khác từ vẫn có thể gần nghĩa."
+],
+[
+"Vector DB",
+"Chroma: thêm nếu chưa có, cập nhật nếu có?",
+[
+"add",
+"upsert",
+"peek",
+"get"
+],
+1,
+"upsert = update + insert."
+],
+[
+"Vector DB",
+"Yếu tố quan trọng nhất khi đặt dimension?",
+[
+"Giá lưu trữ",
+"Khớp đầu ra model embedding",
+"Tên index",
+"Region"
+],
+1,
+"Lệch kích thước thì upsert/query lỗi."
+],
+[
+"Vector DB",
+"Lấy 3 bản ghi gần nhất trong Pinecone?",
+[
+"update",
+"delete",
+"query",
+"describe"
+],
+2,
+"index.query(top_k=3)."
+],
+[
+"LangChain",
+"Chain dùng để làm gì?",
+[
+"Mã hóa dữ liệu",
+"Nối tuần tự các bước",
+"Quản lý API key",
+"Lưu lịch sử"
+],
+1,
+"Ví dụ prompt | llm | parser."
+],
+[
+"LangChain",
+"Tham số đúng của PromptTemplate?",
+[
+"input_vars",
+"variables",
+"input_variables",
+"inputs_list"
+],
+2,
+"input_variables là danh sách tên biến."
+],
+[
+"RAG",
+"Splitter nào thử nhiều separator lần lượt?",
+[
+"Character",
+"RecursiveCharacter",
+"CSVLoader",
+"BM25"
+],
+1,
+"Lùi dần về đơn vị nhỏ hơn."
+],
+[
+"RAG",
+"BM25 xếp hạng chủ yếu theo?",
+[
+"Từ khóa trùng khớp",
+"Vector ngữ nghĩa",
+"Ngày tạo",
+"Ngẫu nhiên"
+],
+0,
+"Đây là sparse retrieval."
+],
+[
+"RAG",
+"Faithfulness đo điều gì?",
+[
+"Độ trễ",
+"Câu trả lời có dựa trên ngữ cảnh",
+"Chi phí",
+"Kích thước chunk"
+],
+1,
+"Mỗi khẳng định cần được ngữ cảnh chứng minh."
+],
+[
+"RAG",
+"Khi nối LLM với Neo4j để sinh Cypher, nên?",
+[
+"Cấp quyền admin",
+"Dùng tài khoản chỉ đọc",
+"Tắt log",
+"Bỏ schema"
+],
+1,
+"Truy vấn do LLM sinh có thể gây hại."
+],
+[
+"Agent",
+"Khi nào chọn Agent thay vì Chain?",
+[
+"Thứ tự luôn cố định",
+"Bước tiếp theo phụ thuộc đầu vào",
+"Phân loại đơn giản",
+"Suy luận một lượt"
+],
+1,
+"Agent quyết định lúc chạy."
+],
+[
+"Agent",
+"Thành phần nào tích hợp API thời tiết?",
+[
+"Memory",
+"Tool",
+"Parser",
+"Splitter"
+],
+1,
+"Agent quyết định khi nào gọi tool."
+],
+[
+"Agent",
+"LangGraph kẹt ở một node, kiểm tra gì?",
+[
+"Cỡ model",
+"Edge và điều kiện lặp",
+"Màu sơ đồ",
+"Tên repo"
+],
+1,
+"Cần đường thoát tới END."
+],
+[
+"Agent",
+"Để chatbot nhớ hội thoại trong LangGraph cần?",
+[
+"checkpointer và thread_id",
+"temperature",
+"BM25",
+"save_pretrained"
+],
+0,
+"Cùng thread_id dùng chung lịch sử."
+]
 ]

@@ -28,3 +28,4 @@ button,select{font:inherit;cursor:pointer;background:var(--card);color:var(--tex
 .opt.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
 .opt.bad{border-color:var(--bad);color:var(--bad)}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:32px}
+input[type=search]{font:inherit;width:100%;box-sizing:border-box;margin:8px 0 12px;padding:8px 12px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px}

@@ -72,3 +72,48 @@ def test_generated_data_is_up_to_date():
     subprocess.run([sys.executable, str(ROOT / "build.py")], check=True, capture_output=True)
     after = data_js.read_text(encoding="utf-8")
     assert after == before, "Chạy python build.py rồi commit assets/data.js"
+
+
+def test_glossary_is_well_formed():
+    import json
+
+    items = json.loads((ROOT / "content/glossary.json").read_text(encoding="utf-8"))
+    names = [i[0] for i in items]
+    assert len(names) == len(set(names))
+    assert all(len(i) == 3 and i[1].strip() and 0 <= i[2] <= 5 for i in items)
+
+
+def test_lesson_links_resolve():
+    import re
+
+    ids = {p.stem for p in ROOT.glob("content/*.md")}
+    for md in ROOT.glob("content/*.md"):
+        text = md.read_text(encoding="utf-8")
+        for target in re.findall(r"\(#/lesson/([^)]+)\)", text):
+            assert target in ids, f"{md.name}: bài không tồn tại {target}"
+        for target in re.findall(r"\((examples/[^)]+)\)", text):
+            assert (ROOT / target).exists(), f"{md.name}: thiếu file {target}"
+
+
+def test_week0_examples_run_offline():
+    import subprocess
+
+    scripts = ["w0_01_python_basics", "w0_01b_python_solutions", "w0_02_json_and_requests",
+               "w0_03_mini_chatbot --demo", "w0_04_cosine", "w0_05_tokens"]
+    for script in scripts:
+        name, *args = script.split()
+        result = subprocess.run([sys.executable, "-I", f"examples/{name}.py", *args],
+                                cwd=ROOT, capture_output=True, text=True, timeout=60)
+        assert result.returncode == 0, f"{name}: {result.stderr}"
+
+
+def test_week0_cosine_and_chatbot_behave():
+    import w0_03_mini_chatbot as bot
+    import w0_04_cosine as cos
+
+    assert abs(cos.cosine_similarity((1, 0), (1, 0)) - 1) < 1e-9
+    assert abs(cos.cosine_similarity((1, 0), (0, 1))) < 1e-9
+    assert cos.nearest("phở")[0][1] == "bún"
+    assert cos.nearest("laptop")[0][1] == "máy tính"
+    assert "token" in bot.reply("token là gì").lower()
+    assert "chưa biết" in bot.reply("thời tiết")

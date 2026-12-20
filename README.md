@@ -4,7 +4,7 @@
 
 Trang web: https://luongdang082021.github.io/fpt-ai-112026/
 
-Sổ tay học khóa AI Application Engineer: lộ trình 5 tuần, 15 bài học, code mẫu cho 6 assignment, quiz và câu hỏi Mock Interview.
+Sổ tay học khóa AI Application Engineer: Tuần 0 cho người mới hoàn toàn (10 bài nền tảng), lộ trình 5 tuần, 25 bài học, code mẫu cho 6 assignment, từ điển 51 thuật ngữ, 37 câu quiz và câu hỏi Mock Interview.
 
 ## Xem trang web
 Clone repo rồi mở `index.html` bằng trình duyệt, hoặc:
@@ -12,7 +12,7 @@ Clone repo rồi mở `index.html` bằng trình duyệt, hoặc:
     python -m http.server 8000     # http://localhost:8000
 
 ## Cấu trúc
-- `content/` - bài học (Markdown) và `quiz.json`
+- `content/` - bài học (Markdown), `quiz.json` và `glossary.json` (từ điển)
 - `assets/` - giao diện; `data.js` được sinh tự động
 - `examples/` - code mẫu Assignment 01-06
 - `build.py` - sau khi sửa `content/`: `pip install markdown && python build.py`
@@ -27,3 +27,6 @@ Workflow `.github/workflows/ci-cd.yml`:
 - Push vào `main` và test đạt: tự triển khai lên GitHub Pages.
 
 Chạy kiểm tra ở máy: `pip install -r requirements-dev.txt && ruff check . && pytest`
+
+## Dành cho người mới hoàn toàn
+Bắt đầu từ bài **Bắt đầu từ đây** (Tuần 0). Các ví dụ `examples/w0_01` đến `w0_05` chạy được mà không cần API key; chỉ `w0_06_first_call.py` cần `OPENAI_API_KEY`. Nội dung Tuần 0 và từ điển là phần tự biên soạn, không thuộc lịch chính thức của khóa.

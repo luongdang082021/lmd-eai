@@ -1,4 +1,4 @@
-const {lessons, quiz} = window.DATA;
+const {lessons, quiz, glossary} = window.DATA;
 const app = document.getElementById("app");
 const store = {
   get() { try { return JSON.parse(localStorage.getItem("done")) || []; } catch { return []; } },
@@ -7,6 +7,7 @@ const store = {
 let done = store.get();
 
 const WEEKS = {
+  0: "Nền tảng cho người mới (tự biên soạn)",
   1: "Python & OpenAI API",
   2: "OpenAI API nâng cao & Llama 3",
   3: "Embeddings & Vector Database",
@@ -30,8 +31,9 @@ function lessonRow(l) {
 function home() {
   const count = lessons.filter(l => done.includes(l.id)).length;
   app.innerHTML = `<h1>Lộ trình AI Application Engineer</h1>
-    <p class="mute">Tuần 1-2 theo lịch khóa học. Tuần 3-5 và các bài gắn nhãn "Tự đề xuất" / "Ôn tập bổ sung" được biên soạn thêm, không phải lịch chính thức.</p>
+    <p class="mute">Tuần 1-2 theo lịch khóa học. Tuần 0 (nền tảng cho người mới), tuần 3-5 và các bài gắn nhãn "Tự đề xuất" / "Ôn tập bổ sung" được biên soạn thêm, không phải lịch chính thức.</p>
     <progress max="${lessons.length}" value="${count}"></progress><p class="mute">Đã học ${count}/${lessons.length} bài</p>
+    <div class="card"><b>Mới hoàn toàn?</b> Bắt đầu với <a href="#/lesson/00-start-here">bản đồ học AI từ con số 0</a>, rồi làm lần lượt các bài Tuần 0. Gặp từ lạ thì tra <a href="#/glossary">Từ điển thuật ngữ</a>.</div>
     <div class="card"><b>Trước khi bắt đầu: Pre-Assessment (iMocha)</b><br>Đánh giá AI Awareness, mức sẵn sàng phát triển ứng dụng LLM, Coding, tiếng Anh và SDLC để tìm lỗ hổng kiến thức.</div>
     ${Object.entries(WEEKS).map(([w, name]) =>
       `<h2>Tuần ${w}: ${name}</h2>${lessons.filter(l => l.week == w).map(lessonRow).join("")}`).join("")}`;
@@ -57,6 +59,25 @@ function assignments() {
   app.innerHTML = `<h1>Assignment</h1><p class="mute">Tên bài theo lịch khóa. Yêu cầu chi tiết và code mẫu là gợi ý tự soạn; hãy đối chiếu đề chính thức trước khi nộp.</p>` +
     ASSIGNMENTS.map(([n, title, file, desc, l]) => `<div class="card"><b>Assignment ${n}: ${title}</b><br>${desc}<br>
       Code mẫu: <a href="examples/${file}">examples/${file}</a> · <a href="#/lesson/${l}">Bài liên quan</a></div>`).join("");
+}
+
+function glossaryPage(term = "") {
+  const q = term.trim().toLowerCase();
+  const items = glossary.filter(([name, text]) => !q || (name + " " + text).toLowerCase().includes(q));
+  app.innerHTML = `<h1>Từ điển thuật ngữ</h1>
+    <p class="mute">${glossary.length} thuật ngữ; số tuần ghi bên phải là nơi bắt đầu dùng. Nội dung tự biên soạn.</p>
+    <input id="gsearch" type="search" placeholder="Tìm thuật ngữ..." value="${term.replace(/"/g, "&quot;")}" aria-label="Tìm thuật ngữ">
+    <div id="glist">${items.map(([name, text, week]) =>
+      `<div class="card"><b>${name}</b> <span class="tag">Tuần ${week}</span><br>${text}</div>`).join("") ||
+      '<p class="mute">Không tìm thấy.</p>'}</div>`;
+  const input = document.getElementById("gsearch");
+  input.oninput = () => {
+    const keep = input.value;
+    const list = glossary.filter(([n, t]) => (n + " " + t).toLowerCase().includes(keep.trim().toLowerCase()));
+    document.getElementById("glist").innerHTML = list.map(([n, t, w]) =>
+      `<div class="card"><b>${n}</b> <span class="tag">Tuần ${w}</span><br>${t}</div>`).join("") ||
+      '<p class="mute">Không tìm thấy.</p>';
+  };
 }
 
 function quizPage(topic = "") {
@@ -98,6 +119,7 @@ function route() {
   if (page === "lesson") lesson(id);
   else if (page === "assignments") assignments();
   else if (page === "quiz") quizPage();
+  else if (page === "glossary") glossaryPage();
   else home();
   window.scrollTo(0, 0);
 }
