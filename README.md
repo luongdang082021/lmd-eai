@@ -4,7 +4,7 @@
 
 Trang web: https://luongdang082021.github.io/fpt-ai-112026/
 
-Sổ tay học khóa AI Application Engineer: Tuần 0 cho người mới hoàn toàn (10 bài nền tảng), lộ trình 5 tuần, 30 bài học chiều sâu (mỗi bài có mục tiêu đo được, lỗi thực tế, vận hành, lab có tiêu chí đạt, câu hỏi phỏng vấn), 13 lab chạy offline, code mẫu cho 6 assignment, dự án tổng hợp, từ điển 79 thuật ngữ, 71 câu quiz và Mock Interview.
+Sổ tay học khóa AI Application Engineer: Tuần 0 cho người mới hoàn toàn (13 bài nền tảng), lộ trình 5 tuần, 40 bài học chiều sâu (gồm Transformer, huấn luyện, đa phương thức, AI có trách nhiệm, triển khai, MCP, use case và ROI) (mỗi bài có mục tiêu đo được, lỗi thực tế, vận hành, lab có tiêu chí đạt, câu hỏi phỏng vấn), 17 lab chạy offline, code mẫu cho 6 assignment, dự án tổng hợp, từ điển 110 thuật ngữ, 99 câu quiz và Mock Interview.
 
 ## Xem trang web
 Clone repo rồi mở `index.html` bằng trình duyệt, hoặc:

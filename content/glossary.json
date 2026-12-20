@@ -393,5 +393,160 @@
   "LoRA",
   "Tinh chỉnh bằng cách huấn luyện ma trận hạng thấp nhỏ gắn vào model đóng băng.",
   2
+ ],
+ [
+  "Học có giám sát",
+  "Học từ dữ liệu có nhãn đúng để dự đoán nhãn/giá trị cho dữ liệu mới.",
+  0
+ ],
+ [
+  "Học không giám sát",
+  "Tìm cấu trúc ẩn trong dữ liệu không có nhãn, như gom nhóm.",
+  0
+ ],
+ [
+  "Overfitting",
+  "Mô hình học thuộc nhiễu của dữ liệu huấn luyện nên kém trên dữ liệu mới.",
+  0
+ ],
+ [
+  "Confusion matrix",
+  "Bảng đếm đúng/sai dương và âm để tính precision, recall.",
+  0
+ ],
+ [
+  "Precision",
+  "Trong các ca hệ thống báo dương tính, tỷ lệ đúng.",
+  0
+ ],
+ [
+  "Recall",
+  "Trong các ca dương tính thật, tỷ lệ hệ thống bắt được.",
+  0
+ ],
+ [
+  "Gradient descent",
+  "Phương pháp nhích trọng số theo hướng làm sai số giảm để huấn luyện mô hình.",
+  0
+ ],
+ [
+  "Baseline",
+  "Giải pháp đơn giản dùng làm mốc so sánh trước khi dùng giải pháp phức tạp.",
+  0
+ ],
+ [
+  "Attention",
+  "Cơ chế cho mỗi token chọn nhìn vào token nào và gom thông tin theo trọng số.",
+  1
+ ],
+ [
+  "Transformer",
+  "Kiến trúc mạng dựa trên attention, nền của hầu hết LLM hiện nay.",
+  1
+ ],
+ [
+  "Mặt nạ nhân quả",
+  "Ràng buộc để token chỉ nhìn các token trước nó khi sinh văn bản.",
+  1
+ ],
+ [
+  "Mixture-of-Experts",
+  "Kiến trúc nhiều chuyên gia, mỗi token chỉ dùng vài chuyên gia nên tham số hoạt động ít hơn tổng.",
+  1
+ ],
+ [
+  "Prompt caching",
+  "Tái dùng phần đầu prompt giống hệt lần trước để giảm chi phí và độ trễ.",
+  1
+ ],
+ [
+  "Tiền huấn luyện",
+  "Giai đoạn học dự đoán token tiếp theo trên lượng dữ liệu rất lớn.",
+  1
+ ],
+ [
+  "SFT",
+  "Tinh chỉnh có giám sát trên cặp yêu cầu - trả lời tốt để làm theo chỉ dẫn.",
+  1
+ ],
+ [
+  "RLHF",
+  "Căn chỉnh model bằng học tăng cường từ phản hồi ưu tiên của con người.",
+  1
+ ],
+ [
+  "DPO",
+  "Tối ưu trực tiếp trên các cặp câu trả lời được ưa thích, không cần mô hình phần thưởng riêng.",
+  1
+ ],
+ [
+  "Sycophancy",
+  "Xu hướng chiều ý người dùng thay vì nói điều đúng.",
+  1
+ ],
+ [
+  "Knowledge cutoff",
+  "Thời điểm dữ liệu huấn luyện kết thúc; model không biết sự kiện sau đó.",
+  1
+ ],
+ [
+  "In-context learning",
+  "Học nhiệm vụ mới chỉ từ ví dụ trong prompt, không đổi trọng số.",
+  1
+ ],
+ [
+  "VLM",
+  "Model ngôn ngữ-thị giác hiểu cả ảnh và văn bản.",
+  3
+ ],
+ [
+  "OCR",
+  "Nhận dạng chữ trong ảnh.",
+  3
+ ],
+ [
+  "CER / WER",
+  "Tỷ lệ lỗi ký tự / từ giữa kết quả nhận dạng và bản chuẩn.",
+  3
+ ],
+ [
+  "Deepfake",
+  "Hình ảnh, âm thanh, video giả do AI tạo để mạo danh người thật.",
+  3
+ ],
+ [
+  "MCP",
+  "Model Context Protocol: giao thức mở chuẩn hóa kết nối ứng dụng AI với công cụ và dữ liệu.",
+  5
+ ],
+ [
+  "Bộ ba chí tử",
+  "Dữ liệu riêng tư + nội dung không tin cậy + khả năng gửi ra ngoài trong cùng một tác tử.",
+  5
+ ],
+ [
+  "Disparate impact",
+  "Chênh lệch tỷ lệ kết quả thuận lợi giữa các nhóm.",
+  5
+ ],
+ [
+  "Data minimization",
+  "Chỉ thu và dùng dữ liệu cá nhân ở mức cần thiết cho mục đích.",
+  5
+ ],
+ [
+  "Canary release",
+  "Triển khai cho một phần nhỏ lưu lượng trước, theo dõi rồi mới mở rộng.",
+  5
+ ],
+ [
+  "Rollback",
+  "Quay về phiên bản trước khi bản mới gặp sự cố.",
+  5
+ ],
+ [
+  "ROI",
+  "Lợi ích thu được so với chi phí bỏ ra; với AI cần tính cả thời gian kiểm tra và duy trì.",
+  5
  ]
 ]

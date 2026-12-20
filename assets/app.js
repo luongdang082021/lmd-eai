@@ -8,11 +8,11 @@ let done = store.get();
 
 const WEEKS = {
   0: "Nền tảng cho người mới (tự biên soạn)",
-  1: "Python & OpenAI API",
+  1: "Python, OpenAI API & lý thuyết LLM",
   2: "OpenAI API nâng cao & Llama 3",
-  3: "Embeddings & Vector Database",
+  3: "Embeddings, Vector Database & đa phương thức",
   4: "LangChain & RAG",
-  5: "RAG nâng cao, Đánh giá, Agent, Dự án & Phỏng vấn"
+  5: "RAG nâng cao, Agent, AI có trách nhiệm, Triển khai, MCP, ROI & Phỏng vấn"
 };
 const ASSIGNMENTS = [
   ["01", "Command-Line Task Manager in Python", "a01_task_manager.py", "Thêm, liệt kê, hoàn thành, xóa; lưu JSON.", "01-python"],

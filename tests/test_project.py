@@ -31,8 +31,13 @@ def test_task_manager_cli(tmp_path):
     script = ROOT / "examples/a01_task_manager.py"
 
     def run(*args):
-        return subprocess.run([sys.executable, str(script), *args], cwd=tmp_path,
-                              capture_output=True, text=True, check=True).stdout
+        return subprocess.run(
+            [sys.executable, str(script), *args],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
 
     run("add", "Học RAG")
     run("done", "1")
@@ -43,6 +48,7 @@ def test_task_manager_cli(tmp_path):
 
 def test_tool_call_loop_uses_tool_result():
     import a04_tools_batch_retry as a04
+
     ns, seen = types.SimpleNamespace, []
 
     class Completions:
@@ -60,6 +66,7 @@ def test_tool_call_loop_uses_tool_result():
 
 def test_delay_label_parser_rejects_bad_output():
     from a06_delay_classifier import parse_label
+
     assert parse_label('{"label": "weather"}') == "weather"
     assert parse_label("không phải json") == "other"
     assert parse_label('{"label": "alien"}') == "other"
@@ -98,12 +105,23 @@ def test_lesson_links_resolve():
 def test_week0_examples_run_offline():
     import subprocess
 
-    scripts = ["w0_01_python_basics", "w0_01b_python_solutions", "w0_02_json_and_requests",
-               "w0_03_mini_chatbot --demo", "w0_04_cosine", "w0_05_tokens"]
+    scripts = [
+        "w0_01_python_basics",
+        "w0_01b_python_solutions",
+        "w0_02_json_and_requests",
+        "w0_03_mini_chatbot --demo",
+        "w0_04_cosine",
+        "w0_05_tokens",
+    ]
     for script in scripts:
         name, *args = script.split()
-        result = subprocess.run([sys.executable, "-I", f"examples/{name}.py", *args],
-                                cwd=ROOT, capture_output=True, text=True, timeout=60)
+        result = subprocess.run(
+            [sys.executable, "-I", f"examples/{name}.py", *args],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
         assert result.returncode == 0, f"{name}: {result.stderr}"
 
 

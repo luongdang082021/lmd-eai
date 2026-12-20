@@ -1,4 +1,5 @@
 """Test cho các lab/ví dụ: toàn bộ chạy offline, không cần khóa API."""
+
 import json
 import pathlib
 import random
@@ -15,16 +16,21 @@ import a01_task_manager as a01  # noqa: E402
 import a03_meeting_summarizer as a03  # noqa: E402
 import a06_delay_classifier as a06  # noqa: E402
 import lab_agent_loop as agent  # noqa: E402
+import lab_attention as attn  # noqa: E402
 import lab_chunking as chunking  # noqa: E402
+import lab_fairness as fairness  # noqa: E402
 import lab_injection_guard as guard  # noqa: E402
 import lab_llm_gateway as gateway  # noqa: E402
 import lab_model_sizing as sizing  # noqa: E402
+import lab_ocr_quality as ocr  # noqa: E402
 import lab_prompt_eval as peval  # noqa: E402
 import lab_rag_eval as rageval  # noqa: E402
 import lab_resilience as res  # noqa: E402
 import lab_retrieval_metrics as rm  # noqa: E402
+import lab_roi as roi  # noqa: E402
 import lab_vector_index as vindex  # noqa: E402
 import structured_extract as sx  # noqa: E402
+import w0_09_overfitting as overfit  # noqa: E402
 
 
 class FakeClock:
@@ -127,24 +133,42 @@ def test_ttl_cache_expires():
 
 # ---------- agent ----------
 def test_agent_recovers_from_bad_arguments():
-    llm = agent.ScriptedLLM([
-        {"content": None, "tool_calls": [{"id": "1", "name": "get_exchange_rate",
-                                          "arguments": '{"base": "USD"}'}]},
-        {"content": None, "tool_calls": [{"id": "2", "name": "get_exchange_rate",
-                                          "arguments": '{"base": "USD", "quote": "VND"}'}]},
-        {"content": "1 USD = 25.400 VND.", "tool_calls": []},
-    ])
+    llm = agent.ScriptedLLM(
+        [
+            {
+                "content": None,
+                "tool_calls": [
+                    {"id": "1", "name": "get_exchange_rate", "arguments": '{"base": "USD"}'}
+                ],
+            },
+            {
+                "content": None,
+                "tool_calls": [
+                    {
+                        "id": "2",
+                        "name": "get_exchange_rate",
+                        "arguments": '{"base": "USD", "quote": "VND"}',
+                    }
+                ],
+            },
+            {"content": "1 USD = 25.400 VND.", "tool_calls": []},
+        ]
+    )
     out = agent.run_agent(llm, [agent.RATE_TOOL], "1 USD ra VND?", max_steps=5)
     assert out["status"] == "ok" and out["steps"] == 3
     assert "đối số không hợp lệ" in out["trace"][0]["output"]
 
 
 def test_agent_stops_at_step_limit_and_survives_tool_errors():
-    looping = {"content": None, "tool_calls": [{"id": "x", "name": "get_exchange_rate",
-                                                "arguments": '{"base": "XXX", "quote": "YYY"}'}]}
+    looping = {
+        "content": None,
+        "tool_calls": [
+            {"id": "x", "name": "get_exchange_rate", "arguments": '{"base": "XXX", "quote": "YYY"}'}
+        ],
+    }
     out = agent.run_agent(agent.ScriptedLLM([looping] * 3), [agent.RATE_TOOL], "?", max_steps=3)
     assert out["status"] == "max_steps_exceeded"
-    assert "tool lỗi" in out["trace"][0]["output"]       # KeyError thành thông tin cho model
+    assert "tool lỗi" in out["trace"][0]["output"]  # KeyError thành thông tin cho model
 
 
 def test_unknown_tool_is_reported_not_raised():
@@ -162,8 +186,9 @@ def test_redaction_and_injection_flagging():
 
 
 def test_authorize_is_enforced_in_code():
-    policy = guard.Policy(allowed_tools={"send_email", "refund"},
-                          allowed_email_domains={"company.vn"}, max_amount=100)
+    policy = guard.Policy(
+        allowed_tools={"send_email", "refund"}, allowed_email_domains={"company.vn"}, max_amount=100
+    )
     assert guard.authorize("delete_all", {}, policy).startswith("deny")
     assert guard.authorize("send_email", {"to": "x@evil.com"}, policy).startswith("deny")
     assert guard.authorize("refund", {"amount": 500}, policy).startswith("deny")
@@ -179,8 +204,8 @@ def test_wilson_interval_and_regressions():
     lo, hi = peval.wilson_interval(10, 13)
     assert 0 < lo < 10 / 13 < hi < 1
     lo2, hi2 = peval.wilson_interval(12, 13)
-    assert lo2 < hi and hi2 > lo2                      # khoảng chồng lấn => chưa kết luận
-    assert peval.regressions(peval.v1, peval.v2)       # v2 làm hỏng ít nhất một ca
+    assert lo2 < hi and hi2 > lo2  # khoảng chồng lấn => chưa kết luận
+    assert peval.regressions(peval.v1, peval.v2)  # v2 làm hỏng ít nhất một ca
 
 
 def test_prompt_eval_scores_are_consistent():
@@ -215,7 +240,7 @@ def test_chunking_strategies_produce_comparable_numbers():
     section = chunking.evaluate(chunking.by_section(chunking.CORPUS), k=2)
     for result in (fixed, section):
         assert 0 <= result["hit@2"] <= 1 and result["chunks"] > 0
-    assert section["hit@2"] >= fixed["hit@2"]          # chia theo mục giữ trọn ngữ cảnh
+    assert section["hit@2"] >= fixed["hit@2"]  # chia theo mục giữ trọn ngữ cảnh
 
 
 # ---------- vector ----------
@@ -230,12 +255,16 @@ def test_flat_index_exact_and_ivf_recall_grows_with_nprobe():
     queries = [[x + rng.gauss(0, 1.0) for x in centers[rng.randrange(8)]] for _ in range(20)]
 
     def recall(nprobe):
-        r = [vindex.recall_at_k([i for i, _ in flat.search(q, 10)],
-                                [i for i, _ in ivf.search(q, 10, nprobe)]) for q in queries]
+        r = [
+            vindex.recall_at_k(
+                [i for i, _ in flat.search(q, 10)], [i for i, _ in ivf.search(q, 10, nprobe)]
+            )
+            for q in queries
+        ]
         return sum(r) / len(r)
 
     assert recall(8) >= recall(1)
-    assert recall(8) == pytest.approx(1.0)             # xét hết cụm => chính xác
+    assert recall(8) == pytest.approx(1.0)  # xét hết cụm => chính xác
 
 
 def test_model_sizing_matches_hand_calculation():
@@ -252,7 +281,7 @@ def test_task_store_atomic_ids_and_errors(tmp_path):
     a, b = store.add("A"), store.add("B")
     store.delete(a["id"])
     c = store.add("C")
-    assert c["id"] == b["id"] + 1                      # id không dùng lại
+    assert c["id"] == b["id"] + 1  # id không dùng lại
     store.save()
     assert [t["title"] for t in a01.TaskStore(tmp_path / "t.json").tasks] == ["B", "C"]
     with pytest.raises(a01.TaskError):
@@ -322,8 +351,8 @@ def test_extract_raises_on_refusal_truncation_and_exhaustion():
 
 
 def test_meeting_summarizer_splits_and_merges():
-    long_text = ("An: làm A.\n" * 800)
-    parts = a03.split_transcript(long_text)                  # mặc định 6000 ký tự
+    long_text = "An: làm A.\n" * 800
+    parts = a03.split_transcript(long_text)  # mặc định 6000 ký tự
     assert len(parts) > 1 and all(len(p) <= 6100 for p in parts)
     reply = json.dumps({"summary": "Tóm tắt đủ dài", "decisions": ["d"], "action_items": []})
     client = FakeClient([reply] * len(parts))
@@ -332,10 +361,90 @@ def test_meeting_summarizer_splits_and_merges():
 
 
 def test_lab_scripts_run_offline():
-    for name in ["lab_resilience", "lab_agent_loop", "lab_cost_estimator", "lab_prompt_eval",
-                 "lab_injection_guard", "lab_bm25", "lab_retrieval_metrics", "lab_chunking",
-                 "lab_hybrid_rrf", "lab_rag_eval", "lab_llm_gateway", "lab_model_sizing",
-                 "lab_vector_index"]:
-        done = subprocess.run([sys.executable, f"{name}.py"], cwd=ROOT / "examples",
-                              capture_output=True, text=True, timeout=120)
+    for name in [
+        "lab_resilience",
+        "lab_agent_loop",
+        "lab_cost_estimator",
+        "lab_prompt_eval",
+        "lab_injection_guard",
+        "lab_bm25",
+        "lab_retrieval_metrics",
+        "lab_chunking",
+        "lab_hybrid_rrf",
+        "lab_rag_eval",
+        "lab_llm_gateway",
+        "lab_model_sizing",
+        "lab_vector_index",
+        "lab_attention",
+        "lab_roi",
+        "lab_ocr_quality",
+        "lab_fairness",
+        "w0_09_overfitting",
+    ]:
+        done = subprocess.run(
+            [sys.executable, f"{name}.py"],
+            cwd=ROOT / "examples",
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
         assert done.returncode == 0, f"{name}: {done.stderr[-300:]}"
+
+
+# ---------- bài nền tảng và mở rộng ----------
+def test_overfitting_gap_shrinks_with_larger_k():
+    results = overfit.run(seed=0)
+    gap_k1 = results[1][0] - results[1][1]
+    gap_k25 = results[25][0] - results[25][1]
+    assert results[1][0] == 1.0 and gap_k1 > 0.15
+    assert gap_k25 < gap_k1
+
+
+def test_attention_weights_are_a_causal_distribution():
+    x = [attn.EMB[t] for t in attn.TOKENS]
+    out, weights = attn.attention(x, x, x, causal=True)
+    assert len(out) == len(x)
+    for i, row in enumerate(weights):
+        assert sum(row) == pytest.approx(1.0)
+        assert all(w == 0.0 for w in row[i + 1 :])  # không nhìn tương lai
+    _, full = attn.attention(x, x, x, causal=False)
+    assert all(w > 0 for w in full[0])
+
+
+def test_softmax_is_stable_for_large_scores():
+    probs = attn.softmax([1000.0, 1001.0, 999.0])
+    assert sum(probs) == pytest.approx(1.0) and probs[1] == max(probs)
+
+
+def test_ocr_metrics_and_number_check():
+    ref = "Tổng tiền 1.250.000 đồng"
+    assert ocr.cer(ref, ref) == 0 and ocr.wer(ref, ref) == 0
+    assert ocr.cer("abc", "abd") == pytest.approx(1 / 3)
+    assert ocr.wer("một hai ba", "một hai bốn") == pytest.approx(1 / 3)
+    assert ocr.numbers_match(ref, ocr.strip_accents(ref)) is True
+    assert ocr.numbers_match(ref, "Tổng tiền 1.250.100 đồng") is False
+    wrong_digit = ocr.cer(ref, "Tổng tiền 1.250.100 đồng")
+    lost_accents = ocr.cer(ref, ocr.strip_accents(ref))
+    assert wrong_digit < lost_accents  # sai chữ số có CER thấp hơn nhưng rủi ro cao hơn
+
+
+def test_roi_arithmetic_and_sensitivity():
+    s = roi.BASE
+    used = s.tasks_per_month * s.adoption
+    minutes = used * (s.minutes_before - s.minutes_after) - used * s.error_rate * s.rework_minutes
+    assert roi.monthly_benefit(s) == pytest.approx(minutes / 60 * s.hourly_cost)
+    base = roi.payback_months(s)
+    assert base == pytest.approx(8.0, abs=0.1)
+    half = dict(roi.sensitivity(s, "adoption"))[0.5]
+    assert half is None or half > 3 * base  # mức chấp nhận giảm một nửa làm hoàn vốn dài hơn nhiều
+    losing = roi.Scenario(**{**s.__dict__, "minutes_after": s.minutes_before})
+    assert roi.payback_months(losing) is None  # không tiết kiệm được thì không hoàn vốn
+
+
+def test_fairness_detects_group_gap():
+    rows = fairness.make_records()
+    m = fairness.metrics(rows)
+    assert fairness.disparate_impact(m) < 0.8
+    assert m["A"]["recall"] > m["B"]["recall"]
+    unbiased = [dict(r, score=r["score"] + (0.08 if r["group"] == "B" else 0)) for r in rows]
+    assert fairness.disparate_impact(fairness.metrics(unbiased)) > 0.9

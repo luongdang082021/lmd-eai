@@ -7,7 +7,7 @@ official: no
 Tuần 0 và các bài gắn nhãn "Tự đề xuất" là nội dung **tự biên soạn**; lịch chính thức của khóa chỉ gồm Tuần 1-2. Tài liệu này giả định bạn học để **đi làm được**, nên bài nào cũng đi từ "vì sao" đến "chạy thật" đến "hỏng ở đâu".
 
 ## Mục tiêu năng lực sau khóa
-Khóa này không dạy "dùng ChatGPT". Nó dạy bạn **xây và vận hành** ứng dụng dùng LLM. Có ba tầng năng lực, và mỗi tuần nhắm vào một tầng:
+Khóa này là **một lộ trình duy nhất** đi từ nền tảng (máy học, LLM hoạt động thế nào, dùng AI hằng ngày) đến xây và vận hành ứng dụng LLM, rồi áp dụng có trách nhiệm vào công việc thật. Người không viết code vẫn đi cùng lộ trình: đọc lướt phần code, làm các lab "không cần code" và tập trung vào mô hình tư duy, kiểm chứng, rủi ro, ROI. Có ba tầng năng lực, và mỗi tuần nhắm vào một tầng:
 
 | Tầng | Bạn làm được | Bằng chứng |
 |---|---|---|
@@ -21,11 +21,11 @@ Người tuyển dụng và đồng nghiệp đánh giá bạn ở tầng 2 và 
 | Tuần | Nội dung | Sản phẩm bạn phải có | Thời lượng gợi ý |
 |---|---|---|---|
 | 0 | Nền tảng: môi trường, Python cho AI, HTTP/JSON, LLM hoạt động ra sao | Repo cá nhân chạy được `w0_06_first_call.py`, có test | 5-7 ngày |
-| 1 | Python và OpenAI API, prompt engineering | Assignment 01-03 + bộ đánh giá prompt có số liệu | 7-10 ngày |
+| 1 | Python và OpenAI API, prompt engineering, [Transformer và attention](#/lesson/02c-transformer-attention), [huấn luyện và căn chỉnh](#/lesson/02d-huan-luyen-can-chinh) | Assignment 01-03 + bộ đánh giá prompt có số liệu | 7-10 ngày |
 | 2 | Function calling, an toàn, production, Llama 3 | Assignment 04-06 + vòng lặp tool có test | 7-10 ngày |
-| 3 | Embeddings, ChromaDB, Pinecone | Công cụ tìm kiếm ngữ nghĩa + báo cáo recall@k | 7-10 ngày |
+| 3 | Embeddings, ChromaDB, Pinecone, [đa phương thức và OCR](#/lesson/08b-da-phuong-thuc) | Công cụ tìm kiếm ngữ nghĩa + báo cáo recall@k | 7-10 ngày |
 | 4 | LangChain, RAG | Chatbot hỏi đáp tài liệu có trích dẫn | 7-10 ngày |
-| 5 | RAG nâng cao, đánh giá, Graph RAG, agent | Bộ đánh giá RAG + agent có giới hạn bước | 7-10 ngày |
+| 5 | RAG nâng cao, đánh giá, [AI có trách nhiệm](#/lesson/14b-ai-co-trach-nhiem), [triển khai](#/lesson/14c-trien-khai), agent, [MCP và trợ lý lập trình](#/lesson/15b-mcp-tro-ly-code), [use case và ROI](#/lesson/14d-use-case-roi) | Bộ đánh giá RAG + agent có giới hạn bước | 7-10 ngày |
 | Cuối | [Dự án tổng hợp](#/lesson/17-capstone), [Mock Interview](#/lesson/16-mock-interview), [Thiết kế hệ thống](#/lesson/18-interview-system-design) | Capstone + tài liệu thiết kế | 5-7 ngày |
 
 ## Cấu trúc mỗi bài và cách đọc
@@ -80,7 +80,7 @@ Quy tắc kiểm chứng: **mọi tên hàm, tham số, số liệu AI đưa ra 
 
 Dưới 60 điểm: lặp lại tuần yếu nhất. Từ 80 điểm trở lên: bạn sẵn sàng cho phỏng vấn và dự án thật.
 
-## Thứ tự các bài Tuần 0
+## Thứ tự các bài Tuần 0 (13 bài)
 1. [AI, Machine Learning, LLM là gì](#/lesson/00a-ai-basics)
 2. [Cài môi trường và quy trình làm việc](#/lesson/00b-setup)
 3. [Python từ con số 0](#/lesson/00c-python-zero)
@@ -90,7 +90,12 @@ Dưới 60 điểm: lặp lại tuần yếu nhất. Từ 80 điểm trở lên:
 7. [Lần đầu gọi API](#/lesson/00g-first-call)
 8. [Prompt cho người mới](#/lesson/00h-prompt-starter)
 9. [Toán tối thiểu cho embeddings](#/lesson/00i-math-lite)
-10. [Lỗi thường gặp và cách tự gỡ lỗi](#/lesson/00j-faq-loi-thuong-gap) và [Từ điển thuật ngữ](#/glossary) (tra khi cần)
+10. [Lỗi thường gặp và cách tự gỡ lỗi](#/lesson/00j-faq-loi-thuong-gap)
+11. [Máy học cơ bản](#/lesson/00k-ml-co-ban)
+12. [Dùng AI trong công việc và đời sống](#/lesson/00l-ai-trong-cong-viec)
+13. [Bản đồ công cụ AI](#/lesson/00m-cong-cu-ai)
+
+Từ điển thuật ngữ: [tra khi cần](#/glossary).
 
 ## Tự kiểm tra trước khi sang Tuần 1
 - [ ] Tạo được môi trường ảo, cài thư viện, chạy test bằng `pytest`
