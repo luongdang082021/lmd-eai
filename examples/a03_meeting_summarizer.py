@@ -13,8 +13,11 @@ Không bịa; thiếu thông tin thì để null."""
 
 
 def main() -> None:
-    text = open(sys.argv[1], encoding="utf-8").read() if len(sys.argv) > 1 else \
-        "An: deploy staging trước thứ Sáu. Bình: đồng ý, tôi lo phần CI."
+    if len(sys.argv) > 1:
+        with open(sys.argv[1], encoding="utf-8") as f:
+            text = f.read()
+    else:
+        text = "An: deploy staging trước thứ Sáu. Bình: đồng ý, tôi lo phần CI."
     client = AzureOpenAI(
         azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
         api_key=os.environ["AZURE_OPENAI_API_KEY"],

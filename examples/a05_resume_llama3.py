@@ -13,7 +13,9 @@ def main() -> None:
     out = llm.create_chat_completion(
         temperature=0.3, max_tokens=700,
         messages=[
-            {"role": "system", "content": "Viết CV dạng Markdown. Chỉ dùng dữ liệu được cung cấp, không bịa thành tích."},
+            {"role": "system", "content": (
+                "Viết CV dạng Markdown. Chỉ dùng dữ liệu được cung cấp, "
+                "không bịa thành tích.")},
             {"role": "user", "content": str(PROFILE)}])
     print(out["choices"][0]["message"]["content"])
 

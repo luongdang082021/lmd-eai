@@ -6,8 +6,7 @@ import os
 import random
 import time
 
-from openai import (APIConnectionError, AzureOpenAI, InternalServerError,
-                    OpenAI, RateLimitError)
+from openai import APIConnectionError, AzureOpenAI, InternalServerError, OpenAI, RateLimitError
 
 STOCK = {"A100": 12, "B200": 0}
 TOOLS = [{"type": "function", "function": {

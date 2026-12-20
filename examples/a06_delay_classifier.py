@@ -24,7 +24,9 @@ def main() -> None:
         out = llm.create_chat_completion(
             temperature=0, max_tokens=50, response_format={"type": "json_object"},
             messages=[
-                {"role": "system", "content": f'Classify the main delay reason. Reply JSON {{"label": x}}, x in {LABELS}.'},
+                {"role": "system", "content": (
+                    "Classify the main delay reason. "
+                    f'Reply JSON {{"label": x}}, x in {LABELS}.')},
                 {"role": "user", "content": log}])
         print(parse_label(out["choices"][0]["message"]["content"]), "|", log)
 
