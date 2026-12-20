@@ -1,4 +1,5 @@
 """Tuần 0 - JSON và cấu trúc request/response. Không cần mạng, không cần API key."""
+
 import json
 
 request_body = {

@@ -1,90 +1,114 @@
 ---
-title: Cài môi trường - Python, VS Code, terminal, Git
+title: Cài môi trường và quy trình làm việc chuyên nghiệp
 week: 0
 session: Nền tảng
 official: no
 ---
-**Mục tiêu:** có một thư mục dự án chạy được Python trong môi trường ảo, đã kết nối Git.
+## Mục tiêu học tập
+- Dựng một dự án Python tái lập được: môi trường ảo, `requirements`, `.gitignore`, cấu trúc thư mục, test.
+- Quản lý bí mật đúng cách: biến môi trường, `.env`, không bao giờ commit key.
+- Dùng Git theo quy trình làm việc nhóm: nhánh, commit nhỏ, pull request.
 
-## 1. Cài Python
-- Tải từ python.org, chọn 3.10 trở lên.
-- **Windows:** ở màn hình cài đặt, tick **Add python.exe to PATH**.
-- **macOS:** dùng lệnh `python3`. **Linux:** `sudo apt install python3 python3-venv python3-pip`.
+## Bối cảnh thực tế
+"Chạy được trên máy tôi" là câu tốn thời gian nhất của mọi đội. Dự án không tái lập được sẽ chết khi có người mới vào, khi đổi máy, hoặc khi CI chạy. Với dự án AI còn thêm một rủi ro: **API key lộ trên GitHub bị quét bởi bot trong vài phút** và có thể bị lạm dụng, tốn tiền và vi phạm dữ liệu. Thói quen đúng phải có từ ngày đầu.
 
-Kiểm tra (Windows dùng `python` hoặc `py`, macOS/Linux thường là `python3`):
-```bash
-python --version
-```
+## Python và môi trường ảo
+Cài Python 3.10 trở lên từ python.org (Windows: tick **Add python.exe to PATH**; Linux: `python3`, `python3-venv`, `python3-pip`). Kiểm tra bằng `python --version` (hoặc `python3`, `py` trên Windows).
 
-## 2. Cài VS Code
-Cài từ code.visualstudio.com, rồi cài extension **Python** của Microsoft.
-
-## 3. Terminal tối thiểu
-| Việc | macOS / Linux | Windows PowerShell |
-|---|---|---|
-| Xem đang ở đâu | `pwd` | `pwd` |
-| Liệt kê file | `ls` | `ls` |
-| Vào thư mục | `cd ten-thu-muc` | `cd ten-thu-muc` |
-| Lên thư mục cha | `cd ..` | `cd ..` |
-| Tạo thư mục | `mkdir ten` | `mkdir ten` |
-
-## 4. Môi trường ảo (virtual environment)
-Mỗi dự án có bộ thư viện riêng, không lẫn với dự án khác.
+Môi trường ảo cô lập thư viện từng dự án, tránh xung đột phiên bản:
 ```bash
 mkdir hoc-ai && cd hoc-ai
 python -m venv .venv
+source .venv/bin/activate          # macOS / Linux
+.venv\Scripts\Activate.ps1         # Windows PowerShell
+python -m pip install --upgrade pip
+python -m pip install openai pytest ruff
+python -m pip freeze > requirements.txt
+```
+Dùng `python -m pip` thay vì `pip` để chắc chắn cài vào đúng trình thông dịch. Nếu PowerShell chặn kích hoạt, chạy `Set-ExecutionPolicy -Scope Process RemoteSigned` rồi thử lại. Trên Windows, **WSL2** cho môi trường Linux gần với máy chủ thật, nên cân nhắc nếu bạn làm DevOps hay AI.
 
-# macOS / Linux
-source .venv/bin/activate
+**Ghim phiên bản.** `pip freeze` ghi chính xác phiên bản đang chạy. Thư viện AI (đặc biệt LangChain, SDK nhà cung cấp) đổi API nhanh; không ghim thì dự án chạy hôm nay có thể hỏng tuần sau khi ai đó cài lại. Với dự án thật, tách `requirements.in` (thư viện bạn chọn) và file khóa phiên bản sinh ra từ nó.
 
+## Cấu trúc dự án gợi ý
+```text
+my-ai-app/
+  src/my_app/            # code chính
+    __init__.py
+    llm.py               # chỗ DUY NHẤT gọi API nhà cung cấp
+    prompts.py
+  tests/
+    test_llm.py
+  data/                  # dữ liệu mẫu nhỏ, không chứa bí mật
+  .env.example           # mẫu biến môi trường, KHÔNG chứa giá trị thật
+  .gitignore
+  requirements.txt
+  README.md
+```
+Nguyên tắc: gom lời gọi API vào **một module** để dễ thay model, dễ log, dễ giả lập khi test.
+
+## Quản lý bí mật
+```bash
+# macOS / Linux, chỉ cho phiên terminal hiện tại
+export OPENAI_API_KEY="dán-key-ở-đây"
 # Windows PowerShell
-.venv\Scripts\Activate.ps1
+$env:OPENAI_API_KEY="dán-key-ở-đây"
 ```
-Thành công khi dòng lệnh có tiền tố `(.venv)`. Nếu PowerShell chặn script, chạy `Set-ExecutionPolicy -Scope Process RemoteSigned` rồi kích hoạt lại.
-
-Cài thư viện (nhớ kích hoạt môi trường trước):
-```bash
-pip install openai
-pip list
-```
-
-## 5. Chạy chương trình đầu tiên
-Tạo file `hello.py`:
+Hoặc dùng file `.env` (đã nằm trong `.gitignore`) và thư viện `python-dotenv`:
 ```python
-print("Xin chào AI")
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()                      # đọc .env nếu có; biến thật của hệ thống vẫn được ưu tiên
+api_key = os.environ["OPENAI_API_KEY"]   # KeyError rõ ràng nếu thiếu, tốt hơn là None bí ẩn
 ```
+Quy tắc vàng:
+1. `.env` luôn nằm trong `.gitignore` **trước** commit đầu tiên. Cung cấp `.env.example` chứa tên biến.
+2. Không dán key vào chat, issue, ảnh chụp màn hình, notebook có lưu output.
+3. **Lỡ commit key thì xóa commit không đủ** vì lịch sử vẫn còn và có thể đã bị sao chép. Việc đầu tiên là **thu hồi key** ở trang nhà cung cấp rồi tạo key mới. Sau đó mới dọn lịch sử.
+4. Bật tính năng quét bí mật của GitHub (secret scanning, push protection) khi có thể.
+5. Đặt giới hạn chi tiêu và cảnh báo ngân sách, để một key lộ không thành thảm họa tài chính.
+
+## Git theo quy trình nhóm
 ```bash
-python hello.py
+git clone https://github.com/<tai-khoan>/<repo>.git && cd <repo>
+git switch -c feature/ten-ngan-gon     # làm việc trên nhánh riêng
+git status                              # luôn xem trước khi add
+git add src/ tests/                     # chọn có chủ đích, tránh `git add .` khi chưa kiểm tra
+git commit -m "Thêm bộ đánh giá phân loại ticket"
+git push -u origin feature/ten-ngan-gon # rồi mở pull request
 ```
+Thói quen tốt: commit nhỏ và có ý nghĩa (một thay đổi một commit), thông điệp mô tả **vì sao** chứ không chỉ "fix"; mở pull request để CI chạy test trước khi gộp; không đẩy thẳng vào `main`.
 
-## 6. Git và GitHub
+## Chất lượng ngay từ đầu
 ```bash
-git config --global user.name "Tên của bạn"
-git config --global user.email "email@example.com"
-
-git clone https://github.com/luongdang082021/fpt-ai-112026
-cd fpt-ai-112026
-
-git status               # xem thay đổi
-git add .                # chọn tất cả thay đổi
-git commit -m "Mô tả ngắn"
-git push                 # đẩy lên GitHub
+ruff check .          # lint: bắt lỗi và kiểu code kém
+pytest -q             # chạy test
 ```
-Tạo file `.gitignore` chứa `.venv/` và `.env` **trước khi** commit để không đẩy môi trường ảo và bí mật lên mạng.
+Một test đơn giản cũng quý hơn không có. Ở Tuần 1 bạn sẽ thấy: test là thứ cho phép bạn **đổi prompt hoặc model mà không sợ phá thứ đang chạy**.
 
-## 7. Biến môi trường (cất API key)
-API key giống mật khẩu. **Không ghi vào code, không commit.** Ở Tuần 1 bạn sẽ đặt:
-```bash
-# macOS / Linux
-export OPENAI_API_KEY="dán-key-của-bạn-vào-đây"
+## Sai lầm thực tế
+| Triệu chứng | Nguyên nhân hay gặp | Cách xử lý |
+|---|---|---|
+| `ModuleNotFoundError` dù đã `pip install` | Cài vào Python khác với cái đang chạy | `python -m pip install ...`, kiểm tra `which python` |
+| Chạy được ở máy bạn, hỏng ở CI | Thiếu thư viện trong `requirements.txt`, hoặc khác phiên bản | Cài từ file trong môi trường sạch để thử |
+| `.env` bị commit | Thêm `.gitignore` sau khi đã `git add` | `git rm --cached .env`, **thu hồi key**, thêm vào `.gitignore` |
+| Lỗi `UnicodeDecodeError` trên Windows | File không phải UTF-8 hoặc không chỉ rõ `encoding` | Luôn mở file với `encoding="utf-8"` |
+| Biến môi trường "mất" khi mở terminal mới | `export` chỉ có hiệu lực trong phiên đó | Dùng `.env` hoặc cấu hình hồ sơ shell |
 
-# Windows PowerShell (chỉ cho cửa sổ hiện tại)
-$env:OPENAI_API_KEY="dán-key-của-bạn-vào-đây"
-```
-Trong Python: `os.getenv("OPENAI_API_KEY")`. Nếu lỡ lộ key, vào trang quản lý của nhà cung cấp để thu hồi và tạo key mới ngay.
+## Lab: dự án khung có test
+1. Tạo repo `hoc-ai` với cấu trúc ở trên, môi trường ảo, `requirements.txt`.
+2. Viết hàm `get_api_key()` trong `src/my_app/config.py`: đọc `OPENAI_API_KEY`, ném lỗi **rõ nghĩa** nếu thiếu, **không bao giờ in giá trị key** ra log.
+3. Viết 2 test `pytest`: một khi biến có đặt, một khi thiếu (dùng `monkeypatch.setenv` / `delenv`).
+4. Thêm `.gitignore` và `.env.example`, commit trên nhánh riêng, mở pull request.
 
-## Checklist
-- [ ] `python --version` ≥ 3.10
-- [ ] Tạo được `.venv` và thấy `(.venv)` trong terminal
-- [ ] `pip install openai` thành công
-- [ ] Clone được repo này về máy
+Tiêu chí đạt: clone về máy sạch, làm theo README là chạy được `pytest`; `git log -p` không chứa chuỗi giống key.
+
+## Câu hỏi phỏng vấn
+- *"Bạn làm gì khi phát hiện đã commit API key?"* Thu hồi và tạo key mới ngay; kiểm tra log sử dụng xem có lạm dụng; sau đó mới dọn lịch sử (git filter-repo) và thêm biện pháp phòng ngừa (secret scanning, pre-commit hook).
+- *"Vì sao ghim phiên bản thư viện?"* Để build tái lập được; thư viện AI hay thay đổi API phá vỡ tương thích giữa các bản.
+
+## Tự kiểm tra
+- [ ] Giải thích được vì sao dùng `python -m pip`
+- [ ] Biết thứ tự đúng khi lộ key: thu hồi trước, dọn lịch sử sau
+- [ ] Có repo khung chạy được `pytest` trên máy sạch

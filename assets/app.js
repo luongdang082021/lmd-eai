@@ -12,7 +12,7 @@ const WEEKS = {
   2: "OpenAI API nâng cao & Llama 3",
   3: "Embeddings & Vector Database",
   4: "LangChain & RAG",
-  5: "RAG nâng cao & Agent"
+  5: "RAG nâng cao, Đánh giá, Agent, Dự án & Phỏng vấn"
 };
 const ASSIGNMENTS = [
   ["01", "Command-Line Task Manager in Python", "a01_task_manager.py", "Thêm, liệt kê, hoàn thành, xóa; lưu JSON.", "01-python"],

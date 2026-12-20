@@ -1,4 +1,5 @@
 """Assignment 02: sinh hướng dẫn công việc cho mẫu xe mới bằng prompt."""
+
 import os
 
 from openai import OpenAI
@@ -16,8 +17,10 @@ def main() -> None:
     res = client.chat.completions.create(
         model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
         temperature=0,
-        messages=[{"role": "system", "content": SYSTEM},
-                  {"role": "user", "content": f"<spec>\n{SPEC}\n</spec>"}],
+        messages=[
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": f"<spec>\n{SPEC}\n</spec>"},
+        ],
     )
     print(res.choices[0].message.content)
     print("\n-- Bản nháp: cần kỹ sư duyệt trước khi dùng tại xưởng --")

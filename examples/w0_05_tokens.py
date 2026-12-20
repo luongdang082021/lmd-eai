@@ -1,10 +1,12 @@
 """Tuần 0 - Đếm token. Cài thêm `pip install tiktoken` để đếm thật; không có thì ước lượng."""
+
 TEXTS = ["Hello world", "Xin chào thế giới", "Kubernetes là hệ thống điều phối container"]
 
 
 def make_counter():
     try:
         import tiktoken
+
         encoding = tiktoken.get_encoding("o200k_base")
         encoding.encode("test")  # lần đầu có thể cần tải từ điển, lỗi mạng sẽ rơi xuống nhánh dưới
         return (lambda text: len(encoding.encode(text))), "tiktoken (đếm thật)"

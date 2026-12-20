@@ -1,6 +1,7 @@
 """Đáp án bài tập Python Tuần 0. Hãy tự làm trước khi xem.
-   Chạy: python w0_01b_python_solutions.py  (không in gì nghĩa là mọi kiểm tra đều đạt)
+Chạy: python w0_01b_python_solutions.py  (không in gì nghĩa là mọi kiểm tra đều đạt)
 """
+
 import json
 import tempfile
 from pathlib import Path

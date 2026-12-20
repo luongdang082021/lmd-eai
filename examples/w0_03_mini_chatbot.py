@@ -1,7 +1,8 @@
 """Tuần 0 - Chatbot luật đơn giản, không cần API. Giúp hiểu vòng lặp hội thoại và `messages`.
-   python w0_03_mini_chatbot.py           # chat thật, gõ 'thoat' để dừng
-   python w0_03_mini_chatbot.py --demo    # chạy các câu hỏi mẫu
+python w0_03_mini_chatbot.py           # chat thật, gõ 'thoat' để dừng
+python w0_03_mini_chatbot.py --demo    # chạy các câu hỏi mẫu
 """
+
 import sys
 
 RULES = [

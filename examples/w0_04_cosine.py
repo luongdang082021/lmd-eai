@@ -1,6 +1,7 @@
 """Tuần 0 - Độ tương đồng cosine bằng Python thuần.
-   Vector bên dưới là ĐỒ CHƠI 2 chiều tự đặt (đồ ăn, công nghệ), không phải embedding thật.
+Vector bên dưới là ĐỒ CHƠI 2 chiều tự đặt (đồ ăn, công nghệ), không phải embedding thật.
 """
+
 import math
 
 WORDS = {
@@ -28,8 +29,9 @@ def mean_vector(vectors):
 
 
 def nearest(word, n=1):
-    scored = [(cosine_distance(WORDS[word], vec), other)
-              for other, vec in WORDS.items() if other != word]
+    scored = [
+        (cosine_distance(WORDS[word], vec), other) for other, vec in WORDS.items() if other != word
+    ]
     return sorted(scored)[:n]
 
 
