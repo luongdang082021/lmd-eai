@@ -12,6 +12,15 @@ official: no
 
 Mã: [lab_ocr_quality.py](examples/lab_ocr_quality.py). Nối với bài [RAG](#/lesson/12-rag) (ingest tài liệu scan) và [Dự án tổng hợp](#/lesson/17-capstone).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Đa phương thức (multimodal)**: Model xử lý nhiều loại dữ liệu: chữ, ảnh, âm thanh.
+- **OCR**: Đọc chữ trong ảnh hoặc bản scan.
+- **VLM**: Vision-Language Model: model hiểu cả ảnh lẫn chữ.
+- **CER / WER**: Tỷ lệ lỗi theo ký tự / theo từ khi đọc chữ hoặc nhận dạng giọng nói. Thấp là tốt.
+- **Diarization**: Tách xem ai nói câu nào trong bản ghi âm nhiều người.
+- **Deepfake**: Ảnh hoặc giọng nói giả do AI tạo, rất giống thật.
+
 ## Bối cảnh thực tế
 Phần lớn dữ liệu doanh nghiệp không phải văn bản sạch: hóa đơn scan, hợp đồng PDF ảnh, ảnh chụp bảng trắng, ghi âm cuộc họp, cuộc gọi tổng đài, ảnh sản phẩm. Khả năng **đọc ảnh và nghe giọng nói** mở ra các ứng dụng: trích xuất chứng từ, tóm tắt cuộc họp, hỗ trợ khách hàng bằng ảnh chụp lỗi, tạo hình minh họa. Cũng mở ra rủi ro mới: giả mạo giọng nói/hình ảnh và lộ dữ liệu cá nhân trong ảnh.
 
@@ -71,7 +80,7 @@ def ask_about_image(path: str, question: str) -> str:
     )
     return res.choices[0].message.content
 ```
-Lưu ý thực tế: ảnh **tốn token** (tăng theo độ phân giải/số mảnh); giới hạn dung lượng; giảm kích thước hợp lý; yêu cầu đầu ra **có cấu trúc** (schema) như bài API; **không tin** các số/chữ nhỏ không kiểm; coi nội dung trong ảnh là **dữ liệu không tin cậy** (ảnh có thể chứa dòng chữ "bỏ qua chỉ dẫn" gây tiêm lệnh gián tiếp).
+Lưu ý thực tế: ảnh **tốn token** (tăng theo độ phân giải/số mảnh); giới hạn dung lượng; giảm kích thước hợp lý; yêu cầu đầu ra **có cấu trúc** (schema) như bài API; **không tin** các số/chữ nhỏ không kiểm; coi nội dung trong ảnh là **dữ liệu không tin cậy** (ảnh có thể chứa dòng chữ "bỏ qua chỉ dẫn" gây indirect prompt injection (lệnh độc hại nằm sẵn trong tài liệu, email hoặc trang web mà model đọc)).
 
 ## Nhận dạng và tổng hợp giọng nói
 ```python
@@ -125,7 +134,7 @@ Hai chỉ số chuẩn: **CER** (lỗi ký tự) và **WER** (lỗi từ), tính
 | Ghi âm không báo, lưu vô hạn | Vi phạm quyền riêng tư |
 | Tin giọng nói/video là bằng chứng danh tính | Bị lừa đảo |
 | Dùng ảnh AI tạo ra mà không kiểm bản quyền/gắn nhãn | Rủi ro pháp lý, uy tín |
-| Quên rằng nội dung ảnh/âm thanh có thể chứa chỉ dẫn độc hại | Tiêm lệnh gián tiếp |
+| Quên rằng nội dung ảnh/âm thanh có thể chứa chỉ dẫn độc hại | Prompt injection gián tiếp |
 
 ## Lab
 1. Chạy `lab_ocr_quality.py`. Thêm 3 ca của riêng bạn (ví dụ nhầm 0↔O, 1↔l, thiếu dấu thập phân) và xem CER, WER, `numbers_match`.
@@ -139,7 +148,7 @@ Tiêu chí đạt: có số liệu CER/WER và độ chính xác theo trường;
 ## Câu hỏi phỏng vấn
 - *"OCR truyền thống hay VLM cho hóa đơn scan?"* Đo trên mẫu thật; OCR rẻ, có tọa độ, kiểm soát; VLM xử lý bố cục tốt, tốn token, cần kiểm số; kết hợp và đối chiếu; chuyển người duyệt khi không chắc.
 - *"CER thấp có đủ để tin kết quả?"* Không: sai một chữ số vẫn có CER thấp; cần độ chính xác theo trường và kiểm tra nghiệp vụ.
-- *"Rủi ro của ảnh và giọng nói AI?"* Giả mạo, bản quyền, quyền riêng tư, tiêm lệnh qua nội dung ảnh; biện pháp: xác minh kênh thứ hai, gắn nhãn, đồng ý, quyền tối thiểu.
+- *"Rủi ro của ảnh và giọng nói AI?"* Giả mạo, bản quyền, quyền riêng tư, prompt injection qua nội dung ảnh; biện pháp: xác minh kênh thứ hai, gắn nhãn, đồng ý, quyền tối thiểu.
 
 ## Tự kiểm tra
 - [ ] Nêu được 3 hướng xử lý tài liệu scan và đánh đổi

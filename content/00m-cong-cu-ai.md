@@ -10,6 +10,14 @@ official: no
 - Biết các khái niệm bạn sẽ gặp: model, ứng dụng, API, agent, plugin/kết nối, bộ nhớ, tìm kiếm web.
 - Hiểu vì sao tên và tính năng thay đổi liên tục, và cách **giữ kiến thức bền** khi công cụ đổi.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Chatbot đa năng**: Ứng dụng chat dùng được cho nhiều việc (như ChatGPT, Claude, Gemini).
+- **Agent**: AI tự chọn và dùng công cụ để làm nhiều bước, không chỉ trả lời một câu.
+- **Connector / MCP**: Cách nối AI với ứng dụng của bạn (email, lịch, tài liệu). MCP là một chuẩn chung cho việc này.
+- **Low-code / no-code**: Công cụ kéo thả để tự động hóa mà ít hoặc không cần viết code.
+- **Model cục bộ**: Model chạy ngay trên máy bạn, dữ liệu không rời khỏi máy.
+
 ## Bối cảnh thực tế
 Danh sách sản phẩm AI thay đổi theo tháng. Nếu bạn học thuộc "công cụ X làm Y", kiến thức hết hạn rất nhanh. Cách bền vững là học **các loại và các tiêu chí** rồi tự kiểm tra tính năng hiện hành trên trang chính thức. Bài này không liệt kê giá hay phiên bản vì chúng sẽ lỗi thời; nó cho bạn khung phân loại.
 
@@ -28,7 +36,7 @@ Cùng một model có thể xuất hiện trong nhiều ứng dụng với khả
 | **Chatbot đa năng** | Soạn thảo, tóm tắt, giải thích, phân tích, học | Kiểm chứng sự kiện; xem cài đặt riêng tư |
 | **Tìm kiếm có AI** | Tra cứu có nguồn, tổng hợp nhiều trang | Mở nguồn kiểm tra; nguồn kém chất lượng vẫn xuất hiện |
 | **Trợ lý trong ứng dụng văn phòng** | Soạn mail, tóm tắt họp, tạo slide/bảng | Phụ thuộc quyền truy cập dữ liệu công ty; xem chính sách |
-| **Trợ lý lập trình** | Gợi ý code, giải thích, viết test, refactor, tác tử sửa nhiều tệp | Xem lại mọi thay đổi; chạy test; không để lộ bí mật; xem bài [MCP và trợ lý lập trình](#/lesson/15b-mcp-tro-ly-code) |
+| **Trợ lý lập trình** | Gợi ý code, giải thích, viết test, refactor, agent sửa nhiều tệp | Xem lại mọi thay đổi; chạy test; không để lộ bí mật; xem bài [MCP và trợ lý lập trình](#/lesson/15b-mcp-tro-ly-code) |
 | **Công cụ tạo ảnh/âm thanh/video** | Hình minh họa, lồng tiếng, chỉnh sửa | Bản quyền, nội dung giả mạo; xem bài [Đa phương thức](#/lesson/08b-da-phuong-thuc) |
 | **Nền tảng tự động hóa (low-code/no-code)** | Nối ứng dụng, quy trình lặp lại | Quyền truy cập, kiểm soát lỗi, người duyệt |
 | **Nền tảng xây ứng dụng/agent** | Đội kỹ thuật dựng sản phẩm | Chi phí, giám sát, đánh giá (các bài Tuần 1-5) |
@@ -51,7 +59,7 @@ Quy trình đề xuất khi chọn: **liệt kê 2-3 ứng viên → chuẩn b�
 - **Chạy code/phân tích dữ liệu**: model viết và chạy code để tính toán, chính xác hơn tự "nhẩm"; xem phép tính nó dùng.
 - **Bộ nhớ**: ứng dụng lưu thông tin về bạn qua nhiều cuộc trò chuyện. Tiện, nhưng là dữ liệu cá nhân: biết nó lưu gì, xem và xóa được ở đâu.
 - **Kết nối (connector/plugin/MCP)**: cho phép trợ lý đọc hoặc thao tác trong ứng dụng khác (email, tài liệu, lịch). Quyền truy cập rộng nghĩa là rủi ro cao hơn: cấp quyền tối thiểu.
-- **Agent/chế độ tác tử**: trợ lý tự thực hiện nhiều bước. Đặt giới hạn và yêu cầu xác nhận trước hành động quan trọng.
+- **Agent/chế độ agent**: trợ lý tự thực hiện nhiều bước. Đặt giới hạn và yêu cầu xác nhận trước hành động quan trọng.
 - **Suy luận (reasoning) sâu**: một số model "nghĩ lâu hơn" cho bài khó, chậm và đắt hơn; dùng khi cần (xem bài [Huấn luyện và suy luận](#/lesson/02d-huan-luyen-can-chinh)).
 - **Đa phương thức**: đọc ảnh, nghe/nói, tạo ảnh.
 
@@ -67,7 +75,7 @@ Quy trình đề xuất khi chọn: **liệt kê 2-3 ứng viên → chuẩn b�
 |---|---|
 | Chọn theo bảng xếp hạng chung | Không hợp việc và ngôn ngữ của bạn |
 | Mỗi người dùng một công cụ cá nhân với dữ liệu công ty | Rò rỉ, không kiểm soát |
-| Cấp quyền kết nối rộng cho tiện | Một lỗi hoặc tiêm lệnh là lộ dữ liệu |
+| Cấp quyền kết nối rộng cho tiện | Một lỗi hoặc prompt injection là lộ dữ liệu |
 | Không ước lượng chi phí khi chuyển từ thử nghiệm sang dùng thật | Hóa đơn bất ngờ |
 | Bị khóa chặt vào một nhà cung cấp | Khó chuyển khi giá/chính sách đổi |
 | Nhầm "demo đẹp" với "chạy ổn định trên việc thật" | Dự án thất bại |

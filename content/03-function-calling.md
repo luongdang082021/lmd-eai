@@ -12,6 +12,14 @@ official: yes
 
 Mã: [lab_agent_loop.py](examples/lab_agent_loop.py) (chạy offline với LLM giả), [a04_tools_batch_retry.py](examples/a04_tools_batch_retry.py) (Assignment 04).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Function calling / tool**: Model không tự chạy hàm; nó yêu cầu 'hãy chạy hàm X với tham số này', code của bạn chạy rồi trả kết quả.
+- **Idempotency**: Gọi lại nhiều lần không gây tác dụng phụ lặp, ví dụ không tạo hai đơn.
+- **Quyền tối thiểu**: Chỉ cấp đúng quyền cần thiết, không hơn.
+- **Human-in-the-loop**: Có người xác nhận trước các hành động quan trọng.
+- **Validate**: Kiểm tra tham số model đưa ra trước khi chạy.
+
 ## Bối cảnh thực tế
 Model không có dữ liệu thời gian thực của bạn và không thể thực hiện hành động. Function calling là cầu nối: "tra tỷ giá", "kiểm tra tồn kho", "tạo ticket". Nó cũng là nơi **rủi ro bảo mật tập trung**: model, vốn bị ảnh hưởng bởi mọi văn bản nó đọc, đang đề xuất hành động trong hệ thống của bạn. Thiết kế tool đúng nghĩa là thiết kế **ranh giới quyền hạn**.
 

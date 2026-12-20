@@ -24,7 +24,7 @@ Công cụ ước lượng: [lab_cost_estimator.py](examples/lab_cost_estimator.
 3. **Phương án cơ bản**: mức tự chủ thấp nhất đủ dùng (một lời gọi → RAG → agent).
 4. **Kiến trúc**: vẽ luồng lập chỉ mục và luồng phục vụ; chọn thành phần và nêu **vì sao**.
 5. **Ước lượng**: token, chi phí, độ trễ, lưu trữ (làm phép tính, nêu giả định).
-6. **Rủi ro và vận hành**: lỗi/retry/fallback, bảo mật/quyền riêng tư, tiêm lệnh, quan sát, triển khai dần, cập nhật dữ liệu.
+6. **Rủi ro và vận hành**: lỗi/retry/fallback, bảo mật/quyền riêng tư, prompt injection, quan sát, triển khai dần, cập nhật dữ liệu.
 7. **Cải tiến sau**: điều bạn sẽ làm khi có thêm thời gian, theo thứ tự ưu tiên có số liệu.
 
 ## Phép ước lượng mẫu
@@ -38,20 +38,20 @@ Con số chính xác ít quan trọng hơn việc bạn **nêu giả định và
 - **Làm rõ**: tài liệu nào, cập nhật bao lâu, ai được xem gì, sai thì hậu quả gì (tư vấn lương/pháp lý nhạy hơn).
 - **Thiết kế**: lập chỉ mục theo cấu trúc, metadata quyền/phiên bản/ngày hiệu lực; truy xuất hybrid + lọc quyền; prompt có trích dẫn và từ chối; kiểm tra sau sinh; kênh chuyển người.
 - **Đánh đổi nên nêu**: chunk nhỏ vs ngữ cảnh; rerank thêm độ trễ; cache theo câu hỏi chuẩn hóa.
-- **Rủi ro**: tài liệu cũ/mâu thuẫn; rò quyền; bịa; tiêm lệnh trong tài liệu.
+- **Rủi ro**: tài liệu cũ/mâu thuẫn; rò quyền; bịa; prompt injection trong tài liệu.
 - **Đo**: hit@k, tỷ lệ từ chối đúng, faithfulness mẫu, thumbs-down, độ phủ câu hỏi.
 
 ## Đề 2: Trích xuất dữ liệu từ hóa đơn/hợp đồng scan (10.000 tài liệu/ngày)
 - **Làm rõ**: định dạng, ngôn ngữ, chất lượng ảnh, độ chính xác cần (tài chính: rất cao), có người duyệt không.
 - **Thiết kế**: OCR/thị giác → trích xuất theo schema → **kiểm tra nghiệp vụ** (tổng = thành phần, ngày hợp lệ, mã số thuế đúng định dạng) → **độ tin cậy** → chia luồng: tự động / chuyển người duyệt.
 - **Đánh đổi**: model rẻ cho tài liệu dễ, model mạnh cho khó (định tuyến); Batch cho việc không gấp; chi phí/tài liệu.
-- **Rủi ro**: lỗi số âm thầm; tài liệu tiêm lệnh; PII; lỗi OCR dấu tiếng Việt.
+- **Rủi ro**: lỗi số âm thầm; tài liệu prompt injection; PII; lỗi OCR dấu tiếng Việt.
 - **Đo**: chính xác từng trường, tỷ lệ tự động hóa an toàn, thời gian duyệt, chi phí/tài liệu.
 
 ## Đề 3: Trợ lý hỗ trợ khách hàng có thể thao tác (hoàn tiền, đổi địa chỉ)
 - **Làm rõ**: hành động nào được tự động, hạn mức, xác thực khách hàng.
 - **Thiết kế**: workflow định tuyến → công cụ hẹp (tra cứu đơn: chỉ đọc; hoàn tiền: cần xác nhận/hạn mức); chính sách ở code; xác nhận người cho hành động rủi ro; nhật ký kiểm toán; giới hạn bước/chi phí.
-- **Rủi ro**: tiêm lệnh qua nội dung khách gửi; thao tác sai đơn; lạm dụng.
+- **Rủi ro**: prompt injection qua nội dung khách gửi; thao tác sai đơn; lạm dụng.
 - **Đo**: tỷ lệ giải quyết, tỷ lệ chuyển người, vi phạm chính sách = 0 trên bộ đối kháng, chi phí/ticket.
 
 ## Đề 4: Tìm kiếm ngữ nghĩa cho 50 triệu sản phẩm

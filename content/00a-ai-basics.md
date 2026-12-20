@@ -10,6 +10,14 @@ official: no
 - Chọn đúng giữa **luật/code thường**, **ML cổ điển** và **LLM** cho một bài toán cụ thể, kèm lý do.
 - Kể tên các thành phần của một ứng dụng LLM nghiêm túc và các kiểu lỗi đặc trưng.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **LLM**: Large Language Model, mô hình ngôn ngữ lớn: chương trình AI đã đọc rất nhiều văn bản và biết viết tiếp, trả lời, tóm tắt.
+- **ML cổ điển**: Machine Learning: máy tự học quy luật từ dữ liệu có sẵn (ví dụ đoán giá nhà), không phải viết luật bằng tay.
+- **Inference (suy luận)**: Lúc model đã học xong và đang được dùng để trả lời. Khác với training (lúc model đang học).
+- **Pretraining**: Giai đoạn model đọc lượng văn bản khổng lồ để học ngôn ngữ.
+- **Baseline**: Cách làm đơn giản nhất làm mốc so sánh. Nếu cách phức tạp không hơn baseline thì không đáng dùng.
+
 ## Bối cảnh thực tế
 Sai lầm phổ biến nhất của người mới không phải code sai, mà là **dùng LLM cho việc không cần LLM**: gọi mô hình để cộng hai số, kiểm tra định dạng email, hay lọc theo ngày. Kết quả là chậm hơn, đắt hơn và kém ổn định hơn một dòng `if`. Kỹ sư giỏi trả lời trước tiên câu hỏi: "Có cách rẻ và xác định hơn không?"
 

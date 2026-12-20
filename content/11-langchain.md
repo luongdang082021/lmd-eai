@@ -10,8 +10,16 @@ official: no
 - Kiểm thử chain **không gọi mạng** bằng model giả.
 - Quyết định **có nên dùng LangChain** hay gọi SDK trực tiếp, và quản lý rủi ro đổi phiên bản.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **LangChain**: Thư viện Python nối model, prompt, công cụ thành một quy trình.
+- **Chain**: Chuỗi các bước nối nhau.
+- **Runnable**: Mỗi khối trong LangChain, ghép được bằng dấu |.
+- **Parser**: Phần chuyển câu trả lời của model thành dữ liệu có cấu trúc.
+- **SDK**: Bộ thư viện chính thức của nhà cung cấp để gọi dịch vụ của họ.
+
 ## Bối cảnh thực tế
-LangChain là bộ khung ghép các thành phần LLM (prompt, model, retriever, tool, parser) và tích hợp nhiều nhà cung cấp. Nó **tăng tốc** khi bạn cần đổi nhà cung cấp, ghép retriever/tool, theo dõi bằng LangSmith. Nó **gây phiền** khi trừu tượng che mất điều đang xảy ra, và API thay đổi nhanh (đặc biệt giữa các bản lớn). Kỹ sư giỏi dùng nó có chủ đích, **ghim phiên bản**, và vẫn hiểu lời gọi API bên dưới.
+LangChain là bộ khung ghép các thành phần LLM (prompt, model, retriever, tool, parser) và tích hợp nhiều nhà cung cấp. Nó **tăng tốc** khi bạn cần đổi nhà cung cấp, ghép retriever/tool, theo dõi bằng LangSmith. Nó **gây phiền** khi trừu tượng che mất điều đang xảy ra, và API thay đổi nhanh (đặc biệt giữa các bản lớn). Kỹ sư giỏi dùng nó có chủ đích, **cố định phiên bản (pin)**, và vẫn hiểu lời gọi API bên dưới.
 
 ## Mô hình tư duy
 Mọi thành phần là một **Runnable**: nhận đầu vào, trả đầu ra, và có `invoke` (một lần), `batch` (nhiều), `stream` (từng phần), cùng biến thể bất đồng bộ (`ainvoke`...). Toán tử `a | b` tạo chuỗi: đầu ra của `a` thành đầu vào của `b`. Điều này cho bạn **tính ghép nối** và **cách kiểm thử từng mảnh**.
@@ -102,7 +110,7 @@ Mô hình giả cho phép test **prompt, parser, nối chain** nhanh và miễn 
 | Đội chưa quen, tài liệu cũ lệch phiên bản | Cẩn trọng: ví dụ trên mạng thường cho bản cũ |
 
 ## Phiên bản và vận hành
-- **Ghim phiên bản** trong `requirements.txt` (`langchain-core`, `langchain-openai`, `langgraph`, ...) và có test chạy trong CI để bắt thay đổi phá vỡ.
+- **Cố định phiên bản (pin)** trong `requirements.txt` (`langchain-core`, `langchain-openai`, `langgraph`, ...) và có test chạy trong CI để bắt thay đổi phá vỡ.
 - Gói được tách (`langchain-core`, `langchain-community`, `langchain-openai`, `langchain-text-splitters`, ...); import cũ từ `langchain.*` có thể đã bị chuyển/bỏ. Khi gặp `ImportError`/cảnh báo deprecation, **đọc ghi chú phát hành**, đừng đoán.
 - Đặt `timeout`, `max_retries`, giới hạn `max_tokens`; ghi nhật ký số token.
 - Bí mật: khóa lấy từ biến môi trường; bật/tắt theo dõi (tracing) có chủ đích vì nó gửi nội dung lời gọi tới dịch vụ ngoài: **kiểm tra dữ liệu nhạy cảm** trước khi bật.
@@ -111,7 +119,7 @@ Mô hình giả cho phép test **prompt, parser, nối chain** nhanh và miễn 
 | Sai lầm | Hậu quả |
 |---|---|
 | Sao chép ví dụ cũ (API đã đổi) | Lỗi import/hành vi khác |
-| Không ghim phiên bản | CI hỏng sau một lần cập nhật |
+| Không cố định phiên bản (pin) | CI hỏng sau một lần cập nhật |
 | Chain nhiều bước không cần thiết | Chậm, đắt, khó gỡ lỗi |
 | Quên `{{ }}` với JSON trong prompt | Lỗi thiếu biến |
 | Tin `with_structured_output` hơn mức cần | Vẫn có giá trị sai nghĩa; thiếu kiểm tra nghiệp vụ |
@@ -122,7 +130,7 @@ Mô hình giả cho phép test **prompt, parser, nối chain** nhanh và miễn 
 1. Dựng chain phân loại ticket (prompt → model → `with_structured_output(Ticket)` với `Literal`). Viết 3 test với `FakeListChatModel` hoặc mô hình giả tự viết.
 2. Thêm few-shot: so độ chính xác trước-sau trên 13 ticket của `lab_prompt_eval.py` (dùng khóa thật hoặc giả lập).
 3. Viết cùng chức năng bằng SDK `openai` trực tiếp; so sánh số dòng, độ dễ gỡ lỗi, độ trễ; viết 5 dòng kết luận khi nào bạn chọn cách nào.
-4. Chạy `pip list | grep -i lang`, ghim phiên bản vào `requirements.txt`, thêm bước kiểm tra import trong CI.
+4. Chạy `pip list | grep -i lang`, cố định phiên bản (pin) vào `requirements.txt`, thêm bước kiểm tra import trong CI.
 
 Tiêu chí đạt: có test không cần mạng; số liệu trước-sau; kết luận rõ ràng; phiên bản được ghim.
 
@@ -134,4 +142,4 @@ Tiêu chí đạt: có test không cần mạng; số liệu trước-sau; kết
 ## Tự kiểm tra
 - [ ] Giải thích được Runnable và `|`
 - [ ] Viết được test chain không cần mạng
-- [ ] Nêu được 3 lý do ghim phiên bản
+- [ ] Nêu được 3 lý do cố định phiên bản (pin)

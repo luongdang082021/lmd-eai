@@ -10,6 +10,14 @@ official: no
 - Thiết kế **lập chỉ mục idempotent** (chạy lại không tạo bản sao) và xử lý cập nhật/xóa.
 - Quyết định khi nào Chroma đủ, khi nào cần hệ thống khác.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Vector database**: Cơ sở dữ liệu chuyên lưu embedding và tìm các mục gần nghĩa nhất.
+- **Collection**: Một 'bảng' trong Chroma.
+- **Metadata**: Thông tin kèm theo mỗi mục (nguồn, ngày, phòng ban) để lọc.
+- **Upsert**: Thêm mới, hoặc ghi đè nếu id đã có.
+- **Metric (khoảng cách)**: Cách đo xa hay gần. Với khoảng cách thì nhỏ là gần.
+
 ## Bối cảnh thực tế
 Chroma là cơ sở dữ liệu vector nhúng được, chạy trong tiến trình Python hoặc dạng máy chủ: lý tưởng cho nguyên mẫu, công cụ nội bộ, bộ dữ liệu vừa. Nó giúp bạn khỏi tự viết lưu trữ, lọc và chỉ mục (xem `lab_vector_index.py` để hiểu bên dưới có gì). Giá trị thật nằm ở **thiết kế dữ liệu quanh nó**: id, metadata, phiên bản.
 

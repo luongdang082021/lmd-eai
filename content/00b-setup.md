@@ -9,6 +9,13 @@ official: no
 - Quản lý bí mật đúng cách: biến môi trường, `.env`, không bao giờ commit key.
 - Dùng Git theo quy trình làm việc nhóm: nhánh, commit nhỏ, pull request.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Biến môi trường**: Giá trị cài ở máy (ví dụ API key) để code đọc, khỏi viết thẳng trong file code.
+- **Virtual environment (venv)**: Một thư mục Python riêng cho từng dự án, để các thư viện không lẫn vào nhau.
+- **Pin (cố định phiên bản)**: Ghi rõ dùng đúng bản 1.2.3 của thư viện, để hôm nay chạy được thì mai cũng chạy được.
+- **API key**: Mật khẩu để chương trình của bạn gọi dịch vụ. Lộ key là người khác dùng tiền của bạn.
+
 ## Bối cảnh thực tế
 "Chạy được trên máy tôi" là câu tốn thời gian nhất của mọi đội. Dự án không tái lập được sẽ chết khi có người mới vào, khi đổi máy, hoặc khi CI chạy. Với dự án AI còn thêm một rủi ro: **API key lộ trên GitHub bị quét bởi bot trong vài phút** và có thể bị lạm dụng, tốn tiền và vi phạm dữ liệu. Thói quen đúng phải có từ ngày đầu.
 
@@ -27,7 +34,7 @@ python -m pip freeze > requirements.txt
 ```
 Dùng `python -m pip` thay vì `pip` để chắc chắn cài vào đúng trình thông dịch. Nếu PowerShell chặn kích hoạt, chạy `Set-ExecutionPolicy -Scope Process RemoteSigned` rồi thử lại. Trên Windows, **WSL2** cho môi trường Linux gần với máy chủ thật, nên cân nhắc nếu bạn làm DevOps hay AI.
 
-**Ghim phiên bản.** `pip freeze` ghi chính xác phiên bản đang chạy. Thư viện AI (đặc biệt LangChain, SDK nhà cung cấp) đổi API nhanh; không ghim thì dự án chạy hôm nay có thể hỏng tuần sau khi ai đó cài lại. Với dự án thật, tách `requirements.in` (thư viện bạn chọn) và file khóa phiên bản sinh ra từ nó.
+**Cố định phiên bản (pin).** `pip freeze` ghi chính xác phiên bản đang chạy. Thư viện AI (đặc biệt LangChain, SDK nhà cung cấp) đổi API nhanh; không cố định phiên bản thì dự án chạy hôm nay có thể hỏng tuần sau khi ai đó cài lại. Với dự án thật, tách `requirements.in` (thư viện bạn chọn) và file khóa phiên bản sinh ra từ nó.
 
 ## Cấu trúc dự án gợi ý
 ```text
@@ -106,7 +113,7 @@ Tiêu chí đạt: clone về máy sạch, làm theo README là chạy được 
 
 ## Câu hỏi phỏng vấn
 - *"Bạn làm gì khi phát hiện đã commit API key?"* Thu hồi và tạo key mới ngay; kiểm tra log sử dụng xem có lạm dụng; sau đó mới dọn lịch sử (git filter-repo) và thêm biện pháp phòng ngừa (secret scanning, pre-commit hook).
-- *"Vì sao ghim phiên bản thư viện?"* Để build tái lập được; thư viện AI hay thay đổi API phá vỡ tương thích giữa các bản.
+- *"Vì sao cố định phiên bản (pin) thư viện?"* Để build tái lập được; thư viện AI hay thay đổi API phá vỡ tương thích giữa các bản.
 
 ## Tự kiểm tra
 - [ ] Giải thích được vì sao dùng `python -m pip`

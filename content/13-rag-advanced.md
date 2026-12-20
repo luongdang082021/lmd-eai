@@ -12,6 +12,16 @@ official: no
 
 Mã: [lab_bm25.py](examples/lab_bm25.py), [lab_hybrid_rrf.py](examples/lab_hybrid_rrf.py), [lab_retrieval_metrics.py](examples/lab_retrieval_metrics.py).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Hybrid search**: Kết hợp tìm theo từ khóa (BM25) và tìm theo ý nghĩa (vector).
+- **BM25**: Công thức chấm điểm tìm kiếm theo từ khóa.
+- **RRF**: Cách gộp nhiều bảng xếp hạng thành một.
+- **Rerank**: Bước chấm lại thứ tự các kết quả tìm được cho chính xác hơn.
+- **HyDE**: Cho model viết một câu trả lời giả định rồi dùng nó để tìm kiếm.
+- **Graph RAG**: RAG dùng đồ thị quan hệ giữa các thực thể (người, công ty, sản phẩm).
+- **MMR**: Chọn kết quả vừa liên quan vừa khác nhau, tránh trùng lặp.
+
 ## Bối cảnh thực tế
 RAG cơ bản (chia đoạn → vector → top-k) đủ cho nhiều bài toán, rồi gặp trần: không tìm ra mã lỗi, câu hỏi tổng hợp nhiều tài liệu, truy vấn mơ hồ, kết quả trùng lặp. Mỗi kỹ thuật nâng cao **chữa một loại bệnh cụ thể** và có chi phí (độ trễ, tiền, độ phức tạp). Nguyên tắc: **chẩn đoán bằng số liệu, thêm một kỹ thuật, đo lại, giữ nếu có lợi**.
 

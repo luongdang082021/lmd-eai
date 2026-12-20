@@ -5,77 +5,77 @@ session: Mở rộng - tự biên soạn
 official: no
 ---
 ## Mục tiêu học tập
-- Nhận diện và **đo** thiên lệch/bất công của hệ thống AI, thay vì chỉ nói "cần công bằng".
-- Áp dụng nguyên tắc **bảo vệ dữ liệu cá nhân** khi thiết kế và dùng AI (thu thập tối thiểu, ẩn danh, quyền của chủ thể dữ liệu).
-- Hiểu các vấn đề **bản quyền, minh bạch, giải thích, trách nhiệm giải trình**.
-- Nắm **bức tranh pháp lý** ở Việt Nam và EU, và biết hỏi gì với bộ phận pháp chế.
-- Có một **quy trình rà soát rủi ro** cho dự án AI trước khi đưa vào sử dụng.
+- Nhận ra và **đo được** thiên lệch (bias, hệ thống đối xử bất công với một nhóm người) của AI, thay vì chỉ nói chung chung "cần công bằng".
+- Áp dụng nguyên tắc **bảo vệ dữ liệu cá nhân** khi thiết kế và dùng AI: chỉ thu thập phần cần thiết, che thông tin nhận dạng, tôn trọng quyền của người có dữ liệu.
+- Hiểu các vấn đề về **bản quyền, minh bạch** (cho người dùng biết đang dùng AI), **giải thích** (nói được vì sao AI ra quyết định đó) và **trách nhiệm** (ai chịu khi AI sai).
+- Nắm bức tranh pháp luật ở Việt Nam và EU, và biết nên hỏi bộ phận pháp chế những câu gì.
+- Có một quy trình rà soát rủi ro cho dự án AI trước khi đưa vào dùng thật.
 
 > Lưu ý: bài này cung cấp kiến thức tổng quan để bạn đặt đúng câu hỏi; **không phải tư vấn pháp lý**. Luật và văn bản hướng dẫn đang thay đổi nhanh; thông tin dưới đây tổng hợp từ các nguồn công khai đến tháng 12/2026. Luôn kiểm tra văn bản hiện hành và hỏi chuyên gia pháp lý cho quyết định có hậu quả.
 
 Mã: [lab_fairness.py](examples/lab_fairness.py), [lab_injection_guard.py](examples/lab_injection_guard.py).
 
 ## Bối cảnh thực tế
-Sự cố AI phần lớn không do "AI nổi loạn" mà do những lỗi con người thiết kế quen thuộc: dữ liệu thiên lệch cho kết quả bất công; dán dữ liệu khách hàng vào công cụ không được duyệt; nội dung do AI tạo gây hiểu lầm hoặc vi phạm bản quyền; hệ thống tự động ra quyết định ảnh hưởng đến người (tuyển dụng, tín dụng) mà không ai giải thích hay xem lại được. Trách nhiệm là một phần của chất lượng kỹ thuật, và ngày càng là **nghĩa vụ pháp lý**.
+Phần lớn sự cố AI không phải do "AI nổi loạn", mà do những lỗi quen thuộc của con người: dữ liệu thiên lệch nên kết quả bất công; nhân viên dán dữ liệu khách hàng vào một công cụ chưa được duyệt; nội dung AI tạo ra gây hiểu lầm hoặc vi phạm bản quyền; hệ thống tự động quyết định chuyện ảnh hưởng đến con người (tuyển dụng, cho vay) mà không ai giải thích hay xem lại được. Làm AI có trách nhiệm là một phần của chất lượng kỹ thuật, và ngày càng trở thành **nghĩa vụ theo luật**.
 
 ## Năm trụ cột
 | Trụ cột | Câu hỏi chính |
 |---|---|
 | Công bằng | Hệ thống có đối xử khác nhau giữa các nhóm người không? |
-| Riêng tư và an ninh dữ liệu | Dữ liệu cá nhân được thu, dùng, lưu, chia sẻ thế nào, có cơ sở hợp pháp không? |
+| Riêng tư và an toàn dữ liệu | Dữ liệu cá nhân được thu thập, sử dụng, lưu trữ, chia sẻ ra sao? Có căn cứ hợp pháp không? |
 | Minh bạch và giải thích | Người dùng biết họ đang tương tác với AI không? Có giải thích được quyết định không? |
-| An toàn và độ tin cậy | Hệ thống có thể gây hại khi sai không, và có kiểm soát/giám sát của con người không? |
-| Trách nhiệm giải trình | Ai chịu trách nhiệm, có nhật ký, có cách khiếu nại và sửa không? |
+| An toàn và độ tin cậy | Nếu hệ thống sai thì có gây hại không? Có người giám sát và can thiệp được không? |
+| Trách nhiệm | Ai chịu trách nhiệm? Có ghi nhật ký (log) không? Người bị ảnh hưởng có cách khiếu nại và được sửa không? |
 
 ## Thiên lệch và công bằng
 **Nguồn thiên lệch**
 - **Dữ liệu** không đại diện hoặc phản ánh định kiến lịch sử (ví dụ dữ liệu tuyển dụng quá khứ thiên về một nhóm).
 - **Nhãn** do người gắn mang định kiến.
-- **Biến đại diện (proxy)**: bỏ cột "giới tính" nhưng giữ biến tương quan mạnh (khu vực, trường học) vẫn gây thiên lệch.
+- **Biến thay thế (proxy)**: dù đã bỏ cột "giới tính", nếu còn các cột liên quan chặt chẽ đến giới tính (khu vực sống, trường đã học), hệ thống vẫn phân biệt đối xử gián tiếp.
 - **Mô hình ngôn ngữ** học khuôn mẫu từ văn bản; chất lượng kém hơn với phương ngữ/ngôn ngữ ít tài nguyên.
-- **Vòng phản hồi**: hệ thống ảnh hưởng dữ liệu tương lai, củng cố thiên lệch.
-**Cách đo**: tách chỉ số **theo nhóm**: tỷ lệ được chọn, recall, tỷ lệ báo nhầm; so tỷ lệ chênh lệch. `lab_fairness.py` mô phỏng hai nhóm có năng lực thật như nhau nhưng điểm của nhóm B bị lệch nhẹ: tỷ lệ chọn của B bằng khoảng 0,68 so với A (dưới quy tắc 4/5 tham khảo là 0,80), recall B chỉ khoảng 68% so với 86% của A, trong khi tổng thể trông tạm ổn.
-**Lưu ý quan trọng**: không có một định nghĩa công bằng duy nhất; các tiêu chí (cân bằng tỷ lệ chọn, cân bằng recall, hiệu chỉnh) **không thể thỏa mãn đồng thời** trong mọi tình huống. Việc chọn tiêu chí là **quyết định giá trị**, cần người có thẩm quyền và bối cảnh pháp lý. Đừng giấu nó trong code.
-**Giảm thiểu**: dữ liệu đại diện hơn, kiểm tra proxy, đo theo nhóm trước và sau triển khai, con người xem xét quyết định ảnh hưởng lớn, kênh khiếu nại, tài liệu hóa giới hạn đã biết. Với LLM: thử nghiệm bằng bộ câu hỏi thay đổi tên/giới/vùng miền và xem câu trả lời có thay đổi không.
+- **Vòng lặp tự củng cố** (feedback loop): kết quả của hệ thống trở thành dữ liệu cho lần học sau, nên thiên lệch cứ lặp lại và nặng dần.
+**Cách đo**: tính các chỉ số **riêng cho từng nhóm**: tỷ lệ được chọn, recall (trong số người đáng được chọn, hệ thống chọn được bao nhiêu phần trăm), tỷ lệ báo nhầm; rồi so sánh các nhóm với nhau. `lab_fairness.py` mô phỏng hai nhóm có năng lực thật như nhau nhưng điểm của nhóm B bị lệch nhẹ: tỷ lệ chọn của B bằng khoảng 0,68 so với A (thấp hơn mức 0,80 của "quy tắc 4/5", một ngưỡng tham khảo thường dùng), recall B chỉ khoảng 68% so với 86% của A, trong khi con số chung cho cả hai nhóm trông vẫn tạm ổn.
+**Lưu ý quan trọng**: không có một định nghĩa công bằng duy nhất; các tiêu chí (cùng tỷ lệ được chọn, cùng recall, điểm số phản ánh đúng xác suất thật) **không thể đạt được cùng lúc** trong mọi tình huống. Chọn tiêu chí nào là một **quyết định về giá trị**, phải do người có thẩm quyền quyết định, có tính đến luật. Đừng để nó nằm ngầm trong code.
+**Cách giảm thiểu**: dùng dữ liệu đại diện hơn, kiểm tra biến thay thế, đo theo nhóm cả trước và sau khi triển khai, để con người xem xét các quyết định quan trọng, có kênh khiếu nại, và ghi rõ các giới hạn đã biết. Với LLM: thử cùng một câu hỏi nhưng đổi tên, giới tính, vùng miền của nhân vật, rồi xem câu trả lời có đổi không.
 
 ## Quyền riêng tư và dữ liệu cá nhân
 **Nguyên tắc nền** (xuất hiện ở hầu hết khung pháp lý hiện đại):
-1. **Hợp pháp, mục đích rõ ràng, thông báo**: có cơ sở (ví dụ đồng ý) và nói rõ dùng để làm gì.
-2. **Tối thiểu hóa**: chỉ thu và đưa vào mô hình những gì cần.
-3. **Giới hạn lưu trữ**: xóa khi hết mục đích.
-4. **Bảo mật**: mã hóa, phân quyền, nhật ký.
-5. **Quyền của chủ thể dữ liệu**: truy cập, chỉnh sửa, xóa, rút lại đồng ý (quyền cụ thể phụ thuộc luật).
-6. **Chuyển dữ liệu xuyên biên giới** và dùng nhà cung cấp bên thứ ba: cần đánh giá và hợp đồng.
+1. **Hợp pháp, mục đích rõ ràng, có thông báo**: có căn cứ (ví dụ người dùng đồng ý) và nói rõ dữ liệu dùng để làm gì.
+2. **Tối thiểu hóa** (data minimization): chỉ thu thập và đưa cho model những gì thật sự cần.
+3. **Giới hạn thời gian lưu**: xóa khi không còn cần cho mục đích ban đầu.
+4. **Bảo mật**: mã hóa, phân quyền truy cập, ghi nhật ký.
+5. **Quyền của người có dữ liệu**: được xem, sửa, xóa dữ liệu và rút lại sự đồng ý (quyền cụ thể tùy luật từng nước).
+6. **Chuyển dữ liệu ra nước ngoài** và dùng nhà cung cấp bên thứ ba: cần đánh giá rủi ro và có hợp đồng.
 **Áp dụng cho AI**
-- Trước khi gửi dữ liệu cho dịch vụ model: **ẩn danh/che** (`redact_pii`), đủ cho mục đích; kiểm tra điều khoản (có dùng dữ liệu để huấn luyện không, lưu bao lâu, ở đâu).
-- **Nhật ký và dấu vết** chứa nội dung người dùng là dữ liệu cá nhân: giới hạn thời gian, truy cập, ẩn PII.
-- **RAG**: chỉ mục vector chứa dữ liệu nhạy cảm cần cùng mức bảo vệ như văn bản gốc; áp **quyền truy cập theo người dùng** và hỗ trợ **xóa theo yêu cầu**.
-- **Tinh chỉnh bằng dữ liệu cá nhân**: khó "quên" sau khi huấn luyện; cân nhắc kỹ, ưu tiên RAG (xóa được).
-- **Rò rỉ qua đầu ra**: model có thể lặp lại dữ liệu huấn luyện/ngữ cảnh; lọc đầu ra, kiểm tra.
-- **Tiêm lệnh dẫn đến lộ dữ liệu**: nội dung độc hại ép trợ lý gửi dữ liệu ra ngoài; quyền tối thiểu, chặn đường ra (bài An toàn, Agent).
-- **Dữ liệu nhạy cảm** (sức khỏe, sinh trắc học, tài chính, trẻ em): yêu cầu chặt hơn; thường cần đánh giá tác động và phê duyệt riêng.
+- Trước khi gửi dữ liệu cho dịch vụ model: **che thông tin nhận dạng** (PII, ví dụ dùng hàm `redact_pii`), chỉ giữ lại phần đủ cho mục đích. Đọc kỹ điều khoản của nhà cung cấp: họ có dùng dữ liệu của bạn để huấn luyện không, lưu bao lâu, lưu ở đâu.
+- **Nhật ký (log) và dấu vết** có chứa nội dung người dùng gõ vào cũng là dữ liệu cá nhân: hãy giới hạn thời gian lưu, giới hạn người xem và che PII.
+- **RAG**: kho vector (vector index) chứa dữ liệu nhạy cảm phải được bảo vệ như chính tài liệu gốc. Hãy giới hạn **quyền xem theo từng người dùng** và có cách **xóa dữ liệu khi được yêu cầu**.
+- **Tinh chỉnh bằng dữ liệu cá nhân**: sau khi huấn luyện, model rất khó "quên" dữ liệu đó. Hãy cân nhắc kỹ và ưu tiên RAG, vì dữ liệu trong RAG xóa được.
+- **Lộ dữ liệu qua câu trả lời**: model có thể lặp lại dữ liệu đã học hoặc dữ liệu có trong prompt. Hãy lọc và kiểm tra câu trả lời trước khi hiển thị.
+- **Prompt injection dẫn đến lộ dữ liệu**: nội dung độc hại (ví dụ nằm trong một email hoặc trang web) đánh lừa trợ lý gửi dữ liệu ra ngoài. Cách phòng: chỉ cấp quyền tối thiểu và chặn các đường gửi dữ liệu ra ngoài (xem bài An toàn và bài Agent).
+- **Dữ liệu nhạy cảm** (sức khỏe, sinh trắc học như vân tay và khuôn mặt, tài chính, trẻ em): luật yêu cầu chặt hơn, thường phải đánh giá tác động và xin phê duyệt riêng.
 
 ## Bản quyền và sở hữu trí tuệ
 Đây là lĩnh vực **đang tranh luận và thay đổi**, khác nhau giữa các nước. Các câu hỏi thực tế:
-- **Đầu vào**: bạn có quyền dùng nội dung này làm dữ liệu cho AI (huấn luyện, RAG, tinh chỉnh) không? Giấy phép của tài liệu, dữ liệu mua, nội dung web.
-- **Đầu ra**: ai sở hữu nội dung AI tạo? Nhiều hệ thống pháp luật không công nhận quyền tác giả cho nội dung hoàn toàn do máy tạo, hoặc chỉ công nhận phần đóng góp sáng tạo của con người; điều khoản của nhà cung cấp quy định thêm. Hỏi pháp chế trước khi dùng thương mại hoặc đăng ký quyền.
-- **Rủi ro sao chép**: đầu ra có thể giống tác phẩm có bản quyền; kiểm tra trước khi xuất bản, đặc biệt với hình ảnh, văn bản dài, mã nguồn.
-- **Giấy phép mã nguồn mở** khi dùng mã do AI gợi ý: kiểm tra, dùng công cụ quét giấy phép, quy định nội bộ.
-- **Giấy phép model** (open-weight): đọc điều kiện sử dụng (bài Llama 3).
-Thực hành: ghi lại **nguồn dữ liệu và giấy phép**, có chính sách nội bộ về dùng nội dung AI tạo, rà soát nội dung quan trọng bằng người.
+- **Đầu vào**: bạn có quyền dùng nội dung này cho AI (để huấn luyện, RAG, tinh chỉnh) không? Cần xem giấy phép của tài liệu, dữ liệu mua về, nội dung lấy từ web.
+- **Đầu ra**: ai sở hữu nội dung do AI tạo? Nhiều nước không công nhận quyền tác giả cho nội dung hoàn toàn do máy tạo, hoặc chỉ công nhận phần sáng tạo của con người; điều khoản của nhà cung cấp cũng có quy định riêng. Hãy hỏi bộ phận pháp chế trước khi dùng cho mục đích thương mại hoặc đăng ký quyền.
+- **Rủi ro giống tác phẩm có sẵn**: nội dung AI tạo ra có thể giống tác phẩm có bản quyền. Hãy kiểm tra trước khi xuất bản, nhất là với hình ảnh, văn bản dài và code.
+- **Giấy phép mã nguồn mở** khi dùng code do AI gợi ý: code đó có thể giống một đoạn code có giấy phép ràng buộc. Hãy dùng công cụ quét giấy phép và có quy định nội bộ.
+- **Giấy phép của model** (loại open-weight, tức công bố trọng số để tải về dùng): đọc kỹ điều kiện sử dụng (xem bài Llama 3).
+Nên làm: ghi lại **nguồn và giấy phép của dữ liệu**, có chính sách nội bộ về việc dùng nội dung do AI tạo, và để người xem lại các nội dung quan trọng.
 
 ## Minh bạch, giải thích, trách nhiệm
-- **Báo cho người dùng biết** khi họ đang tương tác với AI hoặc khi nội dung là do AI tạo/chỉnh sửa (nhiều quy định hiện hành và sắp áp dụng yêu cầu điều này).
-- **Giải thích**: với quyết định ảnh hưởng đến người, cung cấp **lý do có thể hiểu và cách khiếu nại**; lưu bằng chứng (nguồn trích dẫn, đầu vào, phiên bản mô hình).
-- **Con người trong vòng lặp** cho quyết định hệ trọng; nhưng "con người ký duyệt" không có ý nghĩa nếu họ không có thời gian/thông tin/quyền để thật sự xem xét (hiện tượng **thiên lệch tự động hóa**: tin máy quá mức).
-- **Tài liệu hóa**: thẻ model/hệ thống (mục đích, dữ liệu, giới hạn, kết quả đánh giá, rủi ro đã biết, người chịu trách nhiệm).
-- **Nhật ký và kiểm toán** để có thể điều tra sự cố.
+- **Báo cho người dùng biết** khi họ đang trò chuyện với AI, hoặc khi nội dung do AI tạo hay chỉnh sửa (nhiều quy định đang có hiệu lực hoặc sắp áp dụng yêu cầu điều này).
+- **Giải thích**: với quyết định ảnh hưởng đến con người, hãy đưa ra **lý do mà người thường hiểu được và cách khiếu nại**. Lưu lại bằng chứng: nguồn đã trích dẫn, dữ liệu đầu vào, phiên bản model.
+- **Có con người tham gia quyết định** (human-in-the-loop) với những việc hệ trọng. Nhưng việc "có người ký duyệt" chỉ có ý nghĩa khi người đó có đủ thời gian, thông tin và quyền để thật sự xem xét. Nếu không, sẽ xảy ra **automation bias** (thiên lệch tự động hóa): người duyệt tin máy một cách thiếu cân nhắc và bấm duyệt cho xong.
+- **Ghi tài liệu**: lập một "thẻ mô tả" (model card hoặc system card) gồm mục đích, dữ liệu dùng, giới hạn, kết quả đánh giá, rủi ro đã biết và người chịu trách nhiệm.
+- **Ghi nhật ký và cho phép kiểm toán** để có thể điều tra khi có sự cố.
 
 ## Tác động xã hội và công việc
-- AI thay đổi **nhiệm vụ** trong nghề nhiều hơn xóa bỏ cả nghề: các việc lặp lại, soạn thảo, tra cứu thay đổi nhanh nhất. Giá trị chuyển sang **phán đoán, hiểu bối cảnh, kiểm chứng, giao tiếp, trách nhiệm**.
-- Tổ chức cần **đào tạo kỹ năng AI** (nhiều quy định, như EU AI Act, đã đặt nghĩa vụ về hiểu biết AI cho nhân sự liên quan) và chính sách rõ để dùng an toàn.
-- Cân nhắc **tác động môi trường** (năng lượng tính toán): chọn model đủ dùng, cache, tránh gọi thừa cũng là hành động có trách nhiệm.
-- **Tiếp cận công bằng**: chất lượng thấp hơn cho ngôn ngữ ít tài nguyên và người khuyết tật có thể mở rộng khoảng cách; thử nghiệm với người dùng đa dạng.
+- AI thường thay đổi **từng nhiệm vụ** trong một nghề nhiều hơn là xóa bỏ cả nghề. Những việc lặp lại, soạn thảo, tra cứu thay đổi nhanh nhất. Giá trị của con người dịch chuyển sang **phán đoán, hiểu bối cảnh, kiểm chứng, giao tiếp và chịu trách nhiệm**.
+- Tổ chức cần **đào tạo nhân viên dùng AI** (một số luật, như EU AI Act, đã yêu cầu nhân sự liên quan phải có hiểu biết về AI) và có chính sách rõ ràng để dùng an toàn.
+- Cân nhắc **tác động môi trường** (chạy AI tốn điện): chọn model vừa đủ dùng, dùng cache (lưu kết quả cũ để khỏi tính lại), tránh gọi model thừa cũng là cách làm có trách nhiệm.
+- **Ai cũng dùng được**: nếu AI kém hơn với ngôn ngữ ít dữ liệu hoặc với người khuyết tật thì khoảng cách bất bình đẳng sẽ lớn hơn. Hãy thử nghiệm với nhiều nhóm người dùng khác nhau.
 
 ## Bức tranh pháp lý (tổng quan, đến 12/2026)
 ### Việt Nam
@@ -85,12 +85,12 @@ Thực hành: ghi lại **nguồn dữ liệu và giấy phép**, có chính sá
 - **Luật Công nghiệp công nghệ số** (hiệu lực từ 1/1/2026) và các luật về an ninh mạng, sở hữu trí tuệ cũng liên quan.
 - Hệ quả thực tế: dự án AI xử lý dữ liệu cá nhân cần **cơ sở pháp lý, thông báo, đánh giá tác động, biện pháp bảo vệ**; hệ thống thuộc diện rủi ro cao cần **phân loại, đánh giá, giám sát, báo cáo sự cố**; nội dung AI tạo ra có thể cần **gắn nhãn**.
 ### Liên minh châu Âu (nếu phục vụ người dùng EU)
-- **EU AI Act** áp dụng theo giai đoạn: các thực hành bị cấm và nghĩa vụ **hiểu biết về AI** áp dụng từ 2/2/2025; quy tắc cho **model AI đa dụng** từ 2/8/2025; nghĩa vụ **minh bạch** (Điều 50, như báo cho người dùng biết họ tương tác với AI, gắn nhãn nội dung tổng hợp) từ 2/8/2026, với giai đoạn chuyển tiếp đến 2/12/2026 cho một số hệ thống đã ra thị trường trước đó; hạn áp dụng cho **hệ thống rủi ro cao** đã được lùi (theo gói "Digital Omnibus") đến 2/12/2027 (danh mục Phụ lục III) và 8/2028 (Phụ lục I).
+- **EU AI Act** (đạo luật AI của EU) áp dụng theo từng giai đoạn: các hành vi bị cấm và nghĩa vụ **hiểu biết về AI** áp dụng từ 2/2/2025; quy tắc cho **model AI đa dụng** từ 2/8/2025; nghĩa vụ **minh bạch** (Điều 50, như báo cho người dùng biết họ tương tác với AI, gắn nhãn nội dung tổng hợp) từ 2/8/2026, với giai đoạn chuyển tiếp đến 2/12/2026 cho một số hệ thống đã ra thị trường trước đó; hạn áp dụng cho **hệ thống rủi ro cao** đã được lùi (theo gói "Digital Omnibus") đến 2/12/2027 (danh mục Phụ lục III) và 8/2028 (Phụ lục I).
 - **GDPR** vẫn áp dụng song song cho dữ liệu cá nhân.
 - Đây là khung tham chiếu ảnh hưởng tới nhiều nước; công ty phục vụ khách EU hoặc đối tác EU thường được yêu cầu tuân thủ theo hợp đồng.
 ### Quốc tế và tiêu chuẩn
-Khung quản trị rủi ro AI như NIST AI RMF và tiêu chuẩn ISO/IEC 42001 (hệ thống quản lý AI) được nhiều tổ chức dùng làm cấu trúc nội bộ.
-**Việc nên làm**: lập danh mục các hệ thống AI trong tổ chức, phân loại rủi ro, chỉ định người chịu trách nhiệm, và để pháp chế/DPO xác nhận nghĩa vụ cụ thể.
+Nhiều tổ chức dùng các khung có sẵn để tự xây quy trình quản lý rủi ro AI, ví dụ NIST AI RMF (khung quản lý rủi ro AI của Mỹ) và tiêu chuẩn ISO/IEC 42001 (tiêu chuẩn về hệ thống quản lý AI).
+**Việc nên làm**: lập danh sách các hệ thống AI trong tổ chức, phân loại mức rủi ro, giao người chịu trách nhiệm, và nhờ bộ phận pháp chế hoặc DPO (người phụ trách bảo vệ dữ liệu) xác nhận các nghĩa vụ cụ thể.
 
 ## Quy trình rà soát rủi ro trước khi triển khai (10 câu)
 1. Mục đích và người dùng là ai? Quyết định nào bị ảnh hưởng?
@@ -100,10 +100,10 @@ Khung quản trị rủi ro AI như NIST AI RMF và tiêu chuẩn ISO/IEC 42001 
 5. Đã đo hiệu năng **theo nhóm** chưa? Kết quả ra sao?
 6. Người dùng có được thông báo về AI không? Có cách khiếu nại/yêu cầu người xem xét?
 7. Có kiểm soát con người đủ ý nghĩa không?
-8. Rủi ro an ninh (tiêm lệnh, rò rỉ) và biện pháp?
+8. Rủi ro an ninh (prompt injection, rò rỉ) và biện pháp?
 9. Bản quyền của dữ liệu đầu vào và nội dung đầu ra?
 10. Nhật ký, giám sát, kế hoạch xử lý sự cố, ai chịu trách nhiệm?
-Câu trả lời "chưa biết" là **công việc còn phải làm**, chưa phải lý do để dừng; nhưng hệ thống rủi ro cao không nên ra mắt khi các câu 2, 5, 7 chưa có lời đáp.
+Nếu câu trả lời là "chưa biết" thì đó là **việc cần làm tiếp**, chưa chắc là lý do dừng dự án. Tuy nhiên, hệ thống rủi ro cao không nên ra mắt khi các câu 2, 5, 7 vẫn chưa có lời đáp.
 
 ## Sai lầm thực tế
 | Sai lầm | Hậu quả |

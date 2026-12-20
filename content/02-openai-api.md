@@ -12,6 +12,14 @@ official: yes
 
 Mã mẫu: [a02_work_instructions.py](examples/a02_work_instructions.py), [a03_meeting_summarizer.py](examples/a03_meeting_summarizer.py), [structured_extract.py](examples/structured_extract.py), [lab_cost_estimator.py](examples/lab_cost_estimator.py). Nếu cần ôn: [Lần đầu gọi API](#/lesson/00g-first-call), [LLM hoạt động thế nào](#/lesson/00f-how-llm-works).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Schema**: Bản mô tả dữ liệu phải có những trường nào, kiểu gì.
+- **Structured Outputs**: Tính năng ép model trả JSON đúng schema bạn đưa.
+- **Refusal**: Khi model từ chối trả lời, nên code phải xử lý trường hợp này.
+- **Map-reduce / refine**: Hai cách tóm tắt văn bản dài. Map-reduce: tóm tắt từng đoạn rồi gộp. Refine: vừa đọc vừa cập nhật bản tóm tắt.
+- **Validate**: Kiểm tra kết quả bằng code (đúng dạng, đúng quy tắc) trước khi dùng.
+
 ## Bối cảnh thực tế
 Phần lớn tính năng LLM trong sản phẩm thực chất là **một hàm với đầu vào là văn bản và đầu ra là dữ liệu**: tóm tắt thành các trường, trích thông tin từ email, phân loại ticket. Thành bại không nằm ở lời gọi API mà ở ba việc xung quanh: (1) prompt đủ rõ để kết quả ổn định, (2) đầu ra đủ chặt để code phía sau không vỡ, (3) xử lý đầu vào quá dài hoặc quá nhiều mà không phá chi phí. Bài này đi qua cả ba.
 
@@ -35,7 +43,7 @@ print(res.choices[0].message.content, res.usage)
 ```
 | Tham số | Tác dụng | Lưu ý thực tế |
 |---|---|---|
-| `model` | Chọn mô hình | Đặt qua biến môi trường; với Azure là **tên triển khai**. Ghim phiên bản (snapshot) khi cần ổn định |
+| `model` | Chọn mô hình | Đặt qua biến môi trường; với Azure là **tên triển khai**. Cố định phiên bản (pin) (snapshot) khi cần ổn định |
 | `messages` | Hội thoại | Vai `system` (một số model mới dùng vai `developer` cho vai trò tương đương; xem tài liệu model) |
 | `temperature` / `top_p` | Độ ngẫu nhiên | Thường chỉ chỉnh một trong hai; một số model suy luận không cho chỉnh |
 | `max_tokens` hoặc `max_completion_tokens` | Giới hạn đầu ra | Tên khác nhau theo model/API; chặn chi phí và độ trễ. Đặt thấp quá thì `finish_reason="length"` |

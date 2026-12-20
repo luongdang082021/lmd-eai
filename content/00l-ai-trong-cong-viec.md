@@ -13,6 +13,12 @@ official: no
 
 Bài này dành cho cả người không viết code. Người làm kỹ thuật cũng nên đọc: đây là cách bạn hướng dẫn đồng nghiệp và người dùng cuối.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Prompt**: Đoạn chữ bạn gửi cho AI.
+- **Hallucination (ảo giác)**: AI nói điều sai nhưng nghe rất tự tin, hoặc bịa nguồn.
+- **Dữ liệu nhạy cảm**: Thông tin không nên gửi cho dịch vụ bên ngoài: dữ liệu khách hàng, hợp đồng, mật khẩu, thông tin cá nhân.
+
 ## Bối cảnh thực tế
 Hầu hết giá trị của AI với người đi làm không đến từ hệ thống phức tạp mà từ việc dùng **trợ lý hội thoại** (chatbot) đúng cách cho các việc lặp lại: soạn thảo, tóm tắt, dịch, phân tích, học kiến thức mới, nghĩ ý tưởng. Hai nhóm người thất vọng: nhóm tin tuyệt đối (gặp thông tin bịa, gửi đi, gây hậu quả) và nhóm bỏ cuộc sau một lần thử tệ (vì hỏi quá chung chung). Phương pháp trong bài giúp tránh cả hai.
 

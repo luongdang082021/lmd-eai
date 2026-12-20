@@ -12,6 +12,15 @@ official: no
 
 Mã: [lab_prompt_eval.py](examples/lab_prompt_eval.py), [lab_rag_eval.py](examples/lab_rag_eval.py), [lab_retrieval_metrics.py](examples/lab_retrieval_metrics.py).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Golden set**: Bộ câu hỏi mẫu có đáp án chuẩn.
+- **Regression**: Lỗi cũ quay lại sau khi sửa chỗ khác.
+- **LLM-as-judge**: Dùng model khác để chấm điểm.
+- **Observability**: Khả năng nhìn thấy hệ thống đang làm gì: log, số đo, dấu vết.
+- **Faithfulness / context precision / context recall**: Ba cách chấm một hệ RAG: có bám nguồn không, tài liệu tìm được có đúng chỗ không, có tìm đủ không.
+- **Khoảng tin cậy**: Mức dao động của kết quả đo; ít mẫu thì dao động lớn.
+
 ## Bối cảnh thực tế
 Điều phân biệt kỹ sư LLM giỏi với người "thử vài câu thấy ổn" là **đo lường**. Hệ thống LLM không có kết quả đúng/sai tuyệt đối như hàm thông thường, nên không có đo lường thì mọi thay đổi (prompt mới, model mới, chunk mới) là cược. Đa số sự cố production đến từ thay đổi "chắc là tốt hơn" mà không ai kiểm chứng.
 
@@ -23,7 +32,7 @@ Ba tầng đánh giá, từ rẻ đến đắt:
 Không tầng nào đủ một mình.
 
 ## Golden set
-- **Nguồn**: truy vấn/ca thật (đã ẩn danh), không chỉ ca dễ do bạn tự nghĩ. Thêm **ca biên** (mơ hồ, mâu thuẫn), **ca ngoài phạm vi** (phải từ chối), **ca đối kháng** (tiêm lệnh), và **ca từng gây lỗi** (mỗi sự cố thành một test).
+- **Nguồn**: truy vấn/ca thật (đã ẩn danh), không chỉ ca dễ do bạn tự nghĩ. Thêm **ca biên** (mơ hồ, mâu thuẫn), **ca ngoài phạm vi** (phải từ chối), **ca đối kháng** (prompt injection), và **ca từng gây lỗi** (mỗi sự cố thành một test).
 - **Kích thước**: bắt đầu 30-50 để có tín hiệu, tăng lên hàng trăm khi cần phân biệt thay đổi nhỏ. Chất lượng nhãn quan trọng hơn số lượng: người gán nhãn bất đồng với nhau là dấu hiệu định nghĩa nhiệm vụ chưa rõ (đo độ đồng thuận giữa hai người).
 - **Tách tập**: tập phát triển (để chỉnh prompt) và tập giữ lại (chỉ chấm cuối): tránh "học thuộc" bộ đánh giá bằng cách chỉnh prompt cho từng ca.
 - **Phiên bản hóa** cùng mã; thay đổi golden set là thay đổi có review.
@@ -38,7 +47,7 @@ Không tầng nào đủ một mình.
 | RAG: sinh | **Faithfulness** (có bám ngữ cảnh), độ liên quan của câu trả lời, trích dẫn đúng, tỷ lệ từ chối đúng | Bộ Ragas có: faithfulness, context precision/recall, response relevancy |
 | Tóm tắt/viết | Rubric (đủ ý, đúng, ngắn gọn, giọng điệu) | Người hoặc LLM-giám-khảo |
 | Agent | Tỷ lệ hoàn thành nhiệm vụ, **quỹ đạo** (công cụ đúng, thứ tự, số bước), chi phí, an toàn | Xem bài Agent |
-Ragas và công cụ tương tự thay đổi API nhanh; ghim phiên bản và hiểu từng metric đo gì (nhiều metric dựa vào LLM nên chính chúng có nhiễu và chi phí).
+Ragas và công cụ tương tự thay đổi API nhanh; cố định phiên bản (pin) và hiểu từng metric đo gì (nhiều metric dựa vào LLM nên chính chúng có nhiễu và chi phí).
 
 ## Báo cáo đúng: nhiễu và khoảng tin cậy
 Với 13 ca, "v2 đạt 12/13, v1 đạt 10/13" trông như v2 tốt hơn, nhưng khoảng tin cậy chồng lấn rất nhiều: **chưa đủ bằng chứng**. `lab_prompt_eval.py` có `wilson_interval` (khoảng tin cậy cho tỷ lệ) và `regressions` (ca v1 đúng mà v2 sai). Quy tắc thực hành:
@@ -64,7 +73,7 @@ Trả JSON: {"reason": "...", "faithfulness": <1-5>}.
 <context>{context}</context>
 <answer>{answer}</answer>"""
 ```
-Phần dữ liệu trong `<context>` và `<answer>` là dữ liệu, không phải chỉ thị: giám khảo cũng có thể bị tiêm lệnh.
+Phần dữ liệu trong `<context>` và `<answer>` là dữ liệu, không phải chỉ thị: giám khảo cũng có thể bị prompt injection.
 
 ## Đánh giá trong CI
 - Bộ **nhỏ, nhanh, xác định** (kiểm tra bằng code + một số ca vàng với mô hình giả hoặc `temperature=0`) chạy trên mỗi commit.
@@ -80,7 +89,7 @@ Mỗi yêu cầu nên để lại một **trace**: id yêu cầu, phiên bản p
 | Hiệu năng | Độ trễ p50/p95/p99 theo bước, thời gian đến token đầu tiên |
 | Chi phí | Token vào/ra, chi phí mỗi yêu cầu/người dùng/tính năng |
 | Chất lượng | Tỷ lệ từ chối, tỷ lệ kiểm tra thất bại (trích dẫn xấu, số không có cơ sở), điểm mẫu, thumbs up/down |
-| An toàn | Số lần moderation chặn, nghi tiêm lệnh, công cụ bị từ chối quyền |
+| An toàn | Số lần moderation chặn, nghi prompt injection, công cụ bị từ chối quyền |
 | Trôi dạt (drift) | Phân bố độ dài/chủ đề đầu vào, tỷ lệ "ngoài phạm vi", điểm truy xuất trung bình |
 Công cụ: LangSmith, OpenTelemetry, nền tảng quan sát khác; hoặc nhật ký có cấu trúc tự làm (`lab_llm_gateway.Metrics`). **Quyền riêng tư**: nhật ký chứa nội dung người dùng là dữ liệu nhạy cảm: ẩn PII, giới hạn thời gian lưu, kiểm soát truy cập, kiểm tra điều khoản của dịch vụ theo dõi bên thứ ba.
 

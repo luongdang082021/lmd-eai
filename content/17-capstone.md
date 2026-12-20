@@ -9,6 +9,12 @@ Hoàn thành một dự án end-to-end **có thể đưa vào portfolio và kể
 
 Bài toán: **Trợ lý tài liệu** nhận tài liệu (PDF văn bản hoặc ảnh scan: hóa đơn, hợp đồng, chính sách), (1) **trích xuất trường quan trọng** thành JSON hợp lệ, (2) cho phép **hỏi đáp có trích dẫn** về kho tài liệu, (3) có **bộ đánh giá** và **giám sát**.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Capstone**: Dự án tổng hợp cuối khóa.
+- **RAG**: Tìm tài liệu liên quan rồi đưa cho model đọc trước khi trả lời.
+- **Bộ đánh giá (eval set)**: Danh sách câu hỏi mẫu để đo chất lượng hệ thống.
+
 ## Bối cảnh thực tế
 Đây là dạng dự án doanh nghiệp rất phổ biến (xử lý chứng từ, hỏi đáp chính sách). Điểm khó thật không nằm ở "gọi model" mà ở: chất lượng OCR, định dạng đa dạng, độ chính xác của số liệu, từ chối khi thiếu bằng chứng, quyền truy cập, và chứng minh bằng số liệu rằng hệ thống đủ tốt.
 
@@ -46,7 +52,7 @@ Giữ mỗi khối là một **hàm/module có test riêng**; gom lời gọi LL
 | Trích xuất chính xác và an toàn | 20 | Báo cáo chính xác từng trường; `null` thay vì đoán; so baseline |
 | RAG và trích dẫn | 20 | Có từ chối đúng; kiểm tra sau sinh; hit@k được đo |
 | Đánh giá | 20 | Golden set có ca ngoài phạm vi/đối kháng; khoảng tin cậy; danh sách lỗi và nguyên nhân |
-| An toàn và quyền riêng tư | 15 | Không lộ bí mật; tiêm lệnh bị chặn bằng test; PII được ẩn; quyền theo người dùng |
+| An toàn và quyền riêng tư | 15 | Không lộ bí mật; prompt injection bị chặn bằng test; PII được ẩn; quyền theo người dùng |
 | Vận hành | 10 | Timeout/retry/giới hạn; chi phí ước lượng; nhật ký |
 | Chất lượng mã và kiểm thử | 10 | Test chạy trong CI không cần mạng; ruff sạch |
 | Tài liệu và trình bày | 5 | README, kiến trúc, đánh đổi, hạn chế đã biết |
@@ -66,5 +72,5 @@ Giữ mỗi khối là một **hàm/module có test riêng**; gom lời gọi LL
 
 ## Tự kiểm tra
 - [ ] Có báo cáo đánh giá với n, khoảng tin cậy, danh sách lỗi
-- [ ] Có test cho từ chối và tiêm lệnh
+- [ ] Có test cho từ chối và prompt injection
 - [ ] Nêu được 3 hạn chế đã biết và kế hoạch xử lý

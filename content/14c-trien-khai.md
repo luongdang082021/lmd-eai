@@ -13,6 +13,16 @@ official: no
 
 Bài này đặc biệt hữu ích cho người làm DevOps/nền tảng: nó nối kỹ năng hạ tầng quen thuộc với các đặc thù của LLM.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Docker / container**: Đóng gói chương trình cùng mọi thứ nó cần để chạy giống nhau ở mọi máy.
+- **Health / readiness probe**: Hai địa chỉ để hệ thống hỏi: 'bạn còn sống không' và 'bạn sẵn sàng nhận việc chưa'.
+- **Kubernetes**: Hệ thống quản lý nhiều container, tự khởi động lại, tăng giảm số bản chạy.
+- **CI/CD**: Quy trình tự động kiểm tra và triển khai mỗi khi code thay đổi.
+- **Canary**: Cho một phần nhỏ người dùng dùng bản mới trước.
+- **Rollback**: Quay lại bản cũ khi bản mới có lỗi.
+- **SLO**: Mục tiêu chất lượng dịch vụ, ví dụ 99% yêu cầu trả lời dưới 3 giây.
+
 ## Bối cảnh thực tế
 Chạy được trên máy bạn không phải là xong. Ứng dụng LLM có những đặc thù vận hành mà dịch vụ web thông thường ít gặp: **độ trễ dài và biến thiên** (vài giây đến hàng chục giây), **chi phí theo token**, **phụ thuộc dịch vụ ngoài có giới hạn tốc độ**, **đầu ra không xác định**, **bí mật nhạy cảm** (khóa API), và **"cấu hình" bao gồm cả prompt, model, chỉ mục**. Một pipeline triển khai trưởng thành xử lý được các điều đó.
 
@@ -40,12 +50,12 @@ HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request; ur
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 Nguyên tắc:
-- **Ghim phiên bản** phụ thuộc (`requirements.txt` có phiên bản; lý tưởng có file khóa/băm) và ảnh cơ sở (tag cụ thể, hoặc digest).
+- **Cố định phiên bản (pin)** phụ thuộc (`requirements.txt` có phiên bản; lý tưởng có file khóa/băm) và ảnh cơ sở (tag cụ thể, hoặc digest).
 - **Không đưa bí mật vào ảnh** (không `COPY .env`, không `ENV OPENAI_API_KEY=...` trong Dockerfile). Truyền lúc chạy qua biến môi trường hoặc trình quản lý bí mật.
 - `.dockerignore` loại `.env`, `.git`, dữ liệu, `__pycache__`.
 - **Người dùng không phải root**, hệ thống tệp chỉ đọc nếu có thể, bỏ các quyền không cần.
 - **Ảnh nhỏ** (slim, đa tầng) giảm bề mặt tấn công và thời gian kéo; quét lỗ hổng ảnh trong CI.
-- Với model nặng, **không nhét trọng số vào ảnh** nếu thay đổi thường xuyên; dùng volume hoặc kho model, và ghim `revision`.
+- Với model nặng, **không nhét trọng số vào ảnh** nếu thay đổi thường xuyên; dùng volume hoặc kho model, và cố định (pin) `revision`.
 `docker compose` cho phát triển cục bộ: dịch vụ ứng dụng + CSDL vector + Redis cache, với biến môi trường từ tệp **không commit**.
 
 ## Thiết kế dịch vụ API
@@ -99,16 +109,16 @@ def ask(req: AskRequest):
 |---|---|---|
 | **API nhà cung cấp** | Hầu hết trường hợp ban đầu | Nhẹ; quản lý khóa, giới hạn, chi phí, dự phòng nhà cung cấp |
 | **Dịch vụ model trên nền tảng đám mây của bạn** (đám mây công cộng) | Cần dữ liệu ở vùng/mạng riêng, hợp đồng doanh nghiệp | Quản lý quyền, mạng riêng, hạn ngạch |
-| **Tự phục vụ trên GPU** (vLLM, TGI, các máy chủ suy luận khác) | Dữ liệu không được rời, khối lượng rất lớn ổn định, tùy biến | Nặng: GPU, cập nhật, mở rộng, giám sát |
+| **Tự phục vụ trên GPU** (vLLM, TGI, các máy chủ chạy model (inference server) khác) | Dữ liệu không được rời, khối lượng rất lớn ổn định, tùy biến | Nặng: GPU, cập nhật, mở rộng, giám sát |
 | **Cục bộ/biên** (llama.cpp, Ollama) | Ngoại tuyến, thiết bị cá nhân, thử nghiệm | Chất lượng/hiệu năng hạn chế |
-Với tự phục vụ GPU, các khái niệm cần nắm: **continuous batching** (gộp nhiều yêu cầu linh hoạt để tăng thông lượng), **KV cache** và quản lý bộ nhớ (PagedAttention), **lượng tử hóa**, **tensor parallel** (chia model qua nhiều GPU), thời gian nạp model khi khởi động (ảnh hưởng autoscaling), **thông lượng vs độ trễ** (đánh đổi), và chi phí GPU nhàn rỗi. Autoscaling theo CPU không phù hợp; theo hàng đợi/độ dài yêu cầu/mức dùng GPU phù hợp hơn. Nhiều máy chủ suy luận cung cấp điểm cuối **tương thích kiểu OpenAI**: ứng dụng chỉ đổi `base_url`.
+Với tự phục vụ GPU, các khái niệm cần nắm: **continuous batching** (gộp nhiều yêu cầu linh hoạt để tăng thông lượng), **KV cache** và quản lý bộ nhớ (PagedAttention), **lượng tử hóa**, **tensor parallel** (chia model qua nhiều GPU), thời gian nạp model khi khởi động (ảnh hưởng autoscaling), **thông lượng vs độ trễ** (đánh đổi), và chi phí GPU nhàn rỗi. Autoscaling theo CPU không phù hợp; theo hàng đợi/độ dài yêu cầu/mức dùng GPU phù hợp hơn. Nhiều máy chủ chạy model (inference server) cung cấp điểm cuối **tương thích kiểu OpenAI**: ứng dụng chỉ đổi `base_url`.
 
 ## Kubernetes cho ứng dụng LLM (điểm khác biệt)
 - **Bí mật**: Secret/External Secrets, quyền tối thiểu cho service account; xoay khóa định kỳ.
 - **Tài nguyên**: yêu cầu/giới hạn CPU/bộ nhớ; với GPU dùng node pool riêng, taint/toleration, lịch theo `nvidia.com/gpu`.
 - **Probe**: liveness (sống) khác readiness (sẵn sàng); với model nặng cần `startupProbe` đủ dài.
 - **Autoscaling**: HPA theo chỉ số tùy chỉnh (độ dài hàng đợi, RPS) thay vì chỉ CPU; chú ý thời gian khởi động.
-- **Mạng**: giới hạn đường ra (egress) chỉ tới các điểm cuối được phép (chặn rò rỉ dữ liệu, giảm rủi ro tiêm lệnh).
+- **Mạng**: giới hạn đường ra (egress) chỉ tới các điểm cuối được phép (chặn rò rỉ dữ liệu, giảm rủi ro prompt injection).
 - **Chi phí**: gắn nhãn theo đội/tính năng, giới hạn hạn ngạch, cảnh báo ngân sách.
 - **Ổn định**: PodDisruptionBudget, rollout từng bước, `terminationGracePeriod` đủ dài để hoàn tất yêu cầu đang chạy.
 

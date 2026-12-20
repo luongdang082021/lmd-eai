@@ -11,6 +11,14 @@ official: no
 
 Thử số: [w0_08_sampling.py](examples/w0_08_sampling.py), [w0_05_tokens.py](examples/w0_05_tokens.py).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Token**: Mảnh nhỏ của văn bản mà model đọc, thường ngắn hơn một từ. Tiền thu theo số token.
+- **Context window**: Số token tối đa model xử lý trong một lần gọi, gồm cả câu hỏi và câu trả lời.
+- **Temperature**: Tham số chỉnh độ ngẫu nhiên. Thấp (0) thì ổn định, cao thì đa dạng.
+- **Logit**: Điểm số thô cho mỗi token trước khi đổi thành xác suất.
+- **Prefill / decode**: Prefill là lúc model đọc câu hỏi. Decode là lúc model viết từng token trả lời.
+
 ## Bối cảnh thực tế
 Khi hiểu cơ chế, bạn thôi "cầu nguyện với prompt". Bạn biết vì sao đặt `temperature=0` vẫn có thể ra kết quả khác nhau, vì sao tài liệu dài làm câu trả lời tệ hơn dù "vừa" cửa sổ ngữ cảnh, vì sao câu trả lời dài làm ứng dụng chậm hơn nhiều so với prompt dài. Đây là loại hiểu biết phân biệt người dùng API với kỹ sư.
 
@@ -48,7 +56,7 @@ Bộ mã hóa phụ thuộc model; khi đếm cho một model cụ thể, lấy 
 
 Chạy `w0_08_sampling.py` để thấy: với cùng logit, T=0,2 cho token đầu ~92%, T=1 còn ~55%, T=2 còn ~40%; entropy tăng theo T. Thường chỉ chỉnh **một** trong `temperature` hoặc `top_p`. Một số dòng model (ví dụ mô hình suy luận) có thể không cho chỉnh các tham số này hoặc có quy tắc riêng: hãy đọc tài liệu của đúng model.
 
-**Vì sao `temperature=0` vẫn có thể không lặp lại tuyệt đối?** Phép tính số thực trên GPU song song có thể cho kết quả khác nhau cực nhỏ tùy thứ tự cộng, lô xử lý, phiên bản phần cứng; hai token xác suất sát nhau có thể đổi thứ hạng. Nhà cung cấp còn có thể cập nhật model phía sau cùng một tên. Vì vậy: **thiết kế hệ thống chịu được dao động nhỏ**, ghim phiên bản model khi có thể, và đánh giá trên tập mẫu thay vì một lần chạy.
+**Vì sao `temperature=0` vẫn có thể không lặp lại tuyệt đối?** Phép tính số thực trên GPU song song có thể cho kết quả khác nhau cực nhỏ tùy thứ tự cộng, lô xử lý, phiên bản phần cứng; hai token xác suất sát nhau có thể đổi thứ hạng. Nhà cung cấp còn có thể cập nhật model phía sau cùng một tên. Vì vậy: **thiết kế hệ thống chịu được dao động nhỏ**, cố định phiên bản (pin) model khi có thể, và đánh giá trên tập mẫu thay vì một lần chạy.
 
 ## Ngữ cảnh: cửa sổ, chú ý và chi phí
 - **Context window**: số token tối đa (prompt + lịch sử + đầu ra) trong một lượt. Vượt quá thì lỗi hoặc bị cắt.

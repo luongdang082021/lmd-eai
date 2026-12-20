@@ -13,6 +13,14 @@ official: no
 
 Mã: [lab_roi.py](examples/lab_roi.py), [lab_cost_estimator.py](examples/lab_cost_estimator.py). Bài này tổng hợp toàn khóa thành quy trình áp dụng.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Use case**: Một tình huống công việc cụ thể dùng AI.
+- **ROI**: Return on Investment: tiền thu về so với tiền bỏ ra.
+- **Payback (hoàn vốn)**: Số tháng để lợi ích bù lại chi phí đầu tư.
+- **Pilot (thí điểm)**: Chạy thử quy mô nhỏ trước khi mở rộng.
+- **Adoption**: Tỷ lệ người thật sự dùng công cụ.
+
 ## Bối cảnh thực tế
 Phần lớn dự án AI thất bại không vì công nghệ mà vì: chọn việc không đáng làm, không định nghĩa thế nào là thành công, đánh giá quá lạc quan về thời gian tiết kiệm, bỏ qua chi phí kiểm tra và duy trì, hoặc người dùng không tin/không dùng. Kỹ năng "biến AI thành giá trị" là sự kết hợp giữa hiểu nghiệp vụ, đo lường và quản lý thay đổi.
 

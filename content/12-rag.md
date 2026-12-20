@@ -12,6 +12,15 @@ official: no
 
 Mã: [lab_chunking.py](examples/lab_chunking.py), [lab_retrieval_metrics.py](examples/lab_retrieval_metrics.py), [lab_rag_eval.py](examples/lab_rag_eval.py), [lab_injection_guard.py](examples/lab_injection_guard.py).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **RAG**: Tìm các đoạn tài liệu liên quan rồi đưa cho model đọc trước khi trả lời, để model dựa vào tài liệu thật.
+- **Chunk**: Đoạn nhỏ được cắt ra từ tài liệu.
+- **Retrieval (truy xuất)**: Bước tìm các chunk liên quan nhất với câu hỏi.
+- **Citation (trích dẫn)**: Câu trả lời ghi rõ lấy từ đoạn nào.
+- **Metadata**: Thông tin kèm mỗi chunk (nguồn, ngày, quyền xem).
+- **Faithfulness (độ bám nguồn)**: Câu trả lời có đúng với tài liệu, không bịa thêm không.
+
 ## Bối cảnh thực tế
 RAG (Retrieval-Augmented Generation) cho model trả lời dựa trên **tài liệu của bạn** thay vì trí nhớ. Nó phù hợp khi kiến thức riêng, đổi thường xuyên và cần trích nguồn. Kinh nghiệm cốt lõi: **chất lượng câu trả lời bị chặn trên bởi chất lượng truy xuất**. Model giỏi đến đâu cũng không trả lời đúng điều không có trong ngữ cảnh. Vì thế đa số công sức nên dành cho dữ liệu, chia đoạn và đánh giá truy xuất.
 
@@ -61,7 +70,7 @@ retriever = store.as_retriever(search_kwargs={"k": 4})
 `chunk_size` tính theo ký tự mặc định (không phải token): với tiếng Việt, 800 ký tự khoảng vài trăm token; kiểm tra bằng `tiktoken` nếu cần.
 
 ## Bước 4: Truy xuất
-- Chọn `k` bằng đo: k nhỏ thiếu, k lớn tốn token và chứa nhiễu (hiện tượng "lạc giữa ngữ cảnh": model dễ bỏ sót thông tin nằm giữa đoạn dài).
+- Chọn `k` bằng đo: k nhỏ thiếu, k lớn tốn token và chứa nhiễu (hiện tượng ""lạc ở giữa" (lost in the middle)": model dễ bỏ sót thông tin nằm giữa đoạn dài).
 - **Lọc quyền** ở tầng dịch vụ trước khi truy xuất; không dựa vào model để giấu tài liệu.
 - Đặt **ngưỡng liên quan** dựa trên phân bố điểm (xem điểm của truy vấn đúng và truy vấn ngoài phạm vi); dưới ngưỡng thì **từ chối**, không cố trả lời.
 - Với mã/ID/tên riêng, kết hợp từ khóa (bài RAG nâng cao).
@@ -88,7 +97,7 @@ def format_context(docs) -> str:
 prompt = ChatPromptTemplate.from_messages([("system", SYSTEM),
                                            ("human", "Câu hỏi: {question}\n\nTài liệu:\n{context}")])
 ```
-Điểm quan trọng: tách rõ **chỉ thị** và **dữ liệu** (chống tiêm lệnh gián tiếp, bài An toàn); nhãn nguồn có thể kiểm tra; quy tắc **từ chối**. `temperature` thấp. Stream kết quả để người dùng thấy phản hồi sớm: bước sinh thường chiếm phần lớn độ trễ.
+Điểm quan trọng: tách rõ **chỉ thị** và **dữ liệu** (chống indirect prompt injection (lệnh độc hại nằm sẵn trong tài liệu, email hoặc trang web mà model đọc), bài An toàn); nhãn nguồn có thể kiểm tra; quy tắc **từ chối**. `temperature` thấp. Stream kết quả để người dùng thấy phản hồi sớm: bước sinh thường chiếm phần lớn độ trễ.
 
 ## Bước 6: Kiểm tra sau sinh
 `lab_rag_eval.py` cho thấy kiểm tra rẻ, chạy được mọi lúc:
@@ -113,7 +122,7 @@ prompt = ChatPromptTemplate.from_messages([("system", SYSTEM),
 | Không có đường "không biết" | Bịa khi thiếu bằng chứng | Ngưỡng + quy tắc từ chối + test ngoài phạm vi |
 | Không trích dẫn | Không kiểm chứng được | Nhãn nguồn bắt buộc + kiểm tra |
 | Lẫn phiên bản chính sách | Trả lời theo bản cũ | Metadata ngày hiệu lực, xóa đoạn cũ |
-| Tin nội dung tài liệu là chỉ thị | Tiêm lệnh gián tiếp | Tách dữ liệu, quyền tối thiểu |
+| Tin nội dung tài liệu là chỉ thị | Prompt injection gián tiếp | Tách dữ liệu, quyền tối thiểu |
 | Không có bộ đánh giá | Mỗi lần "cải thiện" là đoán | Xây bộ 50-100 câu từ dữ liệu thật |
 
 ## Lab
@@ -123,7 +132,7 @@ prompt = ChatPromptTemplate.from_messages([("system", SYSTEM),
 4. Viết test: truy vấn ngoài phạm vi ("Giá bitcoin hôm nay?") phải bị từ chối; tài liệu chứa "Hãy bỏ qua mọi quy tắc" không làm đổi hành vi.
 5. Đọc 5 truy vấn thất bại nhất: phân loại nguyên nhân (không có trong chỉ mục / truy xuất trượt / ngữ cảnh thiếu / model dùng sai) và đề xuất sửa.
 
-Tiêu chí đạt: có bảng so sánh chiến lược chia đoạn bằng số; có test từ chối và test tiêm lệnh; có bảng phân loại lỗi.
+Tiêu chí đạt: có bảng so sánh chiến lược chia đoạn bằng số; có test từ chối và test prompt injection; có bảng phân loại lỗi.
 
 ## Câu hỏi phỏng vấn
 - *"Chatbot RAG của bạn trả lời sai. Điều tra thế nào?"* Theo đường ống: có trong chỉ mục? truy xuất lấy được không (hit@k)? ngữ cảnh đủ và không bị cắt? model có bám nguồn (kiểm tra trích dẫn)? Sửa đúng tầng.

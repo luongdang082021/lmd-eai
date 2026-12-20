@@ -11,6 +11,14 @@ official: no
 
 Bài này là bản nhập môn. Kỹ thuật đầy đủ, bộ đánh giá prompt và quản lý phiên bản nằm ở bài **Prompt engineering** (Tuần 1).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Prompt**: Đoạn chữ bạn gửi cho model.
+- **System prompt**: Chỉ dẫn nền về vai trò và quy tắc, được đặt trước câu hỏi của người dùng.
+- **Few-shot**: Đưa vài ví dụ mẫu ngay trong prompt để model làm theo.
+- **Chain-of-thought**: Yêu cầu model nêu từng bước suy nghĩ trước khi kết luận.
+- **Bộ ca thử**: Danh sách câu hỏi mẫu để thử prompt nhiều lần, đo xem prompt mới có thật sự tốt hơn không.
+
 ## Mô hình tư duy
 Hãy coi mô hình như **một đồng nghiệp rất giỏi, đọc rất nhanh, nhưng không biết gì về công ty bạn và không thể hỏi lại**. Mọi thứ nó cần để làm đúng phải có trong prompt. Prompt mơ hồ không "sáng tạo ra điều bạn muốn" mà sinh ra điều **có xác suất cao nhất**, thường là câu trả lời chung chung.
 

@@ -11,6 +11,13 @@ official: no
 
 Code: [w0_06_first_call.py](examples/w0_06_first_call.py) (cần key), [w0_03_mini_chatbot.py](examples/w0_03_mini_chatbot.py) (offline).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Responses API**: Cách gọi model hiện OpenAI khuyên dùng cho dự án mới.
+- **Deployment (Azure)**: Tên bạn đặt cho một bản model đã cài trên Azure. Code gọi theo tên này.
+- **Biến môi trường**: Nơi cất API key và tên model ngoài code.
+- **Hạn mức**: Số tiền hoặc số lượt gọi tối đa tài khoản được dùng.
+
 ## Bối cảnh thực tế
 Gọi API lần đầu thì dễ; điều phân biệt là bạn có biết khi nào câu trả lời **bị cắt**, mất bao nhiêu **token**, lỗi nào **nên thử lại**, và đã đặt **giới hạn chi tiêu** chưa. Phần lớn "sự cố đầu tiên" của dự án LLM là hóa đơn bất ngờ hoặc câu trả lời bị cắt cụt mà không ai biết.
 
@@ -129,7 +136,7 @@ Các chiến lược nâng cao hơn: tóm tắt phần cũ thành một đoạn,
 - Log: model, token vào/ra, độ trễ, `finish_reason`, request id; không log key hay dữ liệu cá nhân.
 - Kiểm tra `finish_reason == "length"` và xử lý (không im lặng trả câu cụt).
 - Đặt giới hạn `max_tokens` hợp lý để chặn chi phí đầu ra bất ngờ.
-- Tên model ở biến môi trường; ghim phiên bản model khi cần kết quả ổn định.
+- Tên model ở biến môi trường; cố định phiên bản (pin) model khi cần kết quả ổn định.
 
 ## Sai lầm thực tế
 | Triệu chứng | Nguyên nhân thường gặp | Cách xử lý |

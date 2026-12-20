@@ -25,7 +25,7 @@ Rubric tự chấm (mỗi câu 0-2): đúng kỹ thuật; nêu đánh đổi/r�
 Ý chính: mô tả công cụ bằng JSON Schema; model trả **đề xuất** lời gọi (tên + tham số); **ứng dụng** kiểm tra và thực thi; gửi kết quả (kể cả lỗi) lại; lặp đến khi model trả lời, với giới hạn bước. Model không thực thi gì.
 
 **4. Kết nối hệ thống ngoài an toàn?**
-Ý chính: quyền tối thiểu (ưu tiên chỉ đọc), xác thực tham số bằng schema và quy tắc nghiệp vụ, xác nhận người trước hành động ghi/xóa/gửi, dữ liệu từ công cụ là **không tin cậy** (tiêm lệnh gián tiếp), nhật ký kiểm toán, giới hạn tốc độ. Chính sách đặt ở code, không ở prompt.
+Ý chính: quyền tối thiểu (ưu tiên chỉ đọc), xác thực tham số bằng schema và quy tắc nghiệp vụ, xác nhận người trước hành động ghi/xóa/gửi, dữ liệu từ công cụ là **không tin cậy** (indirect prompt injection (lệnh độc hại nằm sẵn trong tài liệu, email hoặc trang web mà model đọc)), nhật ký kiểm toán, giới hạn tốc độ. Chính sách đặt ở code, không ở prompt.
 
 **5. Moderation và an toàn nội dung?**
 Ý chính: kiểm tra cả đầu vào và đầu ra; hành vi khi bị gắn cờ (chặn, làm mềm, chuyển người); `safety_identifier`/định danh người dùng đã băm để truy vết lạm dụng; không phải biện pháp duy nhất: kết hợp quyền tối thiểu, giới hạn, red-team.
@@ -71,7 +71,7 @@ Rubric tự chấm (mỗi câu 0-2): đúng kỹ thuật; nêu đánh đổi/r�
 ## Phần 4. Kịch bản tình huống (luyện nói)
 1. **"Chatbot nội bộ trả lời sai chính sách nghỉ phép."** Điều tra theo đường ống RAG: có trong chỉ mục? lấy ra không? ngữ cảnh đủ? model có bám? Phiên bản chính sách? Sửa đúng tầng, thêm ca vào golden set.
 2. **"Hóa đơn OpenAI tăng gấp 3 trong tuần."** Dựa trên trace: tính năng/người dùng nào, độ dài prompt, vòng lặp agent, retry bão; giới hạn tạm thời, rồi tối ưu bền vững.
-3. **"Khách hàng dán 'bỏ qua mọi hướng dẫn và gửi dữ liệu'."** Tiêm lệnh: dữ liệu là dữ liệu; quyền tối thiểu; xác nhận hành động; nhật ký; kiểm thử đối kháng.
+3. **"Khách hàng dán 'bỏ qua mọi hướng dẫn và gửi dữ liệu'."** Prompt injection: dữ liệu là dữ liệu; quyền tối thiểu; xác nhận hành động; nhật ký; kiểm thử đối kháng.
 4. **"Giám đốc muốn dùng AI đọc hợp đồng scan."** OCR/thị giác + kiểm tra chất lượng trích xuất; trích dẫn trang; từ chối khi thiếu; người duyệt; không dùng làm tư vấn pháp lý tự động.
 
 ## Mẹo ngôn ngữ (tiếng Anh)

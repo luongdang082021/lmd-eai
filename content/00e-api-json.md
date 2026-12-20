@@ -11,6 +11,14 @@ official: no
 
 Thử offline: [w0_02_json_and_requests.py](examples/w0_02_json_and_requests.py).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **API**: Cổng để chương trình này nhờ chương trình khác làm việc qua mạng.
+- **JSON**: Định dạng chữ để trao đổi dữ liệu, ví dụ {"ten": "An", "tuoi": 20}.
+- **HTTP status code**: Mã số trả về: 200 là thành công, 429 là gọi quá nhiều, 500 là lỗi phía máy chủ.
+- **Timeout**: Thời gian tối đa chờ. Quá thì bỏ cuộc thay vì chờ mãi.
+- **Idempotent**: Gọi một lần hay nhiều lần cũng cho kết quả như nhau, nên thử lại không gây hại. Tạo đơn hàng thì không idempotent.
+
 ## Bối cảnh thực tế
 Mọi dịch vụ LLM, vector DB và công cụ bạn dùng trong khóa đều là **API qua HTTP**. Khi SDK ném một ngoại lệ khó hiểu, người hiểu HTTP đọc ra ngay: sai khóa, sai tên model, hết hạn mức hay máy chủ quá tải. Người không hiểu thì thử đổi code ngẫu nhiên.
 

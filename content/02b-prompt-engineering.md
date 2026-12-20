@@ -12,6 +12,16 @@ official: no
 
 Lab chạy offline: [lab_prompt_eval.py](examples/lab_prompt_eval.py). Bài nhập môn: [Prompt cho người mới](#/lesson/00h-prompt-starter).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Zero-shot / few-shot**: Zero-shot: chỉ nêu yêu cầu. Few-shot: kèm vài ví dụ mẫu.
+- **Chain-of-thought**: Cho model nghĩ từng bước trước khi kết luận.
+- **Prompt chaining**: Chia việc lớn thành nhiều lời gọi nhỏ nối tiếp nhau.
+- **Golden set**: Bộ câu hỏi mẫu có đáp án chuẩn, dùng để chấm điểm prompt.
+- **LLM-as-judge**: Dùng một model khác để chấm điểm câu trả lời.
+- **Confusion matrix**: Bảng đếm model đoán đúng, đoán nhầm loại nào với loại nào.
+- **Khoảng tin cậy**: Khoảng giá trị mà kết quả thật có khả năng nằm trong đó. Càng ít mẫu thì khoảng càng rộng.
+
 ## Bối cảnh thực tế
 Cảnh quen thuộc: ai đó "chỉnh nhẹ" prompt vì một khách phàn nàn; ba hôm sau một nhóm khác phàn nàn vì thứ trước đó đang tốt giờ hỏng. Không ai biết prompt nào đang chạy ở production, và không có cách kiểm tra điều gì đã thay đổi. Gốc vấn đề: **prompt được coi là văn bản, không phải mã**. Sửa prompt có thể nguy hiểm không kém sửa code, nhưng ít khi có test, review, hay phiên bản.
 
@@ -77,7 +87,7 @@ Sắp xếp để **phần cố định ở đầu, phần thay đổi ở cuố
 - Mỗi thay đổi đi kèm: lý do, kết quả đánh giá trước/sau, danh sách hồi quy.
 - Review như review code; chạy bộ đánh giá **trong CI** khi prompt, model hoặc tham số đổi.
 - Triển khai dần (canary/A-B) với chỉ số theo dõi; có đường quay lại phiên bản trước.
-- Ghim phiên bản model; khi nhà cung cấp ngừng một model, bạn có kế hoạch kiểm tra lại.
+- Cố định phiên bản (pin) model; khi nhà cung cấp ngừng một model, bạn có kế hoạch kiểm tra lại.
 
 ## Ca nghiên cứu thu nhỏ: phân loại ticket
 v1 chỉ nhìn từ khóa tiền; sai ở 3 ca account/technical vì từ khóa không có. v2 mở rộng từ khóa, sửa được 3 ca đó nhưng ưu tiên "lỗi" trước "tiền", nên "bị trừ tiền nhưng ứng dụng báo lỗi" chuyển từ billing (đúng) sang technical (sai). Bài học: sửa một chỗ có thể phá chỗ khác; **chỉ bộ đánh giá mới thấy điều đó**. (Trong lab, "prompt" được mô phỏng bằng luật để chạy offline; khi dùng thật, bạn thay bằng hàm gọi LLM với từng phiên bản prompt, phần còn lại của khung giữ nguyên.)

@@ -10,6 +10,14 @@ official: no
 - Xử lý **nhất quán cuối cùng** (eventual consistency) và giới hạn dịch vụ.
 - Ước lượng chi phí và quyết định giữa dịch vụ quản lý và tự vận hành.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Index**: Một cơ sở dữ liệu vector trong Pinecone.
+- **Namespace**: Ngăn riêng trong một index, thường dùng tách dữ liệu theo khách hàng.
+- **Serverless**: Pinecone lo hạ tầng, bạn trả theo mức dùng.
+- **Eventual consistency (nhất quán cuối cùng)**: Dữ liệu vừa ghi có thể chưa tìm thấy ngay, vài giây sau mới thấy.
+- **Metadata filter**: Lọc kết quả theo thông tin đi kèm.
+
 ## Bối cảnh thực tế
 Khi nhiều dịch vụ cần truy vấn vector, cần sẵn sàng cao và không muốn vận hành hạ tầng, dịch vụ quản lý như Pinecone giảm gánh nặng. Đổi lại: chi phí định kỳ, dữ liệu ở bên thứ ba (cần phê duyệt bảo mật), phụ thuộc nhà cung cấp, giới hạn dịch vụ. Đây là quyết định kinh doanh và bảo mật, không chỉ kỹ thuật.
 

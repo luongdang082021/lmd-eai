@@ -13,6 +13,14 @@ official: no
 
 Mã chạy ngay, không cần API key: [w0_09_overfitting.py](examples/w0_09_overfitting.py).
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Train / test**: Train là dữ liệu để máy học. Test là dữ liệu giấu đi để chấm điểm xem máy học có tốt không.
+- **Overfitting**: Học thuộc lòng dữ liệu cũ nên điểm train cao nhưng gặp dữ liệu mới thì kém.
+- **Data leakage**: Đáp án vô tình lọt vào dữ liệu học, làm điểm cao giả tạo.
+- **Accuracy / precision / recall / F1**: Bốn cách chấm điểm. Chi tiết ở trong bài.
+- **Gradient descent**: Cách máy chỉnh dần các con số của nó theo hướng làm sai số giảm.
+
 ## Bối cảnh thực tế
 Nhiều người nghĩ AI là "ChatGPT". Thực ra AI là họ rộng hơn nhiều: lọc thư rác, gợi ý phim, dự đoán khách rời bỏ, phát hiện gian lận, nhận diện ảnh đều là **máy học** (machine learning). Hiểu nền tảng này giúp bạn tránh hai sai lầm phổ biến: tin một con số "độ chính xác 95%" mà không hỏi nó đo trên dữ liệu nào, và dùng LLM cho bài toán mà một mô hình nhỏ hoặc vài dòng luật làm tốt hơn, rẻ hơn.
 

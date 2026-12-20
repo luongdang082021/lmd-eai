@@ -8,9 +8,18 @@ official: no
 - Phân biệt **chain, workflow có cấu trúc và agent**, và chọn mức tự chủ **tối thiểu đủ dùng**.
 - Cài vòng lặp agent từ đầu (không framework) để hiểu cơ chế; rồi dùng LangGraph cho trạng thái, bộ nhớ, rẽ nhánh.
 - Đặt **giới hạn** (bước, thời gian, tiền), xử lý lỗi công cụ, và **kiểm thử xác định** bằng mô hình kịch bản.
-- Đánh giá agent theo **quỹ đạo** và áp dụng bảo mật: quyền tối thiểu, xác nhận hành động, chống tiêm lệnh.
+- Đánh giá agent theo **quỹ đạo** và áp dụng bảo mật: quyền tối thiểu, xác nhận hành động, chống prompt injection.
 
 Mã: [lab_agent_loop.py](examples/lab_agent_loop.py), [lab_injection_guard.py](examples/lab_injection_guard.py). Nền: bài [Function calling](#/lesson/03-function-calling) và [An toàn](#/lesson/04-safety).
+
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Agent**: Chương trình dùng model để tự quyết định gọi công cụ nào, làm bước nào, lặp đến khi xong.
+- **ReAct**: Vòng lặp: nghĩ, hành động bằng công cụ, quan sát kết quả.
+- **LangGraph**: Thư viện dựng agent dưới dạng đồ thị các bước.
+- **Checkpointer**: Nơi lưu trạng thái để agent tiếp tục sau khi dừng.
+- **Human-in-the-loop**: Có người xác nhận trước các hành động quan trọng.
+- **Indirect prompt injection**: Lệnh độc hại nằm trong tài liệu hoặc web mà agent đọc.
 
 ## Bối cảnh thực tế
 "Agent" là từ bị lạm dụng. Trong thực tế, phần lớn giá trị đến từ **workflow có cấu trúc** (các bước cố định, mỗi bước có thể dùng LLM). Agent thật sự (model tự chọn công cụ và số bước) mang lại linh hoạt nhưng đổi lại **khó dự đoán, khó kiểm thử, đắt hơn, rủi ro hơn**. Kỹ sư có kinh nghiệm bắt đầu từ đơn giản nhất và chỉ tăng tự chủ khi có bằng chứng cần thiết.
@@ -60,7 +69,7 @@ app = create_agent(model=llm, tools=[is_palindrome],
 out = app.invoke({"messages": [("human", "'level' có đối xứng không?")]})
 print(out["messages"][-1].content)
 ```
-Ghi chú phiên bản: từ LangChain/LangGraph 1.0, `langgraph.prebuilt.create_react_agent` được thay bằng `langchain.agents.create_agent` (tham số `prompt` thành `system_prompt`, có thêm cơ chế middleware). Mã cũ còn chạy ở một số phiên bản nhưng bị đánh dấu lỗi thời; **ghim phiên bản và đọc ghi chú phát hành**.
+Ghi chú phiên bản: từ LangChain/LangGraph 1.0, `langgraph.prebuilt.create_react_agent` được thay bằng `langchain.agents.create_agent` (tham số `prompt` thành `system_prompt`, có thêm cơ chế middleware). Mã cũ còn chạy ở một số phiên bản nhưng bị đánh dấu lỗi thời; **cố định phiên bản (pin) và đọc ghi chú phát hành**.
 
 ## Tự dựng đồ thị với LangGraph
 LangGraph mô hình hóa agent như **đồ thị trạng thái**: nút (hàm), cạnh (luồng), cạnh có điều kiện (rẽ nhánh), **trạng thái** chia sẻ, và **checkpointer** lưu trạng thái theo luồng hội thoại.
@@ -112,7 +121,7 @@ print(app.invoke({"messages": [("human", "Tôi tên gì?")]}, config)["messages"
 Khi chạm giới hạn: **dừng có kiểm soát** và trả lời trung thực ("chưa hoàn thành, đã thử A, B"), không im lặng, không nói dối thành công.
 
 ## Bảo mật cho agent
-Agent là nơi rủi ro **tập trung**: nó đọc nội dung không tin cậy (web, email, tài liệu) **và** có quyền hành động. Đây là điều kiện của **tiêm lệnh gián tiếp**.
+Agent là nơi rủi ro **tập trung**: nó đọc nội dung không tin cậy (web, email, tài liệu) **và** có quyền hành động. Đây là điều kiện của **indirect prompt injection** (lệnh độc hại nằm sẵn trong tài liệu, email hoặc trang web mà model đọc).
 1. **Quyền tối thiểu**: mỗi công cụ chỉ làm việc hẹp; tài khoản/token của công cụ chỉ có quyền cần thiết, **ưu tiên chỉ đọc**.
 2. **Xác nhận bởi người** trước hành động không hoàn tác hoặc có hệ quả bên ngoài (gửi, xóa, chuyển tiền, đăng).
 3. **Coi mọi nội dung công cụ trả về là dữ liệu không tin cậy**: bọc và ghi rõ (`wrap_untrusted`), không để nó trở thành chỉ thị; ghi nhận `injection_score` để cảnh báo.
@@ -157,7 +166,7 @@ Bạn kiểm thử: công cụ được gọi đúng tham số, lỗi công cụ
 | Không có giới hạn bước/chi phí | Vòng lặp tốn tiền |
 | Công cụ nhiều và mơ hồ | Chọn sai, gọi thừa |
 | Ném ngoại lệ khi công cụ lỗi | Vòng lặp sập thay vì tự sửa |
-| Cho công cụ quyền ghi rộng | Một lần tiêm lệnh là thảm họa |
+| Cho công cụ quyền ghi rộng | Một lần prompt injection là thảm họa |
 | `thread_id` do người dùng cung cấp | Đọc được hội thoại của người khác |
 | `MemorySaver` ở production | Mất trạng thái khi khởi động lại |
 | Chỉ xem câu trả lời cuối | Bỏ sót quỹ đạo sai, vi phạm quyền |

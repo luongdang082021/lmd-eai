@@ -11,7 +11,7 @@
  ],
  [
   "Deep Learning",
-  "Machine learning dùng mạng nơ-ron nhiều lớp.",
+  "Học sâu: machine learning dùng mạng nơ-ron có nhiều lớp.",
   0
  ],
  [
@@ -21,12 +21,12 @@
  ],
  [
   "Token",
-  "Mẩu văn bản nhỏ mà mô hình xử lý; chi phí và giới hạn độ dài tính theo token.",
+  "Mảnh nhỏ của văn bản mà model xử lý (thường ngắn hơn một từ). Chi phí và giới hạn độ dài đều tính theo token.",
   0
  ],
  [
   "Context window",
-  "Số token tối đa mô hình xử lý trong một lượt, gồm cả prompt và câu trả lời.",
+  "Số token tối đa model xử lý trong một lần gọi, gồm cả câu hỏi và câu trả lời.",
   0
  ],
  [
@@ -36,17 +36,17 @@
  ],
  [
   "System prompt",
-  "Tin nhắn vai trò system, đặt vai trò và luật cho mô hình.",
+  "Chỉ dẫn nền (vai trò, quy tắc) đặt trước câu hỏi của người dùng, để model biết nên cư xử thế nào.",
   1
  ],
  [
   "Temperature",
-  "Tham số điều chỉnh độ ngẫu nhiên của đầu ra; thấp thì ổn định hơn.",
+  "Tham số chỉnh độ ngẫu nhiên của câu trả lời. Thấp (gần 0) thì ổn định, gần như lần nào cũng giống nhau; cao thì đa dạng hơn.",
   1
  ],
  [
   "Hallucination",
-  "Mô hình đưa ra thông tin sai nhưng nghe rất chắc chắn.",
+  "Ảo giác: model nói điều sai hoặc bịa, nhưng giọng rất tự tin.",
   0
  ],
  [
@@ -81,7 +81,7 @@
  ],
  [
   "Chain-of-thought",
-  "Yêu cầu mô hình suy luận từng bước trước khi nêu đáp án.",
+  "Yêu cầu model viết ra từng bước suy nghĩ trước khi đưa đáp án; thường giúp bài nhiều bước.",
   1
  ],
  [
@@ -91,12 +91,12 @@
  ],
  [
   "Function calling",
-  "Mô hình đề xuất tên hàm và tham số; ứng dụng của bạn mới là nơi chạy hàm.",
+  "Model chỉ đề xuất \"hãy chạy hàm X với các tham số này\"; chương trình của bạn mới là nơi chạy hàm thật.",
   2
  ],
  [
   "Tool (công cụ)",
-  "Hàm hoặc dịch vụ mà mô hình/agent có thể yêu cầu gọi.",
+  "Hàm hoặc dịch vụ mà model hay agent có thể yêu cầu gọi, ví dụ tra thời tiết, đọc file.",
   2
  ],
  [
@@ -106,22 +106,22 @@
  ],
  [
   "Prompt injection",
-  "Cố ý chèn chỉ dẫn để mô hình bỏ qua luật hoặc làm lộ dữ liệu.",
+  "Tiêm lệnh: nhét câu lệnh độc hại vào nội dung (tin nhắn, email, trang web) để model bỏ qua quy tắc hoặc làm lộ dữ liệu.",
   2
  ],
  [
   "Rate limit",
-  "Giới hạn số yêu cầu hoặc token trong một khoảng thời gian (lỗi 429).",
+  "Giới hạn số lần gọi (hoặc số token) trong một khoảng thời gian. Vượt giới hạn thì nhận lỗi 429.",
   2
  ],
  [
   "Retry / backoff",
-  "Thử lại khi lỗi tạm thời, chờ lâu dần sau mỗi lần.",
+  "Thử lại khi gặp lỗi tạm thời, và chờ lâu hơn sau mỗi lần thất bại.",
   2
  ],
  [
   "Open-weight",
-  "Mô hình công bố trọng số để tải về chạy và tùy biến.",
+  "Nhà cung cấp công bố \"trọng số\" của model để bạn tải về tự chạy hoặc chỉnh sửa. Chưa chắc là mã nguồn mở hoàn toàn, cần đọc giấy phép.",
   2
  ],
  [
@@ -131,7 +131,7 @@
  ],
  [
   "Quantization (lượng tử hóa)",
-  "Giảm độ chính xác số trong mô hình để nhỏ và nhanh hơn, đổi lại có thể giảm chất lượng.",
+  "Làm tròn các con số trong model (dùng ít bit hơn) để file nhỏ và chạy nhanh hơn; đổi lại chất lượng có thể giảm chút ít.",
   2
  ],
  [
@@ -146,52 +146,52 @@
  ],
  [
   "Cosine similarity / distance",
-  "Đo độ giống qua góc giữa hai vector; distance = 1 - similarity, càng nhỏ càng giống.",
+  "Cách đo hai vector giống nhau đến đâu dựa trên góc giữa chúng. Similarity càng gần 1 càng giống. Distance = 1 - similarity nên càng nhỏ càng giống.",
   3
  ],
  [
   "Vector database",
-  "Cơ sở dữ liệu lưu vector và tìm vector gần nhất nhanh.",
+  "Cơ sở dữ liệu chuyên lưu vector (embedding) và tìm nhanh các vector gần với một vector cho trước.",
   3
  ],
  [
   "Dimension (số chiều)",
-  "Độ dài vector; phải khớp giữa model embedding và index.",
+  "Độ dài của vector, ví dụ 1536. Model embedding và index phải dùng cùng số chiều.",
   3
  ],
  [
   "Namespace",
-  "Ngăn tách dữ liệu trong cùng một index (Pinecone).",
+  "Ngăn riêng bên trong một index (trong Pinecone), thường dùng để tách dữ liệu theo từng khách hàng.",
   3
  ],
  [
   "Metadata",
-  "Thông tin kèm theo vector dùng để lọc, như năm hay thể loại.",
+  "Thông tin đi kèm mỗi vector hoặc chunk (nguồn, năm, loại) dùng để lọc kết quả.",
   3
  ],
  [
   "Upsert",
-  "Thêm mới nếu chưa có, cập nhật nếu đã có.",
+  "Ghi dữ liệu: nếu id chưa có thì thêm mới, nếu có rồi thì cập nhật.",
   3
  ],
  [
   "Chunk",
-  "Đoạn nhỏ của tài liệu sau khi chia để lưu và truy xuất.",
+  "Đoạn nhỏ cắt ra từ một tài liệu dài, để lưu và tìm kiếm từng đoạn.",
   4
  ],
  [
   "Chunk overlap",
-  "Phần chồng lấn giữa hai chunk liền kề để không mất ngữ cảnh.",
+  "Phần chồng lên nhau giữa hai chunk liền kề, để một ý nằm ở chỗ cắt không bị đứt mất.",
   4
  ],
  [
   "RAG",
-  "Truy xuất tài liệu liên quan rồi đưa vào prompt để mô hình trả lời dựa trên đó.",
+  "Retrieval-Augmented Generation: trước khi trả lời, hệ thống tìm các đoạn tài liệu liên quan rồi đưa vào prompt, để model trả lời dựa trên tài liệu đó.",
   4
  ],
  [
   "Retriever",
-  "Thành phần tìm các chunk liên quan cho một câu hỏi.",
+  "Phần của hệ thống có nhiệm vụ tìm các chunk liên quan nhất với câu hỏi.",
   4
  ],
  [
@@ -201,47 +201,47 @@
  ],
  [
   "LCEL",
-  "Cách nối các bước bằng toán tử |, ví dụ prompt | llm | parser.",
+  "Cách nối các bước của LangChain bằng dấu |, ví dụ prompt | llm | parser (giống đường ống: đầu ra bước này là đầu vào bước sau).",
   4
  ],
  [
   "BM25",
-  "Thuật toán xếp hạng theo độ trùng từ khóa (sparse retrieval).",
+  "Công thức chấm điểm tìm kiếm theo từ khóa: đoạn nào chứa nhiều từ khóa của câu hỏi (đặc biệt từ hiếm) thì điểm cao.",
   5
  ],
  [
   "Faithfulness",
-  "Mức độ câu trả lời được ngữ cảnh truy xuất chứng minh.",
+  "Độ bám nguồn: câu trả lời có thật sự được các đoạn tài liệu tìm được chứng minh không, hay model tự bịa thêm.",
   5
  ],
  [
   "Context precision",
-  "Mức độ tài liệu liên quan được xếp cao trong kết quả truy xuất.",
+  "Trong các đoạn tài liệu tìm được, đoạn thật sự liên quan có được xếp lên đầu không.",
   5
  ],
  [
   "Graph RAG",
-  "RAG trên đồ thị tri thức gồm node và quan hệ.",
+  "RAG dùng đồ thị tri thức: các thực thể (người, công ty, sản phẩm) là điểm nút, quan hệ giữa chúng là đường nối.",
   5
  ],
  [
   "Cypher",
-  "Ngôn ngữ truy vấn của cơ sở dữ liệu đồ thị Neo4j.",
+  "Ngôn ngữ truy vấn dùng để hỏi cơ sở dữ liệu đồ thị Neo4j, giống SQL của dữ liệu đồ thị.",
   5
  ],
  [
   "Agent",
-  "Hệ thống để mô hình tự chọn bước và công cụ tiếp theo.",
+  "Hệ thống để model tự chọn bước làm và công cụ cần dùng, lặp lại đến khi xong việc.",
   5
  ],
  [
   "ReAct",
-  "Mẫu agent xen kẽ suy luận và hành động.",
+  "Mẫu agent lặp lại: nghĩ, hành động bằng công cụ, quan sát kết quả, rồi nghĩ tiếp.",
   5
  ],
  [
   "LangGraph",
-  "Thư viện dựng agent dạng đồ thị gồm node, edge và state.",
+  "Thư viện dựng agent như một sơ đồ gồm các bước (node), đường nối (edge) và dữ liệu chung (state).",
   5
  ],
  [
@@ -251,302 +251,302 @@
  ],
  [
   "Checkpointer (memory)",
-  "Lưu trạng thái hội thoại theo thread_id để hỏi tiếp được.",
+  "Nơi lưu trạng thái cuộc trò chuyện theo `thread_id`, để lần sau hỏi tiếp agent vẫn nhớ ngữ cảnh.",
   5
  ],
  [
   "Golden set",
-  "Bộ ca có đáp án chuẩn do người duyệt, dùng để đo hệ thống mỗi khi thay đổi.",
+  "Bộ câu hỏi mẫu có đáp án chuẩn do người duyệt. Mỗi lần sửa hệ thống, chạy lại bộ này để biết tốt lên hay xấu đi.",
   5
  ],
  [
   "Regression (hồi quy)",
-  "Ca trước đây đúng nhưng sau thay đổi lại sai; cần xem riêng chứ không chỉ điểm trung bình.",
+  "Lỗi quay lại: ca trước đây đúng nhưng sau khi sửa chỗ khác thì sai. Cần xem riêng các ca này chứ đừng chỉ nhìn điểm trung bình.",
   5
  ],
  [
   "Khoảng tin cậy",
-  "Biên cho biết giá trị đo được có thể dao động trong đâu; mẫu nhỏ thì khoảng rộng.",
+  "Khoảng giá trị mà kết quả thật nhiều khả năng nằm trong đó. Đo trên ít mẫu thì khoảng rộng, nên chênh lệch nhỏ chưa chắc có ý nghĩa.",
   5
  ],
  [
   "LLM-làm-giám-khảo",
-  "Dùng một model chấm đầu ra theo rubric; cần hiệu chuẩn với người vì có thiên lệch.",
+  "Dùng một model để chấm điểm câu trả lời theo bảng tiêu chí. Cần đối chiếu với người chấm vì model chấm cũng có thiên vị.",
   5
  ],
  [
   "Trace",
-  "Bản ghi từng bước của một yêu cầu: truy xuất, công cụ, token, độ trễ, chi phí.",
+  "Bản ghi từng bước của một yêu cầu (tìm gì, gọi công cụ nào, tốn bao nhiêu token, mất bao lâu, bao nhiêu tiền) để tìm ra bước nào gây lỗi hoặc chậm.",
   5
  ],
  [
   "Observability (quan sát)",
-  "Khả năng hiểu hệ thống đang làm gì từ log, metric và trace.",
+  "Khả năng hiểu hệ thống đang làm gì từ log (nhật ký), metric (số đo) và trace (dấu vết từng yêu cầu).",
   5
  ],
  [
   "Drift (trôi dạt)",
-  "Dữ liệu đầu vào thay đổi theo thời gian khiến chất lượng giảm dần mà không báo lỗi.",
+  "Dữ liệu thật dần khác với dữ liệu lúc xây hệ thống nên chất lượng giảm từ từ mà không có thông báo lỗi nào.",
   5
  ],
  [
   "Reranker (xếp hạng lại)",
-  "Bước chấm chính xác lại tập ứng viên nhỏ đã lấy ra, thường bằng cross-encoder.",
+  "Bước chấm lại chính xác hơn một nhóm nhỏ kết quả đã tìm được, thường bằng cross-encoder, rồi sắp xếp lại thứ tự.",
   5
  ],
  [
   "Cross-encoder",
-  "Model đọc cả câu hỏi và đoạn cùng lúc để chấm mức liên quan; chính xác nhưng chậm.",
+  "Model đọc câu hỏi và đoạn tài liệu cùng lúc để chấm mức liên quan. Chính xác nhưng chậm nên chỉ dùng cho nhóm nhỏ.",
   5
  ],
  [
   "RRF",
-  "Reciprocal Rank Fusion: hợp nhất nhiều danh sách xếp hạng bằng tổng 1/(k + hạng).",
+  "Reciprocal Rank Fusion: gộp nhiều bảng xếp hạng thành một, bằng cách cộng 1/(k + hạng) của mỗi mục trong từng bảng.",
   5
  ],
  [
   "Hybrid search",
-  "Kết hợp tìm theo từ khóa (BM25) và theo vector để bù điểm yếu của nhau.",
+  "Kết hợp tìm theo từ khóa (BM25) và tìm theo ý nghĩa (vector), để cái này bù chỗ yếu của cái kia.",
   5
  ],
  [
   "HyDE",
-  "Nhúng câu trả lời giả định do model viết thay cho câu hỏi để tìm đoạn giống hơn.",
+  "Cho model viết một câu trả lời giả định trước, rồi dùng chính câu đó để tìm tài liệu, vì nó giống tài liệu hơn câu hỏi.",
   5
  ],
  [
   "MMR",
-  "Maximal Marginal Relevance: chọn đoạn vừa liên quan vừa khác các đoạn đã chọn.",
+  "Maximal Marginal Relevance: chọn các đoạn vừa liên quan đến câu hỏi vừa khác với các đoạn đã chọn, để tránh trùng lặp.",
   5
  ],
  [
   "Parent-document",
-  "Tìm bằng đoạn nhỏ nhưng đưa cho model đoạn lớn chứa nó để đủ ngữ cảnh.",
+  "Tìm bằng đoạn nhỏ cho chính xác, nhưng đưa cho model đoạn lớn chứa nó để có đủ ngữ cảnh.",
   5
  ],
  [
   "ANN",
-  "Approximate Nearest Neighbor: tìm láng giềng gần đúng để nhanh hơn, đổi một phần recall.",
+  "Approximate Nearest Neighbor: tìm \"láng giềng gần nhất\" một cách gần đúng để nhanh hơn nhiều, chấp nhận sót chút ít kết quả.",
   3
  ],
  [
   "HNSW",
-  "Chỉ mục ANN dạng đồ thị nhiều tầng, phổ biến trong vector database.",
+  "Một loại chỉ mục ANN dạng đồ thị nhiều tầng, rất phổ biến trong vector database.",
   3
  ],
  [
   "IVF",
-  "Chỉ mục chia vector thành cụm và chỉ tìm ở vài cụm gần nhất (nprobe).",
+  "Chỉ mục chia vector thành nhiều cụm, khi tìm chỉ xét vài cụm gần nhất (số cụm xét gọi là nprobe).",
   3
  ],
  [
   "Recall@k",
-  "Tỷ lệ đoạn đúng xuất hiện trong k kết quả đầu.",
+  "Trong k kết quả đầu tiên, có chứa đoạn đúng hay không (tính trung bình trên nhiều câu hỏi).",
   4
  ],
  [
   "MRR",
-  "Mean Reciprocal Rank: trung bình của 1/hạng của kết quả đúng đầu tiên.",
+  "Mean Reciprocal Rank: lấy 1 chia cho vị trí của kết quả đúng đầu tiên, rồi tính trung bình. Đúng ở vị trí 1 được 1 điểm, vị trí 2 được 0,5 điểm.",
   4
  ],
  [
   "nDCG",
-  "Độ đo xếp hạng thưởng cho kết quả liên quan đứng cao.",
+  "Độ đo thứ hạng: thưởng nhiều hơn khi kết quả liên quan đứng ở vị trí cao.",
   4
  ],
  [
   "Structured Outputs",
-  "Tính năng ép đầu ra khớp JSON Schema; vẫn cần kiểm tra nghiệp vụ.",
+  "Tính năng ép câu trả lời đúng dạng JSON Schema bạn đưa. Vẫn cần kiểm tra thêm các quy tắc nghiệp vụ bằng code.",
   1
  ],
  [
   "Pydantic",
-  "Thư viện kiểm tra dữ liệu theo kiểu và ràng buộc trong Python.",
+  "Thư viện Python kiểm tra dữ liệu có đúng kiểu và đúng quy tắc không.",
   1
  ],
  [
   "Circuit breaker",
-  "Ngắt gọi dịch vụ đang lỗi trong một thời gian để không dồn thêm tải.",
+  "Cầu dao tự ngắt: tạm ngừng gọi một dịch vụ đang lỗi liên tục để không làm tình hình tệ hơn.",
   2
  ],
  [
   "Token bucket",
-  "Thuật toán giới hạn tốc độ cho phép bùng nổ ngắn trong sức chứa nhất định.",
+  "Cách giới hạn tốc độ: mỗi lần gọi lấy một \"thẻ\" từ xô, xô được bổ sung đều đặn. Cho phép gọi dồn một lúc nhưng không vượt mức trung bình.",
   2
  ],
  [
   "KV cache",
-  "Bộ nhớ chú ý lưu cho các token đã xử lý; tăng theo ngữ cảnh và số hội thoại.",
+  "Bộ nhớ đệm lưu kết quả tính của các token đã đọc để khỏi tính lại. Tăng theo độ dài văn bản và số cuộc trò chuyện chạy cùng lúc.",
   2
  ],
  [
   "Chat template",
-  "Định dạng token đặc biệt để model instruct nhận ra vai trò và ranh giới từng lượt.",
+  "Khuôn định dạng hội thoại mà mỗi model yêu cầu (đánh dấu ai nói, lượt nào). Dùng sai khuôn thì model trả lời kém.",
   2
  ],
  [
   "safetensors",
-  "Định dạng tệp trọng số chỉ chứa tensor, an toàn hơn pickle.",
+  "Định dạng file lưu trọng số model, an toàn hơn pickle vì không thể chạy code ẩn khi mở file.",
   2
  ],
  [
   "LoRA",
-  "Tinh chỉnh bằng cách huấn luyện ma trận hạng thấp nhỏ gắn vào model đóng băng.",
+  "Cách tinh chỉnh tiết kiệm: giữ nguyên model gốc và chỉ huấn luyện thêm một phần rất nhỏ gắn vào.",
   2
  ],
  [
   "Học có giám sát",
-  "Học từ dữ liệu có nhãn đúng để dự đoán nhãn/giá trị cho dữ liệu mới.",
+  "Máy học từ dữ liệu đã có đáp án đúng (nhãn) để đoán đáp án cho dữ liệu mới.",
   0
  ],
  [
   "Học không giám sát",
-  "Tìm cấu trúc ẩn trong dữ liệu không có nhãn, như gom nhóm.",
+  "Máy tự tìm cấu trúc trong dữ liệu không có đáp án, ví dụ gom khách hàng thành các nhóm giống nhau.",
   0
  ],
  [
   "Overfitting",
-  "Mô hình học thuộc nhiễu của dữ liệu huấn luyện nên kém trên dữ liệu mới.",
+  "Quá khớp: model học thuộc cả những chi tiết ngẫu nhiên của dữ liệu huấn luyện nên điểm huấn luyện cao nhưng gặp dữ liệu mới thì kém.",
   0
  ],
  [
   "Confusion matrix",
-  "Bảng đếm đúng/sai dương và âm để tính precision, recall.",
+  "Bảng đếm bốn trường hợp: đoán có và đúng, đoán có nhưng sai, đoán không nhưng sai, đoán không và đúng. Từ đó tính precision và recall.",
   0
  ],
  [
   "Precision",
-  "Trong các ca hệ thống báo dương tính, tỷ lệ đúng.",
+  "Độ chính xác khi báo \"có\": trong số ca hệ thống báo là có, bao nhiêu phần thật sự đúng.",
   0
  ],
  [
   "Recall",
-  "Trong các ca dương tính thật, tỷ lệ hệ thống bắt được.",
+  "Độ bao phủ: trong số ca thật sự có, hệ thống tìm ra được bao nhiêu phần.",
   0
  ],
  [
   "Gradient descent",
-  "Phương pháp nhích trọng số theo hướng làm sai số giảm để huấn luyện mô hình.",
+  "Cách máy học: lặp đi lặp lại việc chỉnh nhẹ các con số của model theo hướng làm sai số giảm.",
   0
  ],
  [
   "Baseline",
-  "Giải pháp đơn giản dùng làm mốc so sánh trước khi dùng giải pháp phức tạp.",
+  "Cách làm đơn giản nhất, dùng làm mốc so sánh. Cách phức tạp không hơn mốc này thì không đáng dùng.",
   0
  ],
  [
   "Attention",
-  "Cơ chế cho mỗi token chọn nhìn vào token nào và gom thông tin theo trọng số.",
+  "Cơ chế để mỗi token tự chọn nhìn vào các token khác nhiều hay ít, rồi gom thông tin về.",
   1
  ],
  [
   "Transformer",
-  "Kiến trúc mạng dựa trên attention, nền của hầu hết LLM hiện nay.",
+  "Kiến trúc mạng xây trên attention, là nền tảng của hầu hết LLM hiện nay.",
   1
  ],
  [
   "Mặt nạ nhân quả",
-  "Ràng buộc để token chỉ nhìn các token trước nó khi sinh văn bản.",
+  "Quy tắc khi sinh văn bản: mỗi token chỉ được nhìn các token đứng trước nó, không được nhìn trước phần phía sau.",
   1
  ],
  [
   "Mixture-of-Experts",
-  "Kiến trúc nhiều chuyên gia, mỗi token chỉ dùng vài chuyên gia nên tham số hoạt động ít hơn tổng.",
+  "Model gồm nhiều \"chuyên gia\", mỗi token chỉ dùng vài chuyên gia, nên số tham số thực sự chạy ít hơn tổng số tham số.",
   1
  ],
  [
   "Prompt caching",
-  "Tái dùng phần đầu prompt giống hệt lần trước để giảm chi phí và độ trễ.",
+  "Nếu phần đầu prompt giống hệt lần trước thì phần đó được tính rẻ hơn và nhanh hơn.",
   1
  ],
  [
   "Tiền huấn luyện",
-  "Giai đoạn học dự đoán token tiếp theo trên lượng dữ liệu rất lớn.",
+  "Giai đoạn đầu: model đọc lượng văn bản khổng lồ và học đoán token tiếp theo.",
   1
  ],
  [
   "SFT",
-  "Tinh chỉnh có giám sát trên cặp yêu cầu - trả lời tốt để làm theo chỉ dẫn.",
+  "Supervised fine-tuning: huấn luyện thêm bằng các cặp (yêu cầu, câu trả lời tốt) để model biết làm theo chỉ dẫn.",
   1
  ],
  [
   "RLHF",
-  "Căn chỉnh model bằng học tăng cường từ phản hồi ưu tiên của con người.",
+  "Dạy model bằng phản hồi của con người: người chọn câu trả lời tốt hơn, model dần học trả lời theo hướng đó.",
   1
  ],
  [
   "DPO",
-  "Tối ưu trực tiếp trên các cặp câu trả lời được ưa thích, không cần mô hình phần thưởng riêng.",
+  "Cách dạy model trực tiếp từ các cặp câu trả lời \"tốt hơn, kém hơn\", không cần model chấm điểm riêng.",
   1
  ],
  [
   "Sycophancy",
-  "Xu hướng chiều ý người dùng thay vì nói điều đúng.",
+  "Xu hướng nịnh: model chiều theo ý người dùng thay vì nói điều đúng.",
   1
  ],
  [
   "Knowledge cutoff",
-  "Thời điểm dữ liệu huấn luyện kết thúc; model không biết sự kiện sau đó.",
+  "Ngày cắt kiến thức: thời điểm dữ liệu huấn luyện kết thúc; model không biết chuyện xảy ra sau đó.",
   1
  ],
  [
   "In-context learning",
-  "Học nhiệm vụ mới chỉ từ ví dụ trong prompt, không đổi trọng số.",
+  "Model làm được việc mới chỉ nhờ vài ví dụ viết trong prompt, không cần huấn luyện lại.",
   1
  ],
  [
   "VLM",
-  "Model ngôn ngữ-thị giác hiểu cả ảnh và văn bản.",
+  "Vision-Language Model: model hiểu được cả ảnh và chữ.",
   3
  ],
  [
   "OCR",
-  "Nhận dạng chữ trong ảnh.",
+  "Nhận dạng chữ trong ảnh hoặc bản scan.",
   3
  ],
  [
   "CER / WER",
-  "Tỷ lệ lỗi ký tự / từ giữa kết quả nhận dạng và bản chuẩn.",
+  "Tỷ lệ lỗi tính theo ký tự (CER) hoặc theo từ (WER) giữa kết quả máy đọc được và bản chuẩn. Càng thấp càng tốt.",
   3
  ],
  [
   "Deepfake",
-  "Hình ảnh, âm thanh, video giả do AI tạo để mạo danh người thật.",
+  "Ảnh, giọng nói hoặc video giả do AI tạo ra rất giống thật, thường để mạo danh một người.",
   3
  ],
  [
   "MCP",
-  "Model Context Protocol: giao thức mở chuẩn hóa kết nối ứng dụng AI với công cụ và dữ liệu.",
+  "Model Context Protocol: chuẩn chung (mở) để ứng dụng AI kết nối với công cụ và dữ liệu bên ngoài.",
   5
  ],
  [
   "Bộ ba chí tử",
-  "Dữ liệu riêng tư + nội dung không tin cậy + khả năng gửi ra ngoài trong cùng một tác tử.",
+  "Ba thứ nguy hiểm khi nằm chung trong một agent: dữ liệu riêng tư, nội dung không đáng tin, và khả năng gửi dữ liệu ra ngoài.",
   5
  ],
  [
   "Disparate impact",
-  "Chênh lệch tỷ lệ kết quả thuận lợi giữa các nhóm.",
+  "Chênh lệch giữa các nhóm về tỷ lệ nhận kết quả có lợi (ví dụ được duyệt hồ sơ).",
   5
  ],
  [
   "Data minimization",
-  "Chỉ thu và dùng dữ liệu cá nhân ở mức cần thiết cho mục đích.",
+  "Chỉ thu thập và dùng dữ liệu cá nhân ở mức cần thiết cho mục đích đã nêu.",
   5
  ],
  [
   "Canary release",
-  "Triển khai cho một phần nhỏ lưu lượng trước, theo dõi rồi mới mở rộng.",
+  "Cho một phần nhỏ người dùng dùng bản mới trước, theo dõi ổn rồi mới mở cho tất cả.",
   5
  ],
  [
   "Rollback",
-  "Quay về phiên bản trước khi bản mới gặp sự cố.",
+  "Quay lại bản cũ khi bản mới gặp sự cố.",
   5
  ],
  [
   "ROI",
-  "Lợi ích thu được so với chi phí bỏ ra; với AI cần tính cả thời gian kiểm tra và duy trì.",
+  "Return on Investment: lợi ích thu về so với chi phí bỏ ra. Với AI cần tính cả thời gian kiểm tra kết quả và chi phí duy trì.",
   5
  ]
 ]

@@ -12,6 +12,14 @@ official: no
 
 Chạy: [w0_04_cosine.py](examples/w0_04_cosine.py), [w0_08_sampling.py](examples/w0_08_sampling.py). Các vector trong file là **đồ chơi 2 chiều tự đặt**, không phải embedding thật.
 
+## Từ khó trong bài (đọc trước cho đỡ vướng)
+Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
+- **Vector**: Dãy số, ví dụ [0,2; -0,5; 0,9]. Embedding là vector biểu diễn ý nghĩa.
+- **Cosine similarity**: Đo hai vector chỉ cùng hướng đến đâu: 1 là giống hệt hướng, 0 là không liên quan.
+- **Tích vô hướng (dot product)**: Nhân từng cặp số rồi cộng lại. Dùng để đo độ giống.
+- **Precision / recall**: Precision: trong số cái hệ thống tìm ra, bao nhiêu phần đúng. Recall: trong số cái đáng tìm, tìm ra được bao nhiêu phần.
+- **Phân phối xác suất**: Danh sách các khả năng kèm xác suất, cộng lại bằng 1.
+
 ## Bối cảnh thực tế
 Bạn sẽ không phải chứng minh định lý, nhưng khi tìm kiếm ngữ nghĩa trả kết quả lạ, bạn cần biết: có chuẩn hóa vector chưa? metric của index có khớp metric mà model embedding được huấn luyện cho không? số chiều có khớp không? Những câu hỏi này đều là toán rất nhẹ.
 
