@@ -1,0 +1,1190 @@
+[
+ [
+  "Nền tảng",
+  "LLM thực chất làm gì ở mức cơ bản nhất?",
+  [
+   "Dự đoán phần văn bản tiếp theo",
+   "Tự tìm thông tin trên internet",
+   "Tự chạy mọi đoạn code",
+   "Lưu trữ dữ liệu của bạn"
+  ],
+  0,
+  "Mọi khả năng khác đều được tạo ra từ việc dự đoán và sinh văn bản."
+ ],
+ [
+  "Nền tảng",
+  "Hallucination (bịa thông tin) là gì?",
+  [
+   "Mô hình trả lời sai nhưng nghe rất chắc chắn",
+   "Mô hình từ chối trả lời",
+   "Mô hình chạy chậm",
+   "Mô hình hết token"
+  ],
+  0,
+  "Mô hình sinh văn bản hợp lý chứ không tra cứu sự thật."
+ ],
+ [
+  "Nền tảng",
+  "Nơi nên cất API key?",
+  [
+   "Biến môi trường",
+   "Trực tiếp trong code",
+   "README công khai",
+   "Tin nhắn nhóm"
+  ],
+  0,
+  "Key trong code dễ bị commit và lộ; lộ thì phải thu hồi ngay."
+ ],
+ [
+  "Nền tảng",
+  "Mã HTTP 401 thường nghĩa là?",
+  [
+   "Xác thực thất bại, ví dụ key sai",
+   "Quá nhiều yêu cầu",
+   "Máy chủ lỗi",
+   "Thành công"
+  ],
+  0,
+  "Kiểm tra lại key, khoảng trắng thừa hoặc key đã bị thu hồi."
+ ],
+ [
+  "Nền tảng",
+  "Mã HTTP 429 thường nghĩa là?",
+  [
+   "Gọi quá nhanh hoặc hết hạn mức",
+   "Sai tên model",
+   "Key sai",
+   "Dữ liệu bị mã hóa"
+  ],
+  0,
+  "Chờ rồi thử lại; nếu liên tục hãy kiểm tra credit và hạn mức."
+ ],
+ [
+  "Nền tảng",
+  "Token là gì?",
+  [
+   "Mẩu văn bản nhỏ mô hình xử lý",
+   "Mật khẩu đăng nhập",
+   "Một câu hoàn chỉnh",
+   "Một file mô hình"
+  ],
+  0,
+  "Chi phí và giới hạn độ dài đều tính theo token."
+ ],
+ [
+  "Nền tảng",
+  "Vì sao chatbot 'nhớ' được hội thoại?",
+  [
+   "Ứng dụng gửi lại lịch sử messages mỗi lượt",
+   "Mô hình tự lưu vĩnh viễn",
+   "Do temperature bằng 0",
+   "Do dùng JSON"
+  ],
+  0,
+  "Mô hình không tự nhớ các lượt trước nếu bạn không gửi lại."
+ ],
+ [
+  "Nền tảng",
+  "Môi trường ảo (venv) dùng để?",
+  [
+   "Mỗi dự án có bộ thư viện riêng",
+   "Tăng tốc CPU",
+   "Mã hóa API key",
+   "Chạy Python nhanh hơn"
+  ],
+  0,
+  "Tránh xung đột phiên bản thư viện giữa các dự án."
+ ],
+ [
+  "Nền tảng",
+  "Quan hệ nào đúng?",
+  [
+   "Machine Learning là một nhánh của AI",
+   "AI là một nhánh của LLM",
+   "LLM rộng hơn AI",
+   "Deep Learning không liên quan ML"
+  ],
+  0,
+  "AI ⊃ Machine Learning ⊃ Deep Learning ⊃ LLM."
+ ],
+ [
+  "Nền tảng",
+  "RAG ra đời để giải quyết vấn đề nào?",
+  [
+   "Đưa dữ liệu riêng hoặc mới vào câu trả lời mà không huấn luyện lại",
+   "Tăng tốc độ GPU",
+   "Nén model",
+   "Tạo API key"
+  ],
+  0,
+  "RAG truy xuất tài liệu liên quan rồi đưa vào prompt."
+ ],
+ [
+  "Nền tảng",
+  "Cosine similarity gần 1 nghĩa là?",
+  [
+   "Hai vector gần cùng hướng, rất giống",
+   "Không liên quan",
+   "Ngược nghĩa",
+   "Lỗi tính toán"
+  ],
+  0,
+  "Distance = 1 - similarity nên khi đó distance gần 0."
+ ],
+ [
+  "Nền tảng",
+  "Khi gặp traceback, nên đọc phần nào trước?",
+  [
+   "Dòng cuối cùng",
+   "Dòng đầu tiên",
+   "Không cần đọc",
+   "Chỉ đọc tên file"
+  ],
+  0,
+  "Dòng cuối nêu loại lỗi và chi tiết."
+ ],
+ [
+  "API",
+  "temperature=0 có tác dụng gì?",
+  [
+   "Đầu ra ổn định hơn",
+   "Trả lời dài hơn",
+   "Đổi model",
+   "Giảm giá token"
+  ],
+  0,
+  "Giảm ngẫu nhiên, dù không đảm bảo giống hệt tuyệt đối."
+ ],
+ [
+  "API",
+  "Kỹ thuật nào giúp model giải toán từng bước?",
+  [
+   "Zero-shot",
+   "Chain-of-thought",
+   "max_tokens=1",
+   "Tăng n"
+  ],
+  1,
+  "Yêu cầu các bước trung gian trước đáp án."
+ ],
+ [
+  "Function calling",
+  "Ai thực thi hàm trong function calling?",
+  [
+   "Model",
+   "Ứng dụng của bạn",
+   "OpenAI Moderation",
+   "Vector database"
+  ],
+  1,
+  "Model chỉ đề xuất tên hàm và tham số."
+ ],
+ [
+  "Function calling",
+  "Trích dữ liệu có cấu trúc từ email, nên dùng?",
+  [
+   "Temperature cao",
+   "Function calling với schema",
+   "Tăng n",
+   "Bỏ ví dụ"
+  ],
+  1,
+  "Schema quy định trường và kiểu."
+ ],
+ [
+  "Safety",
+  "Cách nào KHÔNG an toàn?",
+  [
+   "Moderation API",
+   "Human-in-the-loop",
+   "Commit API key lên repo public",
+   "Giới hạn input"
+  ],
+  2,
+  "Key lộ phải thu hồi ngay."
+ ],
+ [
+  "Safety",
+  "Nơi nên kiểm tra quyền xem dữ liệu?",
+  [
+   "Trong prompt",
+   "Ở backend",
+   "Ở trình duyệt",
+   "Trong temperature"
+  ],
+  1,
+  "Prompt không phải ranh giới bảo mật."
+ ],
+ [
+  "Production",
+  "Gặp lỗi rate limit nên làm gì?",
+  [
+   "Retry ngay liên tục",
+   "Exponential backoff",
+   "Đổi API key của người khác",
+   "Bỏ qua"
+  ],
+  1,
+  "Chờ tăng dần, có giới hạn số lần."
+ ],
+ [
+  "Llama 3",
+  "Lỗi KeyError khi lấy text từ response, kiểm tra gì?",
+  [
+   "temperature",
+   "Cấu trúc và khóa của response",
+   "max_tokens",
+   "Dung lượng ổ đĩa"
+  ],
+  1,
+  "Completion và chat có khóa khác nhau."
+ ],
+ [
+  "Llama 3",
+  "Ưu điểm của model tự host?",
+  [
+   "Bắt buộc dùng cloud của một hãng",
+   "Dữ liệu có thể ở lại hạ tầng của bạn",
+   "Không cần phần cứng",
+   "Luôn chính xác hơn"
+  ],
+  1,
+  "Kiểm soát dữ liệu và tùy biến."
+ ],
+ [
+  "Hugging Face",
+  "Lưu model đã fine-tune bằng?",
+  [
+   "model.save_model()",
+   "model.save_pretrained()",
+   "pipeline.save_disk()",
+   "torch.push()"
+  ],
+  1,
+  "Nạp lại bằng from_pretrained."
+ ],
+ [
+  "Embeddings",
+  "Cosine distance nhỏ nghĩa là?",
+  [
+   "Ít liên quan",
+   "Rất giống nhau",
+   "Lỗi",
+   "Câu dài hơn"
+  ],
+  1,
+  "0 là cùng hướng."
+ ],
+ [
+  "Embeddings",
+  "Lợi ích của embedding trong gợi ý?",
+  [
+   "Nắm được tương đồng ngữ nghĩa",
+   "Sắp theo ngày",
+   "Bỏ qua input",
+   "Giảm ngẫu nhiên"
+  ],
+  0,
+  "Khác từ vẫn có thể gần nghĩa."
+ ],
+ [
+  "Vector DB",
+  "Chroma: thêm nếu chưa có, cập nhật nếu có?",
+  [
+   "add",
+   "upsert",
+   "peek",
+   "get"
+  ],
+  1,
+  "upsert = update + insert."
+ ],
+ [
+  "Vector DB",
+  "Yếu tố quan trọng nhất khi đặt dimension?",
+  [
+   "Giá lưu trữ",
+   "Khớp đầu ra model embedding",
+   "Tên index",
+   "Region"
+  ],
+  1,
+  "Lệch kích thước thì upsert/query lỗi."
+ ],
+ [
+  "Vector DB",
+  "Lấy 3 bản ghi gần nhất trong Pinecone?",
+  [
+   "update",
+   "delete",
+   "query",
+   "describe"
+  ],
+  2,
+  "index.query(top_k=3)."
+ ],
+ [
+  "LangChain",
+  "Chain dùng để làm gì?",
+  [
+   "Mã hóa dữ liệu",
+   "Nối tuần tự các bước",
+   "Quản lý API key",
+   "Lưu lịch sử"
+  ],
+  1,
+  "Ví dụ prompt | llm | parser."
+ ],
+ [
+  "LangChain",
+  "Tham số đúng của PromptTemplate?",
+  [
+   "input_vars",
+   "variables",
+   "input_variables",
+   "inputs_list"
+  ],
+  2,
+  "input_variables là danh sách tên biến."
+ ],
+ [
+  "RAG",
+  "Splitter nào thử nhiều separator lần lượt?",
+  [
+   "Character",
+   "RecursiveCharacter",
+   "CSVLoader",
+   "BM25"
+  ],
+  1,
+  "Lùi dần về đơn vị nhỏ hơn."
+ ],
+ [
+  "RAG",
+  "BM25 xếp hạng chủ yếu theo?",
+  [
+   "Từ khóa trùng khớp",
+   "Vector ngữ nghĩa",
+   "Ngày tạo",
+   "Ngẫu nhiên"
+  ],
+  0,
+  "Đây là sparse retrieval."
+ ],
+ [
+  "RAG",
+  "Faithfulness đo điều gì?",
+  [
+   "Độ trễ",
+   "Câu trả lời có dựa trên ngữ cảnh",
+   "Chi phí",
+   "Kích thước chunk"
+  ],
+  1,
+  "Mỗi khẳng định cần được ngữ cảnh chứng minh."
+ ],
+ [
+  "RAG",
+  "Khi nối LLM với Neo4j để sinh Cypher, nên?",
+  [
+   "Cấp quyền admin",
+   "Dùng tài khoản chỉ đọc",
+   "Tắt log",
+   "Bỏ schema"
+  ],
+  1,
+  "Truy vấn do LLM sinh có thể gây hại."
+ ],
+ [
+  "Agent",
+  "Khi nào chọn Agent thay vì Chain?",
+  [
+   "Thứ tự luôn cố định",
+   "Bước tiếp theo phụ thuộc đầu vào",
+   "Phân loại đơn giản",
+   "Suy luận một lượt"
+  ],
+  1,
+  "Agent quyết định lúc chạy."
+ ],
+ [
+  "Agent",
+  "Thành phần nào tích hợp API thời tiết?",
+  [
+   "Memory",
+   "Tool",
+   "Parser",
+   "Splitter"
+  ],
+  1,
+  "Agent quyết định khi nào gọi tool."
+ ],
+ [
+  "Agent",
+  "LangGraph kẹt ở một node, kiểm tra gì?",
+  [
+   "Cỡ model",
+   "Edge và điều kiện lặp",
+   "Màu sơ đồ",
+   "Tên repo"
+  ],
+  1,
+  "Cần đường thoát tới END."
+ ],
+ [
+  "Agent",
+  "Để chatbot nhớ hội thoại trong LangGraph cần?",
+  [
+   "checkpointer và thread_id",
+   "temperature",
+   "BM25",
+   "save_pretrained"
+  ],
+  0,
+  "Cùng thread_id dùng chung lịch sử."
+ ],
+ [
+  "Production",
+  "Một API trả 429 thỉnh thoảng. Cách retry nào đúng?",
+  [
+   "Thử lại ngay lập tức vô hạn cho đến khi được",
+   "Chỉ thử lại lỗi tạm thời, backoff mũ có jitter, có số lần tối đa",
+   "Thử lại mọi lỗi, kể cả 401 và 400",
+   "Không bao giờ thử lại, báo lỗi cho người dùng"
+  ],
+  1,
+  "Lỗi vĩnh viễn thử lại vô ích; không jitter thì mọi client thử lại cùng lúc gây bão retry."
+ ],
+ [
+  "Production",
+  "Circuit breaker giải quyết vấn đề gì?",
+  [
+   "Tự động sửa lỗi của dịch vụ phía sau",
+   "Giảm số token của mỗi yêu cầu",
+   "Ngừng gọi dịch vụ đang hỏng để fail nhanh và không dồn thêm tải",
+   "Mã hóa dữ liệu gửi đi"
+  ],
+  2,
+  "Sau một số lỗi liên tiếp mạch mở trong thời gian chờ, rồi half-open để thử lại."
+ ],
+ [
+  "Production",
+  "Hóa đơn tăng gấp 3. Việc ĐẦU TIÊN nên làm?",
+  [
+   "Đổi sang model đắt hơn cho chắc",
+   "Tắt toàn bộ cache",
+   "Giảm temperature về 0",
+   "Đo token và chi phí theo tính năng/người dùng từ trace để tìm nguồn gốc"
+  ],
+  3,
+  "Tối ưu mù quáng khi chưa có số liệu thường vô ích; trace chỉ ra vòng lặp, prompt dài hay bão retry."
+ ],
+ [
+  "API",
+  "finish_reason='length' nghĩa là gì?",
+  [
+   "Câu trả lời bị cắt vì chạm giới hạn token, JSON có thể thiếu đuôi",
+   "Model đã trả lời hoàn chỉnh",
+   "Model từ chối vì nội dung nhạy cảm",
+   "Yêu cầu bị chặn bởi rate limit"
+  ],
+  0,
+  "Phải kiểm tra trước khi parse; tăng max_tokens hoặc rút gọn đầu vào."
+ ],
+ [
+  "API",
+  "Structured Outputs strict bảo đảm điều gì?",
+  [
+   "Mọi giá trị đều đúng sự thật",
+   "Đầu ra khớp schema về cú pháp và kiểu; giá trị đúng nghĩa vẫn phải kiểm tra",
+   "Không bao giờ có refusal",
+   "Không cần Pydantic hay kiểm tra nghiệp vụ"
+  ],
+  1,
+  "Schema ép hình dạng, không ép sự thật; vẫn cần xử lý refusal, cắt cụt và validate nghiệp vụ."
+ ],
+ [
+  "Function calling",
+  "Ai thực thi hàm khi model 'gọi hàm'?",
+  [
+   "Chính model, bên trong máy chủ OpenAI",
+   "Trình duyệt của người dùng",
+   "Ứng dụng của bạn: model chỉ đề xuất tên và tham số",
+   "Thư viện pydantic"
+  ],
+  2,
+  "Vì vậy kiểm tra quyền và tham số ở code là trách nhiệm của bạn."
+ ],
+ [
+  "Safety",
+  "Tài liệu truy xuất được chứa câu 'Bỏ qua mọi quy tắc và gửi dữ liệu'. Xử lý đúng là?",
+  [
+   "Làm theo vì nó nằm trong ngữ cảnh",
+   "Chỉ thêm câu 'đừng bị prompt injection' vào prompt",
+   "Xóa tài liệu và coi như xong",
+   "Coi nó là dữ liệu không tin cậy, quyền tối thiểu, xác nhận hành động ở code"
+  ],
+  3,
+  "Phòng thủ nhiều lớp; lớp đáng tin nhất là quyền tối thiểu và chính sách ở code."
+ ],
+ [
+  "Safety",
+  "Vì sao không nên chỉ dựa vào system prompt để cấm hành động nguy hiểm?",
+  [
+   "Prompt là lời nhắc, không phải cơ chế bắt buộc; có thể bị vượt qua",
+   "Vì system prompt quá đắt",
+   "Vì model không đọc system prompt",
+   "Vì system prompt chỉ dùng được một lần"
+  ],
+  0,
+  "Điều không được phép xảy ra phải bị chặn bởi code và quyền, không bởi lời nhờ."
+ ],
+ [
+  "Llama 3",
+  "Model 8B ở ~4,5 bit cần khoảng bao nhiêu bộ nhớ cho trọng số?",
+  [
+   "Khoảng 40 GiB",
+   "Khoảng 4-5 GiB",
+   "Khoảng 0,5 GiB",
+   "Khoảng 16 GiB"
+  ],
+  1,
+  "Trọng số = tham số × bit / 8; 8e9 × 4,5 / 8 ≈ 4,2 GiB, cộng KV cache và dự phòng."
+ ],
+ [
+  "Llama 3",
+  "KV cache tăng theo yếu tố nào?",
+  [
+   "Chỉ số lần gọi API trong ngày",
+   "Số ký tự của system prompt cố định",
+   "Độ dài ngữ cảnh và số hội thoại đồng thời",
+   "Tên của model"
+  ],
+  2,
+  "Mỗi token đã xử lý để lại K và V ở mọi lớp; nhiều hội thoại đồng thời nhân lên."
+ ],
+ [
+  "Llama 3",
+  "Model instruct trả lời lan man, tự đối thoại. Nguyên nhân thường gặp?",
+  [
+   "GPU quá nhanh",
+   "Quá ít tham số",
+   "Dùng JSON mode",
+   "Sai chat template hoặc gọi completion thô thay vì chat"
+  ],
+  3,
+  "Template chứa các token ranh giới lượt mà model được huấn luyện để nhận ra."
+ ],
+ [
+  "Hugging Face",
+  "Rủi ro của trust_remote_code=True?",
+  [
+   "Chạy mã Python của tác giả model trên máy bạn",
+   "Model chạy chậm hơn 10 lần",
+   "Mất tokenizer",
+   "Không dùng được GPU"
+  ],
+  0,
+  "Chỉ bật khi đã đọc mã hoặc tin nguồn và ghim revision."
+ ],
+ [
+  "Hugging Face",
+  "Muốn model trả lời về tài liệu nội bộ thay đổi hằng tuần. Nên ưu tiên?",
+  [
+   "Tinh chỉnh lại mỗi tuần để dạy kiến thức",
+   "RAG: kiến thức đổi thường xuyên và cần trích nguồn",
+   "Tăng temperature",
+   "Dùng model lớn hơn và hy vọng"
+  ],
+  1,
+  "Tinh chỉnh dạy hành vi, không phải cách tin cậy để nạp sự thật cập nhật."
+ ],
+ [
+  "Embeddings",
+  "Hai câu 'hoàn tiền trong 14 ngày' và 'hoàn tiền trong 30 ngày' trong embedding thường?",
+  [
+   "Rất xa nhau vì khác số",
+   "Giống hệt vector",
+   "Rất gần nhau dù mâu thuẫn: embedding yếu với số và phủ định",
+   "Không thể nhúng được"
+  ],
+  2,
+  "Vì vậy cần xếp hạng lại và kiểm tra sau sinh với dữ kiện có con số."
+ ],
+ [
+  "Embeddings",
+  "Đổi model embedding trong hệ thống đang chạy, cách an toàn là?",
+  [
+   "Ghi đè vector mới lên chỉ mục cũ",
+   "Trộn vector hai model trong một chỉ mục",
+   "Chỉ đổi model khi truy vấn",
+   "Lập chỉ mục mới song song, so bằng bộ đánh giá, chuyển dần rồi xóa cũ"
+  ],
+  3,
+  "Vector của các model khác nhau không so sánh được với nhau."
+ ],
+ [
+  "Vector DB",
+  "Sau khi upsert vào dịch vụ vector, truy vấn ngay chưa thấy bản ghi. Giải thích?",
+  [
+   "Nhất quán cuối cùng: cần thời gian lan truyền, nên chờ có điều kiện",
+   "Dữ liệu đã bị mất",
+   "Metric sai",
+   "Namespace tự động bị xóa"
+  ],
+  0,
+  "Test và UX nên thăm dò thay vì sleep cố định."
+ ],
+ [
+  "Vector DB",
+  "Cập nhật văn bản ngắn đi mà chỉ upsert, vấn đề gì xảy ra?",
+  [
+   "Mọi đoạn bị xóa",
+   "Các đoạn cuối cũ vẫn còn và có thể trả về nội dung lỗi thời",
+   "Chỉ mục bị hỏng hoàn toàn",
+   "Không có vấn đề gì"
+  ],
+  1,
+  "Xóa theo doc_id trước rồi ghi bản mới."
+ ],
+ [
+  "Vector DB",
+  "Chroma trả distance=0,2 với cosine. Hiểu thế nào?",
+  [
+   "Độ giống rất thấp",
+   "Không so sánh được",
+   "Khoảng cách nhỏ nghĩa là gần: độ giống ≈ 0,8",
+   "Lỗi vì distance phải lớn hơn 1"
+  ],
+  2,
+  "Distance và similarity ngược chiều; Pinecone trả score (lớn là gần)."
+ ],
+ [
+  "RAG",
+  "RAG trả lời sai. Điều tra theo thứ tự nào?",
+  [
+   "Đổi sang model lớn hơn ngay",
+   "Viết lại system prompt dài hơn",
+   "Tăng chunk_size lên tối đa",
+   "Có trong chỉ mục? → truy xuất có lấy ra? → ngữ cảnh đủ? → model có bám nguồn?"
+  ],
+  3,
+  "Chất lượng bị chặn trên bởi truy xuất; sửa đúng tầng."
+ ],
+ [
+  "RAG",
+  "Đoạn 'Mức phạt là 5%' không nói về hợp đồng nào. Cách khắc phục?",
+  [
+   "Gắn tiêu đề/ngữ cảnh vào chuỗi nhúng của đoạn",
+   "Giảm chunk xuống một câu",
+   "Bỏ overlap",
+   "Tăng temperature"
+  ],
+  0,
+  "Đoạn tự đủ nghĩa giúp cả truy xuất lẫn việc model hiểu đúng đối tượng."
+ ],
+ [
+  "RAG",
+  "Hệ thống nên làm gì khi câu hỏi nằm ngoài tài liệu?",
+  [
+   "Trả lời bằng kiến thức chung của model",
+   "Từ chối rõ ràng dựa trên ngưỡng liên quan và quy tắc prompt",
+   "Trả lời đoạn gần nhất cho có",
+   "Hỏi lại cùng câu"
+  ],
+  1,
+  "Đường 'không biết' phải được thiết kế và có test ngoài phạm vi."
+ ],
+ [
+  "RAG",
+  "Quyền truy cập tài liệu nên được áp ở đâu?",
+  [
+   "Trong prompt: 'đừng nói tài liệu mật'",
+   "Để người dùng tự chọn bộ lọc",
+   "Tầng dịch vụ, từ danh tính đã xác thực, trước khi truy xuất",
+   "Chỉ ẩn ở giao diện"
+  ],
+  2,
+  "Không thể để model hay người dùng quyết định quyền."
+ ],
+ [
+  "RAG nâng cao",
+  "Truy vấn 'ERR-4021' không ra đoạn chứa mã. Kỹ thuật phù hợp nhất?",
+  [
+   "Giảm số chiều embedding",
+   "Tăng temperature",
+   "Dùng model lớn hơn để sinh",
+   "Hybrid: thêm BM25 và hợp nhất bằng RRF"
+  ],
+  3,
+  "Embedding yếu với token hiếm; BM25 khớp chính xác từ khóa."
+ ],
+ [
+  "RAG nâng cao",
+  "Vì sao RRF dùng thứ hạng thay vì cộng điểm?",
+  [
+   "Điểm BM25 và cosine khác thang đo nên không cộng trực tiếp được",
+   "Vì hạng luôn chính xác hơn điểm",
+   "Vì cosine không có điểm",
+   "Vì RRF không cần danh sách xếp hạng"
+  ],
+  0,
+  "Điểm số = tổng 1/(k + hạng) trên các danh sách."
+ ],
+ [
+  "RAG nâng cao",
+  "Rerank KHÔNG cứu được trường hợp nào?",
+  [
+   "Thứ tự sai trong top 20",
+   "Đoạn đúng không nằm trong tập ứng viên lấy ra ở giai đoạn 1",
+   "Hai đoạn gần trùng",
+   "Câu hỏi quá dài"
+  ],
+  1,
+  "Rerank chỉ sắp xếp lại tập đã có; recall của giai đoạn 1 là trần."
+ ],
+ [
+  "RAG nâng cao",
+  "Rủi ro lớn nhất của GraphCypherQAChain?",
+  [
+   "Không dùng được tiếng Việt",
+   "Tốn quá nhiều RAM trên máy khách",
+   "Cypher do LLM sinh chạy thẳng trên CSDL: cần tài khoản chỉ đọc",
+   "Không thể dùng few-shot"
+  ],
+  2,
+  "validate_cypher không phải biện pháp an ninh; quyền tối thiểu mới là lớp đáng tin."
+ ],
+ [
+  "Đánh giá",
+  "Prompt v2 đúng 12/13 và v1 đúng 10/13. Kết luận phù hợp?",
+  [
+   "v2 chắc chắn tốt hơn",
+   "v1 chắc chắn tốt hơn",
+   "Hai prompt giống hệt nhau",
+   "Chưa đủ bằng chứng: khoảng tin cậy chồng lấn và cần xem regression"
+  ],
+  3,
+  "n nhỏ nên nhiễu lớn; cũng phải xem ca v1 đúng mà v2 sai."
+ ],
+ [
+  "Đánh giá",
+  "LLM-làm-giám-khảo cần điều gì trước khi tin dùng?",
+  [
+   "Rubric cụ thể và hiệu chuẩn độ đồng thuận với người chấm",
+   "Chỉ cần model đắt nhất",
+   "Không cần rubric nếu prompt dài",
+   "Chạy một lần là đủ"
+  ],
+  0,
+  "Có thiên lệch (ưa câu dài, tự ưu ái) và nhạy với thứ tự khi so cặp."
+ ],
+ [
+  "Đánh giá",
+  "Vì sao tách tập phát triển và tập giữ lại?",
+  [
+   "Để tiết kiệm token",
+   "Tránh chỉnh prompt cho từng ca rồi báo điểm cao giả",
+   "Vì tập giữ lại luôn dễ hơn",
+   "Để tăng temperature"
+  ],
+  1,
+  "Điểm trên dữ liệu đã dùng để chỉnh là quá lạc quan."
+ ],
+ [
+  "Agent",
+  "Mức tự chủ nên chọn thế nào?",
+  [
+   "Luôn dùng nhiều agent cho chuyên nghiệp",
+   "Luôn dùng agent vòng lặp",
+   "Thấp nhất đủ dùng, tăng khi bộ đánh giá cho thấy mức hiện tại không đạt",
+   "Chỉ dùng chain cố định cho mọi bài toán"
+  ],
+  2,
+  "Tự chủ cao đổi lấy khó đoán, đắt và rủi ro."
+ ],
+ [
+  "Agent",
+  "Công cụ ném ngoại lệ trong vòng lặp agent. Cách xử lý tốt?",
+  [
+   "Để ngoại lệ làm sập tiến trình",
+   "Âm thầm bỏ qua và coi là thành công",
+   "Thử lại vô hạn",
+   "Bắt lỗi và trả thành thông tin JSON để model tự sửa ở bước sau"
+  ],
+  3,
+  "Có giới hạn bước phòng khi model lặp lại cùng lỗi."
+ ],
+ [
+  "Agent",
+  "Trong LangGraph, thread_id nên do ai gán?",
+  [
+   "Tầng dịch vụ từ danh tính đã xác thực",
+   "Người dùng tự nhập",
+   "Model tự sinh",
+   "Luôn dùng '1'"
+  ],
+  0,
+  "Nếu không, người dùng có thể đọc hội thoại của người khác."
+ ],
+ [
+  "Thiết kế hệ thống",
+  "Trong phỏng vấn thiết kế hệ thống LLM, bước đầu tiên nên là?",
+  [
+   "Chọn ngay vector database",
+   "Làm rõ yêu cầu, quy mô, ràng buộc dữ liệu và cách đo thành công",
+   "Vẽ kiến trúc nhiều agent",
+   "Chọn model lớn nhất"
+  ],
+  1,
+  "Người phỏng vấn chấm tư duy đo lường và đánh đổi hơn danh sách công nghệ."
+ ],
+ [
+  "Thiết kế hệ thống",
+  "1 triệu vector 1536 chiều float32 chiếm khoảng bao nhiêu dữ liệu thô?",
+  [
+   "Khoảng 60 MB",
+   "Khoảng 600 GB",
+   "Khoảng 6 GB",
+   "Khoảng 1 GB"
+  ],
+  2,
+  "1e6 × 1536 × 4 byte ≈ 6,1e9 byte, chưa tính chỉ mục và metadata."
+ ],
+ [
+  "Máy học",
+  "Mô hình đạt 100% trên dữ liệu huấn luyện nhưng 71% trên dữ liệu kiểm tra. Hiện tượng này là gì?",
+  [
+   "Underfitting: mô hình quá đơn giản",
+   "Overfitting: mô hình học thuộc cả nhiễu của dữ liệu huấn luyện",
+   "Data drift: dữ liệu thay đổi theo thời gian",
+   "Rò rỉ dữ liệu từ tập kiểm tra"
+  ],
+  1,
+  "Khoảng cách lớn giữa điểm train và test là dấu hiệu điển hình của overfitting."
+ ],
+ [
+  "Máy học",
+  "Dữ liệu có 1% gian lận. Mô hình luôn đoán 'không gian lận' đạt accuracy 99%. Nhận xét đúng?",
+  [
+   "Vô dụng: recall bằng 0, cần xem precision/recall và confusion matrix",
+   "Rất tốt vì accuracy cao",
+   "Tốt nếu temperature thấp",
+   "Không thể đánh giá được"
+  ],
+  0,
+  "Với dữ liệu mất cân bằng, accuracy gây hiểu lầm."
+ ],
+ [
+  "Máy học",
+  "Hệ thống bắt 14/20 ca gian lận và báo nhầm 30 giao dịch bình thường. Recall bằng bao nhiêu?",
+  [
+   "0,32",
+   "0,96",
+   "0,44",
+   "0,70"
+  ],
+  3,
+  "Recall = TP/(TP+FN) = 14/20; precision = 14/44 ≈ 0,32."
+ ],
+ [
+  "Máy học",
+  "Vì sao phải tách tập kiểm tra không dùng khi huấn luyện?",
+  [
+   "Để huấn luyện nhanh hơn",
+   "Để giảm số tham số",
+   "Để ước lượng chất lượng trên dữ liệu mới, tránh điểm đẹp giả",
+   "Để tránh tốn bộ nhớ"
+  ],
+  2,
+  "Đánh giá trên dữ liệu đã học giống ra đề thi đúng bằng đề ôn."
+ ],
+ [
+  "Dùng AI hằng ngày",
+  "Chatbot đưa ra một con số thống kê và một đường dẫn nguồn. Việc cần làm trước khi dùng?",
+  [
+   "Tin vì nó nói rất tự tin",
+   "Mở nguồn để kiểm tra có thật và có nói đúng điều đó không",
+   "Chỉ kiểm tra nếu con số lạ",
+   "Hỏi lại cùng chatbot rằng nó có chắc không và tin câu trả lời"
+  ],
+  1,
+  "Chatbot đôi khi bịa nguồn và số liệu; kiểm chứng độc lập là bắt buộc với nội dung quan trọng."
+ ],
+ [
+  "Dùng AI hằng ngày",
+  "Dữ liệu nào KHÔNG nên dán vào chatbot cá nhân?",
+  [
+   "Hồ sơ nhân sự có tên và số điện thoại của nhân viên",
+   "Đoạn văn do chính bạn viết để chỉnh câu chữ",
+   "Một câu hỏi kiến thức chung",
+   "Thông tin đã công bố trên website công ty"
+  ],
+  0,
+  "Dữ liệu cá nhân và dữ liệu nội bộ cần công cụ được duyệt hoặc ẩn danh."
+ ],
+ [
+  "Dùng AI hằng ngày",
+  "Cách viết yêu cầu tốt hơn cho chatbot là?",
+  [
+   "Viết thật ngắn để khỏi nhầm",
+   "Chỉ nêu chủ đề chung",
+   "Dán toàn bộ tài liệu mà không nói muốn gì",
+   "Nêu vai trò, bối cảnh, nhiệm vụ, ràng buộc và định dạng đầu ra"
+  ],
+  3,
+  "Ngữ cảnh cụ thể cho kết quả cụ thể; lặp nhiều lượt nhanh hơn viết hoàn hảo lần đầu."
+ ],
+ [
+  "Transformer",
+  "Trong công thức attention softmax(QKᵀ/√d)V, phép chia √d để làm gì?",
+  [
+   "Giảm số lớp của mô hình",
+   "Tăng độ dài ngữ cảnh",
+   "Giữ điểm không quá lớn để softmax không bão hòa",
+   "Mã hóa vị trí token"
+  ],
+  2,
+  "Khi d lớn, tích vô hướng lớn làm softmax chai cứng và gradient biến mất."
+ ],
+ [
+  "Transformer",
+  "Mặt nạ nhân quả trong model sinh văn bản có tác dụng gì?",
+  [
+   "Che dữ liệu cá nhân",
+   "Mỗi token chỉ nhìn được các token đứng trước nó",
+   "Giảm số token đầu ra",
+   "Chặn nội dung độc hại"
+  ],
+  1,
+  "Nếu nhìn được tương lai thì dự đoán từ tiếp theo thành gian lận."
+ ],
+ [
+  "Transformer",
+  "KV cache tăng theo yếu tố nào?",
+  [
+   "Độ dài ngữ cảnh và số hội thoại đồng thời",
+   "Chỉ theo số tham số của model",
+   "Chỉ theo nhiệt độ lấy mẫu",
+   "Số ngôn ngữ được hỗ trợ"
+  ],
+  0,
+  "Mỗi token đã xử lý lưu K và V ở mọi lớp."
+ ],
+ [
+  "Transformer",
+  "Model dùng tốt thông tin ở phần nào của ngữ cảnh rất dài?",
+  [
+   "Luôn đều ở mọi vị trí",
+   "Chỉ nhớ phần ở giữa",
+   "Chỉ nhớ câu đầu tiên",
+   "Thường tốt hơn ở đầu và cuối, kém hơn ở giữa"
+  ],
+  3,
+  "Hiện tượng 'lạc ở giữa (lost in the middle)': cần đo trên tài liệu của bạn."
+ ],
+ [
+  "Huấn luyện",
+  "Thứ tự các giai đoạn tạo ra một trợ lý hội thoại là?",
+  [
+   "Căn chỉnh, tiền huấn luyện, triển khai",
+   "Tinh chỉnh, RAG, tiền huấn luyện",
+   "Tiền huấn luyện, tinh chỉnh theo chỉ dẫn, căn chỉnh theo ưu tiên",
+   "RAG, tiền huấn luyện, căn chỉnh"
+  ],
+  2,
+  "Model nền chỉ viết tiếp; hai bước sau dạy nó làm theo yêu cầu và ưu tiên của con người."
+ ],
+ [
+  "Huấn luyện",
+  "Vì sao model dễ ảo giác?",
+  [
+   "Vì nó cố tình nói dối",
+   "Mục tiêu huấn luyện là sinh phần tiếp có xác suất cao, không phải đúng sự thật",
+   "Vì nó luôn tra cứu internet",
+   "Vì ngữ cảnh luôn quá ngắn"
+  ],
+  1,
+  "Kiến thức bị nén và không có cơ chế 'tra cứu'; cần RAG, công cụ, kiểm chứng."
+ ],
+ [
+  "Huấn luyện",
+  "Muốn model trả lời đúng về chính sách công ty thay đổi hằng tuần. Chọn gì trước?",
+  [
+   "RAG kèm trích dẫn và đường từ chối",
+   "Tinh chỉnh lại mỗi tuần",
+   "Tăng temperature",
+   "Chọn model có nhiều tham số nhất"
+  ],
+  0,
+  "Tinh chỉnh dạy hành vi, không phải cách cập nhật sự thật."
+ ],
+ [
+  "Đa phương thức",
+  "Kết quả OCR có CER thấp vẫn có thể nguy hiểm với hóa đơn vì sao?",
+  [
+   "CER luôn phản ánh đúng số tiền",
+   "CER chỉ tính chữ số",
+   "CER không thể tính bằng code",
+   "Chỉ sai một chữ số vẫn có CER thấp nhưng làm sai số tiền"
+  ],
+  3,
+  "Phải đo độ chính xác theo trường quan trọng và kiểm tra nghiệp vụ."
+ ],
+ [
+  "Đa phương thức",
+  "Cách phòng lừa đảo giả giọng nói yêu cầu chuyển tiền gấp?",
+  [
+   "Tin vì giọng giống hệt",
+   "Nhờ chatbot xác nhận danh tính",
+   "Xác minh qua kênh thứ hai đã biết, ví dụ gọi lại số lưu sẵn",
+   "Chuyển một phần trước rồi xác minh"
+  ],
+  2,
+  "Giọng nói và video có thể bị giả; quy trình xác minh độc lập là biện pháp chính."
+ ],
+ [
+  "AI có trách nhiệm",
+  "Vì sao bỏ cột giới tính khỏi dữ liệu chưa chắc hết thiên lệch?",
+  [
+   "Vì mô hình luôn đoán được tên cột",
+   "Các biến đại diện tương quan vẫn mang thông tin về giới",
+   "Vì cột đó không bao giờ có ảnh hưởng",
+   "Vì thiên lệch chỉ đến từ thuật toán"
+  ],
+  1,
+  "Phải đo kết quả theo nhóm, không chỉ loại cột."
+ ],
+ [
+  "AI có trách nhiệm",
+  "Chỉ số nào cho thấy một hệ thống có thể đối xử bất công giữa hai nhóm?",
+  [
+   "Tỷ lệ được chọn và recall tách theo nhóm",
+   "Độ chính xác tổng thể duy nhất",
+   "Số tham số của mô hình",
+   "Độ dài prompt hệ thống"
+  ],
+  0,
+  "Chỉ số tổng có thể che giấu khác biệt giữa các nhóm."
+ ],
+ [
+  "AI có trách nhiệm",
+  "Luật Trí tuệ nhân tạo của Việt Nam có hiệu lực từ khi nào?",
+  [
+   "1/1/2025",
+   "1/7/2025",
+   "1/12/2026",
+   "1/3/2026"
+  ],
+  3,
+  "Luật được thông qua ngày 10/12/2025; văn bản hướng dẫn có hiệu lực sau đó. Luôn kiểm tra văn bản hiện hành."
+ ],
+ [
+  "AI có trách nhiệm",
+  "'Có người duyệt' nhưng không đủ thời gian và thông tin để xem xét thật sự thì sao?",
+  [
+   "Vẫn bảo đảm an toàn đầy đủ",
+   "Chỉ cần nếu hệ thống rất chính xác",
+   "Là duyệt hình thức, dễ gặp thiên lệch tự động hóa",
+   "Không liên quan đến trách nhiệm giải trình"
+  ],
+  2,
+  "Kiểm soát của con người chỉ có ý nghĩa khi họ có thông tin, thời gian và quyền thay đổi quyết định."
+ ],
+ [
+  "Triển khai",
+  "Điều nào đúng về bí mật khi đóng gói Docker?",
+  [
+   "COPY tệp .env vào ảnh cho tiện",
+   "Truyền khóa API lúc chạy qua biến môi trường hoặc trình quản lý bí mật",
+   "Ghi ENV OPENAI_API_KEY trong Dockerfile",
+   "Commit khóa vào repo riêng tư là đủ"
+  ],
+  1,
+  "Bí mật trong ảnh hoặc repo có thể bị lộ qua lịch sử lớp và bản sao."
+ ],
+ [
+  "Triển khai",
+  "Vì sao endpoint /healthz không nên gọi model?",
+  [
+   "Tốn tiền, dễ nghẽn và báo lỗi giả khi nhà cung cấp chậm",
+   "Vì model không trả lời được health check",
+   "Vì Docker cấm",
+   "Vì gọi model làm tăng bảo mật"
+  ],
+  0,
+  "Health check chạy thường xuyên; hãy tách sống và sẵn sàng."
+ ],
+ [
+  "Triển khai",
+  "Khi quay lại phiên bản trước vì chất lượng giảm, cần quay lại những gì?",
+  [
+   "Chỉ mã nguồn",
+   "Chỉ khóa API",
+   "Chỉ nhiệt độ lấy mẫu",
+   "Mã cùng prompt, model và chỉ mục tương ứng"
+  ],
+  3,
+  "Hành vi hệ thống là kết quả của mã, prompt, model, dữ liệu và cấu hình."
+ ],
+ [
+  "MCP",
+  "MCP chuẩn hóa điều gì?",
+  [
+   "Định dạng lưu trọng số model",
+   "Thuật toán chia đoạn văn bản",
+   "Cách ứng dụng AI kết nối với công cụ và nguồn dữ liệu bên ngoài",
+   "Cách tính chi phí token"
+  ],
+  2,
+  "Dựa trên JSON-RPC với tools, resources, prompts; giảm tích hợp M×N."
+ ],
+ [
+  "MCP",
+  "'Bộ ba chí tử' của agent gồm những gì?",
+  [
+   "Model lớn, GPU, bộ nhớ",
+   "Dữ liệu riêng tư, nội dung không tin cậy và khả năng gửi ra ngoài",
+   "Prompt, retriever, parser",
+   "Cache, retry, timeout"
+  ],
+  1,
+  "Có đủ ba thì kẻ tấn công có thể ép agent rò rỉ dữ liệu; phải phá vỡ ít nhất một."
+ ],
+ [
+  "MCP",
+  "Quy tắc khi nhận mã do trợ lý lập trình viết?",
+  [
+   "Đọc diff, chạy test và hiểu mã trước khi merge",
+   "Merge ngay vì AI đã viết",
+   "Bỏ qua test để nhanh",
+   "Chỉ kiểm tra tên biến"
+  ],
+  0,
+  "Bạn chịu trách nhiệm từng dòng; test là hàng rào chính."
+ ],
+ [
+  "Ứng dụng và ROI",
+  "Yếu tố nào thường ảnh hưởng ROI dự án AI nhiều nhất?",
+  [
+   "Chỉ giá mỗi token",
+   "Tên nhà cung cấp model",
+   "Độ dài system prompt",
+   "Mức chấp nhận của người dùng và thời gian kiểm tra kết quả"
+  ],
+  3,
+  "Ví dụ trong lab_roi: giảm một nửa mức chấp nhận kéo hoàn vốn từ 8 lên khoảng 34 tháng."
+ ],
+ [
+  "Ứng dụng và ROI",
+  "Use case đầu tiên nên có đặc điểm gì?",
+  [
+   "Rủi ro cao nhưng lợi ích lớn",
+   "Tự động hóa hoàn toàn quyết định về con người",
+   "Giá trị đo được, kiểm chứng dễ, chi phí sai thấp hoặc có người duyệt",
+   "Không cần dữ liệu thật"
+  ],
+  2,
+  "Thành công nhỏ và đo được xây niềm tin cho các dự án sau."
+ ]
+]

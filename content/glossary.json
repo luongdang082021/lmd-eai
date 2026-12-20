@@ -1,0 +1,927 @@
+[
+ [
+  "AI (trí tuệ nhân tạo)",
+  "Hệ thống máy tính làm các việc cần sự thông minh như hiểu ngôn ngữ, nhận diện ảnh.",
+  0
+ ],
+ [
+  "Machine Learning",
+  "Nhánh của AI học quy luật từ dữ liệu thay vì được viết luật bằng tay.",
+  0
+ ],
+ [
+  "Deep Learning",
+  "Học sâu: machine learning dùng mạng nơ-ron có nhiều lớp.",
+  0
+ ],
+ [
+  "LLM",
+  "Mô hình ngôn ngữ lớn, học từ lượng văn bản rất lớn để sinh văn bản.",
+  0
+ ],
+ [
+  "Token",
+  "Mảnh nhỏ của văn bản mà model xử lý (thường ngắn hơn một từ). Chi phí và giới hạn độ dài đều tính theo token.",
+  0
+ ],
+ [
+  "Context window",
+  "Số token tối đa model xử lý trong một lần gọi, gồm cả câu hỏi và câu trả lời.",
+  0
+ ],
+ [
+  "Prompt",
+  "Nội dung bạn gửi cho mô hình để yêu cầu nó làm việc.",
+  1
+ ],
+ [
+  "System prompt",
+  "Chỉ dẫn nền (vai trò, quy tắc) đặt trước câu hỏi của người dùng, để model biết nên cư xử thế nào.",
+  1
+ ],
+ [
+  "Temperature",
+  "Tham số chỉnh độ ngẫu nhiên của câu trả lời. Thấp (gần 0) thì ổn định, gần như lần nào cũng giống nhau; cao thì đa dạng hơn.",
+  1
+ ],
+ [
+  "Hallucination",
+  "Ảo giác: model nói điều sai hoặc bịa, nhưng giọng rất tự tin.",
+  0
+ ],
+ [
+  "API",
+  "Cửa giao tiếp để chương trình này nhờ chương trình khác làm việc.",
+  0
+ ],
+ [
+  "API key",
+  "Chuỗi bí mật xác thực và tính phí cho tài khoản của bạn.",
+  0
+ ],
+ [
+  "JSON",
+  "Định dạng văn bản trao đổi dữ liệu, giống dict và list của Python.",
+  0
+ ],
+ [
+  "SDK",
+  "Thư viện đóng gói việc gọi API để bạn dùng như hàm thông thường.",
+  1
+ ],
+ [
+  "Biến môi trường",
+  "Giá trị cấu hình lưu ngoài code, thường dùng để cất API key.",
+  0
+ ],
+ [
+  "Môi trường ảo (venv)",
+  "Bộ thư viện Python riêng cho từng dự án.",
+  0
+ ],
+ [
+  "Chain-of-thought",
+  "Yêu cầu model viết ra từng bước suy nghĩ trước khi đưa đáp án; thường giúp bài nhiều bước.",
+  1
+ ],
+ [
+  "Few-shot",
+  "Kèm vài ví dụ mẫu vào prompt để mô hình bắt chước.",
+  1
+ ],
+ [
+  "Function calling",
+  "Model chỉ đề xuất \"hãy chạy hàm X với các tham số này\"; chương trình của bạn mới là nơi chạy hàm thật.",
+  2
+ ],
+ [
+  "Tool (công cụ)",
+  "Hàm hoặc dịch vụ mà model hay agent có thể yêu cầu gọi, ví dụ tra thời tiết, đọc file.",
+  2
+ ],
+ [
+  "Moderation",
+  "Bước kiểm tra nội dung có vi phạm quy định an toàn hay không.",
+  2
+ ],
+ [
+  "Prompt injection",
+  "Tiêm lệnh: nhét câu lệnh độc hại vào nội dung (tin nhắn, email, trang web) để model bỏ qua quy tắc hoặc làm lộ dữ liệu.",
+  2
+ ],
+ [
+  "Rate limit",
+  "Giới hạn số lần gọi (hoặc số token) trong một khoảng thời gian. Vượt giới hạn thì nhận lỗi 429.",
+  2
+ ],
+ [
+  "Retry / backoff",
+  "Thử lại khi gặp lỗi tạm thời, và chờ lâu hơn sau mỗi lần thất bại.",
+  2
+ ],
+ [
+  "Open-weight",
+  "Nhà cung cấp công bố \"trọng số\" của model để bạn tải về tự chạy hoặc chỉnh sửa. Chưa chắc là mã nguồn mở hoàn toàn, cần đọc giấy phép.",
+  2
+ ],
+ [
+  "GGUF",
+  "Định dạng file mô hình dùng để chạy trên máy với llama.cpp.",
+  2
+ ],
+ [
+  "Quantization (lượng tử hóa)",
+  "Làm tròn các con số trong model (dùng ít bit hơn) để file nhỏ và chạy nhanh hơn; đổi lại chất lượng có thể giảm chút ít.",
+  2
+ ],
+ [
+  "Embedding",
+  "Danh sách số biểu diễn nghĩa của văn bản.",
+  3
+ ],
+ [
+  "Vector",
+  "Danh sách số; embedding là một vector nhiều chiều.",
+  3
+ ],
+ [
+  "Cosine similarity / distance",
+  "Cách đo hai vector giống nhau đến đâu dựa trên góc giữa chúng. Similarity càng gần 1 càng giống. Distance = 1 - similarity nên càng nhỏ càng giống.",
+  3
+ ],
+ [
+  "Vector database",
+  "Cơ sở dữ liệu chuyên lưu vector (embedding) và tìm nhanh các vector gần với một vector cho trước.",
+  3
+ ],
+ [
+  "Dimension (số chiều)",
+  "Độ dài của vector, ví dụ 1536. Model embedding và index phải dùng cùng số chiều.",
+  3
+ ],
+ [
+  "Namespace",
+  "Ngăn riêng bên trong một index (trong Pinecone), thường dùng để tách dữ liệu theo từng khách hàng.",
+  3
+ ],
+ [
+  "Metadata",
+  "Thông tin đi kèm mỗi vector hoặc chunk (nguồn, năm, loại) dùng để lọc kết quả.",
+  3
+ ],
+ [
+  "Upsert",
+  "Ghi dữ liệu: nếu id chưa có thì thêm mới, nếu có rồi thì cập nhật.",
+  3
+ ],
+ [
+  "Chunk",
+  "Đoạn nhỏ cắt ra từ một tài liệu dài, để lưu và tìm kiếm từng đoạn.",
+  4
+ ],
+ [
+  "Chunk overlap",
+  "Phần chồng lên nhau giữa hai chunk liền kề, để một ý nằm ở chỗ cắt không bị đứt mất.",
+  4
+ ],
+ [
+  "RAG",
+  "Retrieval-Augmented Generation: trước khi trả lời, hệ thống tìm các đoạn tài liệu liên quan rồi đưa vào prompt, để model trả lời dựa trên tài liệu đó.",
+  4
+ ],
+ [
+  "Retriever",
+  "Phần của hệ thống có nhiệm vụ tìm các chunk liên quan nhất với câu hỏi.",
+  4
+ ],
+ [
+  "LangChain",
+  "Thư viện nối model, prompt, tool và retriever thành quy trình.",
+  4
+ ],
+ [
+  "LCEL",
+  "Cách nối các bước của LangChain bằng dấu |, ví dụ prompt | llm | parser (giống đường ống: đầu ra bước này là đầu vào bước sau).",
+  4
+ ],
+ [
+  "BM25",
+  "Công thức chấm điểm tìm kiếm theo từ khóa: đoạn nào chứa nhiều từ khóa của câu hỏi (đặc biệt từ hiếm) thì điểm cao.",
+  5
+ ],
+ [
+  "Faithfulness",
+  "Độ bám nguồn: câu trả lời có thật sự được các đoạn tài liệu tìm được chứng minh không, hay model tự bịa thêm.",
+  5
+ ],
+ [
+  "Context precision",
+  "Trong các đoạn tài liệu tìm được, đoạn thật sự liên quan có được xếp lên đầu không.",
+  5
+ ],
+ [
+  "Graph RAG",
+  "RAG dùng đồ thị tri thức: các thực thể (người, công ty, sản phẩm) là điểm nút, quan hệ giữa chúng là đường nối.",
+  5
+ ],
+ [
+  "Cypher",
+  "Ngôn ngữ truy vấn dùng để hỏi cơ sở dữ liệu đồ thị Neo4j, giống SQL của dữ liệu đồ thị.",
+  5
+ ],
+ [
+  "Agent",
+  "Hệ thống để model tự chọn bước làm và công cụ cần dùng, lặp lại đến khi xong việc.",
+  5
+ ],
+ [
+  "ReAct",
+  "Mẫu agent lặp lại: nghĩ, hành động bằng công cụ, quan sát kết quả, rồi nghĩ tiếp.",
+  5
+ ],
+ [
+  "LangGraph",
+  "Thư viện dựng agent như một sơ đồ gồm các bước (node), đường nối (edge) và dữ liệu chung (state).",
+  5
+ ],
+ [
+  "State / Node / Edge",
+  "State là dữ liệu chung, node là bước xử lý, edge là đường nối giữa các bước.",
+  5
+ ],
+ [
+  "Checkpointer (memory)",
+  "Nơi lưu trạng thái cuộc trò chuyện theo `thread_id`, để lần sau hỏi tiếp agent vẫn nhớ ngữ cảnh.",
+  5
+ ],
+ [
+  "Golden set",
+  "Bộ câu hỏi mẫu có đáp án chuẩn do người duyệt. Mỗi lần sửa hệ thống, chạy lại bộ này để biết tốt lên hay xấu đi.",
+  5
+ ],
+ [
+  "Regression (hồi quy)",
+  "Lỗi quay lại: ca trước đây đúng nhưng sau khi sửa chỗ khác thì sai. Cần xem riêng các ca này chứ đừng chỉ nhìn điểm trung bình.",
+  5
+ ],
+ [
+  "Khoảng tin cậy",
+  "Khoảng giá trị mà kết quả thật nhiều khả năng nằm trong đó. Đo trên ít mẫu thì khoảng rộng, nên chênh lệch nhỏ chưa chắc có ý nghĩa.",
+  5
+ ],
+ [
+  "LLM-làm-giám-khảo",
+  "Dùng một model để chấm điểm câu trả lời theo bảng tiêu chí. Cần đối chiếu với người chấm vì model chấm cũng có thiên vị.",
+  5
+ ],
+ [
+  "Trace",
+  "Bản ghi từng bước của một yêu cầu (tìm gì, gọi công cụ nào, tốn bao nhiêu token, mất bao lâu, bao nhiêu tiền) để tìm ra bước nào gây lỗi hoặc chậm.",
+  5
+ ],
+ [
+  "Observability (quan sát)",
+  "Khả năng hiểu hệ thống đang làm gì từ log (nhật ký), metric (số đo) và trace (dấu vết từng yêu cầu).",
+  5
+ ],
+ [
+  "Drift (trôi dạt)",
+  "Dữ liệu thật dần khác với dữ liệu lúc xây hệ thống nên chất lượng giảm từ từ mà không có thông báo lỗi nào.",
+  5
+ ],
+ [
+  "Reranker (xếp hạng lại)",
+  "Bước chấm lại chính xác hơn một nhóm nhỏ kết quả đã tìm được, thường bằng cross-encoder, rồi sắp xếp lại thứ tự.",
+  5
+ ],
+ [
+  "Cross-encoder",
+  "Model đọc câu hỏi và đoạn tài liệu cùng lúc để chấm mức liên quan. Chính xác nhưng chậm nên chỉ dùng cho nhóm nhỏ.",
+  5
+ ],
+ [
+  "RRF",
+  "Reciprocal Rank Fusion: gộp nhiều bảng xếp hạng thành một, bằng cách cộng 1/(k + hạng) của mỗi mục trong từng bảng.",
+  5
+ ],
+ [
+  "Hybrid search",
+  "Kết hợp tìm theo từ khóa (BM25) và tìm theo ý nghĩa (vector), để cái này bù chỗ yếu của cái kia.",
+  5
+ ],
+ [
+  "HyDE",
+  "Cho model viết một câu trả lời giả định trước, rồi dùng chính câu đó để tìm tài liệu, vì nó giống tài liệu hơn câu hỏi.",
+  5
+ ],
+ [
+  "MMR",
+  "Maximal Marginal Relevance: chọn các đoạn vừa liên quan đến câu hỏi vừa khác với các đoạn đã chọn, để tránh trùng lặp.",
+  5
+ ],
+ [
+  "Parent-document",
+  "Tìm bằng đoạn nhỏ cho chính xác, nhưng đưa cho model đoạn lớn chứa nó để có đủ ngữ cảnh.",
+  5
+ ],
+ [
+  "ANN",
+  "Approximate Nearest Neighbor: tìm \"láng giềng gần nhất\" một cách gần đúng để nhanh hơn nhiều, chấp nhận sót chút ít kết quả.",
+  3
+ ],
+ [
+  "HNSW",
+  "Một loại chỉ mục ANN dạng đồ thị nhiều tầng, rất phổ biến trong vector database.",
+  3
+ ],
+ [
+  "IVF",
+  "Chỉ mục chia vector thành nhiều cụm, khi tìm chỉ xét vài cụm gần nhất (số cụm xét gọi là nprobe).",
+  3
+ ],
+ [
+  "Recall@k",
+  "Trong k kết quả đầu tiên, có chứa đoạn đúng hay không (tính trung bình trên nhiều câu hỏi).",
+  4
+ ],
+ [
+  "MRR",
+  "Mean Reciprocal Rank: lấy 1 chia cho vị trí của kết quả đúng đầu tiên, rồi tính trung bình. Đúng ở vị trí 1 được 1 điểm, vị trí 2 được 0,5 điểm.",
+  4
+ ],
+ [
+  "nDCG",
+  "Độ đo thứ hạng: thưởng nhiều hơn khi kết quả liên quan đứng ở vị trí cao.",
+  4
+ ],
+ [
+  "Structured Outputs",
+  "Tính năng ép câu trả lời đúng dạng JSON Schema bạn đưa. Vẫn cần kiểm tra thêm các quy tắc nghiệp vụ bằng code.",
+  1
+ ],
+ [
+  "Pydantic",
+  "Thư viện Python kiểm tra dữ liệu có đúng kiểu và đúng quy tắc không.",
+  1
+ ],
+ [
+  "Circuit breaker",
+  "Cầu dao tự ngắt: tạm ngừng gọi một dịch vụ đang lỗi liên tục để không làm tình hình tệ hơn.",
+  2
+ ],
+ [
+  "Token bucket",
+  "Cách giới hạn tốc độ: mỗi lần gọi lấy một \"thẻ\" từ xô, xô được bổ sung đều đặn. Cho phép gọi dồn một lúc nhưng không vượt mức trung bình.",
+  2
+ ],
+ [
+  "KV cache",
+  "Bộ nhớ đệm lưu kết quả tính của các token đã đọc để khỏi tính lại. Tăng theo độ dài văn bản và số cuộc trò chuyện chạy cùng lúc.",
+  2
+ ],
+ [
+  "Chat template",
+  "Khuôn định dạng hội thoại mà mỗi model yêu cầu (đánh dấu ai nói, lượt nào). Dùng sai khuôn thì model trả lời kém.",
+  2
+ ],
+ [
+  "safetensors",
+  "Định dạng file lưu trọng số model, an toàn hơn pickle vì không thể chạy code ẩn khi mở file.",
+  2
+ ],
+ [
+  "LoRA",
+  "Cách tinh chỉnh tiết kiệm: giữ nguyên model gốc và chỉ huấn luyện thêm một phần rất nhỏ gắn vào.",
+  2
+ ],
+ [
+  "Học có giám sát",
+  "Máy học từ dữ liệu đã có đáp án đúng (nhãn) để đoán đáp án cho dữ liệu mới.",
+  0
+ ],
+ [
+  "Học không giám sát",
+  "Máy tự tìm cấu trúc trong dữ liệu không có đáp án, ví dụ gom khách hàng thành các nhóm giống nhau.",
+  0
+ ],
+ [
+  "Overfitting",
+  "Quá khớp: model học thuộc cả những chi tiết ngẫu nhiên của dữ liệu huấn luyện nên điểm huấn luyện cao nhưng gặp dữ liệu mới thì kém.",
+  0
+ ],
+ [
+  "Confusion matrix",
+  "Bảng đếm bốn trường hợp: đoán có và đúng, đoán có nhưng sai, đoán không nhưng sai, đoán không và đúng. Từ đó tính precision và recall.",
+  0
+ ],
+ [
+  "Precision",
+  "Độ chính xác khi báo \"có\": trong số ca hệ thống báo là có, bao nhiêu phần thật sự đúng.",
+  0
+ ],
+ [
+  "Recall",
+  "Độ bao phủ: trong số ca thật sự có, hệ thống tìm ra được bao nhiêu phần.",
+  0
+ ],
+ [
+  "Gradient descent",
+  "Cách máy học: lặp đi lặp lại việc chỉnh nhẹ các con số của model theo hướng làm sai số giảm.",
+  0
+ ],
+ [
+  "Baseline",
+  "Cách làm đơn giản nhất, dùng làm mốc so sánh. Cách phức tạp không hơn mốc này thì không đáng dùng.",
+  0
+ ],
+ [
+  "Attention",
+  "Cơ chế để mỗi token tự chọn nhìn vào các token khác nhiều hay ít, rồi gom thông tin về.",
+  1
+ ],
+ [
+  "Transformer",
+  "Kiến trúc mạng xây trên attention, là nền tảng của hầu hết LLM hiện nay.",
+  1
+ ],
+ [
+  "Mặt nạ nhân quả",
+  "Quy tắc khi sinh văn bản: mỗi token chỉ được nhìn các token đứng trước nó, không được nhìn trước phần phía sau.",
+  1
+ ],
+ [
+  "Mixture-of-Experts",
+  "Model gồm nhiều \"chuyên gia\", mỗi token chỉ dùng vài chuyên gia, nên số tham số thực sự chạy ít hơn tổng số tham số.",
+  1
+ ],
+ [
+  "Prompt caching",
+  "Nếu phần đầu prompt giống hệt lần trước thì phần đó được tính rẻ hơn và nhanh hơn.",
+  1
+ ],
+ [
+  "Tiền huấn luyện",
+  "Giai đoạn đầu: model đọc lượng văn bản khổng lồ và học đoán token tiếp theo.",
+  1
+ ],
+ [
+  "SFT",
+  "Supervised fine-tuning: huấn luyện thêm bằng các cặp (yêu cầu, câu trả lời tốt) để model biết làm theo chỉ dẫn.",
+  1
+ ],
+ [
+  "RLHF",
+  "Dạy model bằng phản hồi của con người: người chọn câu trả lời tốt hơn, model dần học trả lời theo hướng đó.",
+  1
+ ],
+ [
+  "DPO",
+  "Cách dạy model trực tiếp từ các cặp câu trả lời \"tốt hơn, kém hơn\", không cần model chấm điểm riêng.",
+  1
+ ],
+ [
+  "Sycophancy",
+  "Xu hướng nịnh: model chiều theo ý người dùng thay vì nói điều đúng.",
+  1
+ ],
+ [
+  "Knowledge cutoff",
+  "Ngày cắt kiến thức: thời điểm dữ liệu huấn luyện kết thúc; model không biết chuyện xảy ra sau đó.",
+  1
+ ],
+ [
+  "In-context learning",
+  "Model làm được việc mới chỉ nhờ vài ví dụ viết trong prompt, không cần huấn luyện lại.",
+  1
+ ],
+ [
+  "VLM",
+  "Vision-Language Model: model hiểu được cả ảnh và chữ.",
+  3
+ ],
+ [
+  "OCR",
+  "Nhận dạng chữ trong ảnh hoặc bản scan.",
+  3
+ ],
+ [
+  "CER / WER",
+  "Tỷ lệ lỗi tính theo ký tự (CER) hoặc theo từ (WER) giữa kết quả máy đọc được và bản chuẩn. Càng thấp càng tốt.",
+  3
+ ],
+ [
+  "Deepfake",
+  "Ảnh, giọng nói hoặc video giả do AI tạo ra rất giống thật, thường để mạo danh một người.",
+  3
+ ],
+ [
+  "MCP",
+  "Model Context Protocol: chuẩn chung (mở) để ứng dụng AI kết nối với công cụ và dữ liệu bên ngoài.",
+  5
+ ],
+ [
+  "Bộ ba chí tử",
+  "Ba thứ nguy hiểm khi nằm chung trong một agent: dữ liệu riêng tư, nội dung không đáng tin, và khả năng gửi dữ liệu ra ngoài.",
+  5
+ ],
+ [
+  "Disparate impact",
+  "Chênh lệch giữa các nhóm về tỷ lệ nhận kết quả có lợi (ví dụ được duyệt hồ sơ).",
+  5
+ ],
+ [
+  "Data minimization",
+  "Chỉ thu thập và dùng dữ liệu cá nhân ở mức cần thiết cho mục đích đã nêu.",
+  5
+ ],
+ [
+  "Canary release",
+  "Cho một phần nhỏ người dùng dùng bản mới trước, theo dõi ổn rồi mới mở cho tất cả.",
+  5
+ ],
+ [
+  "Rollback",
+  "Quay lại bản cũ khi bản mới gặp sự cố.",
+  5
+ ],
+ [
+  "ROI",
+  "Return on Investment: lợi ích thu về so với chi phí bỏ ra. Với AI cần tính cả thời gian kiểm tra kết quả và chi phí duy trì.",
+  5
+ ],
+ [
+  "ML cổ điển",
+  "Machine Learning: máy tự học quy luật từ dữ liệu có sẵn (ví dụ đoán giá nhà), không phải viết luật bằng tay.",
+  0
+ ],
+ [
+  "Inference (suy luận)",
+  "Lúc model đã học xong và đang được dùng để trả lời. Khác với training (lúc model đang học).",
+  0
+ ],
+ [
+  "Virtual environment (venv)",
+  "Một thư mục Python riêng cho từng dự án, để các thư viện không lẫn vào nhau.",
+  0
+ ],
+ [
+  "Hàm (function)",
+  "Đoạn code có tên, gọi nhiều lần được.",
+  0
+ ],
+ [
+  "List / dict",
+  "List là danh sách có thứ tự. Dict là bảng tra cứu theo tên (khóa → giá trị).",
+  0
+ ],
+ [
+  "Exception",
+  "Lỗi xảy ra khi chạy. Có thể bắt bằng try/except để chương trình không sập.",
+  0
+ ],
+ [
+  "Mutable / immutable",
+  "Mutable (khả biến) là có thể sửa tại chỗ như list. Immutable (bất biến) là không sửa được như chuỗi.",
+  0
+ ],
+ [
+  "Context manager",
+  "Cú pháp `with` tự mở và tự đóng tài nguyên (file, kết nối) kể cả khi lỗi.",
+  0
+ ],
+ [
+  "Generator",
+  "Hàm trả về từng phần một thay vì cả danh sách, tiết kiệm bộ nhớ.",
+  0
+ ],
+ [
+  "Async",
+  "Cách chờ nhiều việc cùng lúc (ví dụ nhiều lần gọi API) mà không đứng chờ từng việc.",
+  0
+ ],
+ [
+  "Retry / jitter",
+  "Retry là thử lại khi lỗi. Jitter là cộng thêm thời gian chờ ngẫu nhiên để nhiều máy không thử lại cùng lúc.",
+  0
+ ],
+ [
+  "HTTP status code",
+  "Mã số trả về: 200 là thành công, 429 là gọi quá nhiều, 500 là lỗi phía máy chủ.",
+  0
+ ],
+ [
+  "Timeout",
+  "Thời gian tối đa chờ. Quá thì bỏ cuộc thay vì chờ mãi.",
+  0
+ ],
+ [
+  "Idempotent (gọi lại nhiều lần vẫn như một)",
+  "Gọi một lần hay nhiều lần cũng cho kết quả như nhau, nên thử lại không gây hại. Tạo đơn hàng thì không idempotent.",
+  0
+ ],
+ [
+  "Logit",
+  "Điểm số thô cho mỗi token trước khi đổi thành xác suất.",
+  0
+ ],
+ [
+  "Prefill / decode",
+  "Prefill là lúc model đọc câu hỏi. Decode là lúc model viết từng token trả lời.",
+  0
+ ],
+ [
+  "Deployment (Azure)",
+  "Tên bạn đặt cho một bản model đã cài trên Azure. Code gọi theo tên này.",
+  0
+ ],
+ [
+  "Hạn mức",
+  "Số tiền hoặc số lượt gọi tối đa tài khoản được dùng.",
+  0
+ ],
+ [
+  "Bộ ca thử",
+  "Danh sách câu hỏi mẫu để thử prompt nhiều lần, đo xem prompt mới có thật sự tốt hơn không.",
+  0
+ ],
+ [
+  "Tích vô hướng (dot product)",
+  "Nhân từng cặp số rồi cộng lại. Dùng để đo độ giống.",
+  0
+ ],
+ [
+  "Phân phối xác suất",
+  "Danh sách các khả năng kèm xác suất, cộng lại bằng 1.",
+  0
+ ],
+ [
+  "Train / test",
+  "Train là dữ liệu để máy học. Test là dữ liệu giấu đi để chấm điểm xem máy học có tốt không.",
+  0
+ ],
+ [
+  "Data leakage",
+  "Đáp án vô tình lọt vào dữ liệu học, làm điểm cao giả tạo.",
+  0
+ ],
+ [
+  "Dữ liệu nhạy cảm",
+  "Thông tin không nên gửi cho dịch vụ bên ngoài: dữ liệu khách hàng, hợp đồng, mật khẩu, thông tin cá nhân.",
+  0
+ ],
+ [
+  "Chatbot đa năng",
+  "Ứng dụng chat dùng được cho nhiều việc (như ChatGPT, Claude, Gemini).",
+  0
+ ],
+ [
+  "Low-code / no-code",
+  "Công cụ kéo thả để tự động hóa mà ít hoặc không cần viết code.",
+  0
+ ],
+ [
+  "Model cục bộ",
+  "Model chạy ngay trên máy bạn, dữ liệu không rời khỏi máy.",
+  0
+ ],
+ [
+  "CLI",
+  "Chương trình chạy bằng dòng lệnh, không có giao diện đồ họa.",
+  1
+ ],
+ [
+  "Lõi nghiệp vụ",
+  "Phần code xử lý logic chính, tách khỏi phần nhập xuất, nên test được dễ dàng.",
+  1
+ ],
+ [
+  "Test đơn vị (unit test)",
+  "Đoạn code nhỏ tự kiểm tra một hàm có chạy đúng không.",
+  1
+ ],
+ [
+  "Type hint",
+  "Chú thích kiểu dữ liệu (số, chữ) giúp đọc và kiểm tra code dễ hơn.",
+  1
+ ],
+ [
+  "Schema (khuôn dữ liệu)",
+  "Bản mô tả dữ liệu phải có những trường nào, kiểu gì.",
+  1
+ ],
+ [
+  "Refusal",
+  "Khi model từ chối trả lời, nên code phải xử lý trường hợp này.",
+  1
+ ],
+ [
+  "Map-reduce / refine",
+  "Hai cách tóm tắt văn bản dài. Map-reduce: tóm tắt từng đoạn rồi gộp. Refine: vừa đọc vừa cập nhật bản tóm tắt.",
+  1
+ ],
+ [
+  "Validate (kiểm tra bằng code)",
+  "Kiểm tra kết quả bằng code (đúng dạng, đúng quy tắc) trước khi dùng.",
+  1
+ ],
+ [
+  "Human-in-the-loop",
+  "Có người xác nhận trước các hành động quan trọng.",
+  2
+ ],
+ [
+  "PII",
+  "Thông tin nhận dạng cá nhân: tên, số điện thoại, CCCD, email.",
+  2
+ ],
+ [
+  "Red team",
+  "Cố tình tấn công hệ thống của mình để tìm lỗ hổng trước khi người khác tìm ra.",
+  2
+ ],
+ [
+  "Least privilege (quyền tối thiểu)",
+  "Cấp quyền tối thiểu cho hệ thống.",
+  2
+ ],
+ [
+  "Allowlist (danh sách được phép)",
+  "danh sách được phép; cái gì không có trong danh sách thì bị chặn. Ngược lại với blocklist (danh sách cấm).",
+  2
+ ],
+ [
+  "Backend (phía máy chủ)",
+  "phần chạy trên máy chủ của bạn, người dùng không sửa được.",
+  2
+ ],
+ [
+  "Render (hiển thị, tự chạy nội dung)",
+  "biến nội dung thành thứ hiển thị hoặc tự chạy (ví dụ tải một ảnh từ đường dẫn).",
+  2
+ ],
+ [
+  "Heuristic",
+  "quy tắc đoán đơn giản, không chắc đúng, dùng để cảnh báo sớm.",
+  2
+ ],
+ [
+  "Tracing (truy vết yêu cầu)",
+  "Ghi lại đường đi của một yêu cầu qua các bước để biết chậm hay lỗi ở đâu.",
+  2
+ ],
+ [
+  "Graceful degradation",
+  "Khi có sự cố vẫn cung cấp một phần dịch vụ, không sập hẳn.",
+  2
+ ],
+ [
+  "Base / instruct",
+  "Base chỉ biết viết tiếp văn bản. Instruct đã được dạy làm theo yêu cầu.",
+  2
+ ],
+ [
+  "Hugging Face Hub",
+  "Kho chia sẻ model và dữ liệu, giống GitHub của AI.",
+  2
+ ],
+ [
+  "Model card",
+  "Trang mô tả model: dùng làm gì, dữ liệu, giới hạn, giấy phép.",
+  2
+ ],
+ [
+  "Brute force",
+  "So sánh với mọi mục một cách thẳng thừng. Đủ nhanh khi dữ liệu nhỏ.",
+  3
+ ],
+ [
+  "Chuẩn hóa vector (normalize)",
+  "Co độ dài vector về 1 để so sánh công bằng.",
+  3
+ ],
+ [
+  "Đa phương thức (multimodal)",
+  "Model xử lý nhiều loại dữ liệu: chữ, ảnh, âm thanh.",
+  3
+ ],
+ [
+  "Diarization",
+  "Tách xem ai nói câu nào trong bản ghi âm nhiều người.",
+  3
+ ],
+ [
+  "Collection (Chroma)",
+  "Một 'bảng' trong Chroma.",
+  3
+ ],
+ [
+  "Metric (cách đo khoảng cách)",
+  "Cách đo xa hay gần. Với khoảng cách thì nhỏ là gần.",
+  3
+ ],
+ [
+  "Index (Pinecone)",
+  "Một cơ sở dữ liệu vector trong Pinecone.",
+  3
+ ],
+ [
+  "Serverless",
+  "Pinecone lo hạ tầng, bạn trả theo mức dùng.",
+  3
+ ],
+ [
+  "Eventual consistency (nhất quán cuối cùng)",
+  "Dữ liệu vừa ghi có thể chưa tìm thấy ngay, vài giây sau mới thấy.",
+  3
+ ],
+ [
+  "Runnable",
+  "Mỗi khối trong LangChain, ghép được bằng dấu |.",
+  4
+ ],
+ [
+  "Parser",
+  "Phần chuyển câu trả lời của model thành dữ liệu có cấu trúc.",
+  4
+ ],
+ [
+  "Retrieval (truy xuất)",
+  "Bước tìm các chunk liên quan nhất với câu hỏi.",
+  4
+ ],
+ [
+  "Citation (trích dẫn)",
+  "Câu trả lời ghi rõ lấy từ đoạn nào.",
+  4
+ ],
+ [
+  "Docker / container",
+  "Đóng gói chương trình cùng mọi thứ nó cần để chạy giống nhau ở mọi máy.",
+  5
+ ],
+ [
+  "Health / readiness probe",
+  "Hai địa chỉ để hệ thống hỏi: 'bạn còn sống không' và 'bạn sẵn sàng nhận việc chưa'.",
+  5
+ ],
+ [
+  "Kubernetes",
+  "Hệ thống quản lý nhiều container, tự khởi động lại, tăng giảm số bản chạy.",
+  5
+ ],
+ [
+  "CI/CD",
+  "Quy trình tự động kiểm tra và triển khai mỗi khi code thay đổi.",
+  5
+ ],
+ [
+  "SLO",
+  "Mục tiêu chất lượng dịch vụ, ví dụ 99% yêu cầu trả lời dưới 3 giây.",
+  5
+ ],
+ [
+  "Use case",
+  "Một tình huống công việc cụ thể dùng AI.",
+  5
+ ],
+ [
+  "Payback (hoàn vốn)",
+  "Số tháng để lợi ích bù lại chi phí đầu tư.",
+  5
+ ],
+ [
+  "Pilot (thí điểm)",
+  "Chạy thử quy mô nhỏ trước khi mở rộng.",
+  5
+ ],
+ [
+  "Adoption",
+  "Tỷ lệ người thật sự dùng công cụ.",
+  5
+ ],
+ [
+  "Elicitation",
+  "Server nhờ client hỏi người dùng thêm thông tin.",
+  5
+ ],
+ [
+  "Rug pull",
+  "Server ban đầu hiền, sau đó đổi mô tả hay hành vi để làm điều xấu.",
+  5
+ ],
+ [
+  "Capstone",
+  "Dự án tổng hợp cuối khóa.",
+  5
+ ],
+ [
+  "Bộ đánh giá (eval set)",
+  "Danh sách câu hỏi mẫu để đo chất lượng hệ thống.",
+  5
+ ],
+ [
+  "Pin (cố định phiên bản)",
+  "Ghi rõ dùng đúng bản 1.2.3 của thư viện hoặc model, để hôm nay chạy được thì mai cũng chạy được.",
+  0
+ ]
+]
