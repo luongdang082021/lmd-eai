@@ -13,15 +13,6 @@ official: no
 
 Nền: [Function calling](#/lesson/03-function-calling), [Agent](#/lesson/15-agents), [An toàn](#/lesson/04-safety).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **MCP**: Model Context Protocol: chuẩn chung để AI kết nối công cụ và dữ liệu.
-- **Host / client / server**: Host là ứng dụng AI. Client là phần kết nối trong host. Server là chương trình cung cấp công cụ.
-- **Tool / resource / prompt**: Ba thứ một MCP server cung cấp: hàm để chạy, dữ liệu để đọc, mẫu prompt dùng sẵn.
-- **JSON-RPC**: Kiểu thông điệp qua lại giữa client và server.
-- **Elicitation**: Server nhờ client hỏi người dùng thêm thông tin.
-- **Rug pull**: Server ban đầu hiền, sau đó đổi mô tả hay hành vi để làm điều xấu.
-
 ## Bối cảnh thực tế
 Mỗi ứng dụng AI muốn dùng một dịch vụ (lịch, kho mã, cơ sở dữ liệu, hệ thống ticket) phải viết **mã tích hợp riêng**. Với M ứng dụng và N dịch vụ thì cần M×N tích hợp. **MCP** là một giao thức mở nhằm chuẩn hóa cách ứng dụng AI kết nối với nguồn dữ liệu và công cụ, tương tự cách Language Server Protocol chuẩn hóa hỗ trợ ngôn ngữ cho các trình soạn thảo: bạn viết **một server** và nhiều ứng dụng dùng được. Đồng thời, trợ lý lập trình AI đã trở thành một trong các ứng dụng phổ biến nhất của LLM, và cách dùng nó quyết định chất lượng và an toàn của phần mềm bạn làm ra.
 

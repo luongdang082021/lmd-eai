@@ -13,16 +13,6 @@ official: no
 
 Bài này đặc biệt hữu ích cho người làm DevOps/nền tảng: nó nối kỹ năng hạ tầng quen thuộc với các đặc thù của LLM.
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Docker / container**: Đóng gói chương trình cùng mọi thứ nó cần để chạy giống nhau ở mọi máy.
-- **Health / readiness probe**: Hai địa chỉ để hệ thống hỏi: 'bạn còn sống không' và 'bạn sẵn sàng nhận việc chưa'.
-- **Kubernetes**: Hệ thống quản lý nhiều container, tự khởi động lại, tăng giảm số bản chạy.
-- **CI/CD**: Quy trình tự động kiểm tra và triển khai mỗi khi code thay đổi.
-- **Canary**: Cho một phần nhỏ người dùng dùng bản mới trước.
-- **Rollback**: Quay lại bản cũ khi bản mới có lỗi.
-- **SLO**: Mục tiêu chất lượng dịch vụ, ví dụ 99% yêu cầu trả lời dưới 3 giây.
-
 ## Bối cảnh thực tế
 Chạy được trên máy bạn không phải là xong. Ứng dụng LLM có những đặc thù vận hành mà dịch vụ web thông thường ít gặp: **độ trễ dài và biến thiên** (vài giây đến hàng chục giây), **chi phí theo token**, **phụ thuộc dịch vụ ngoài có giới hạn tốc độ**, **đầu ra không xác định**, **bí mật nhạy cảm** (khóa API), và **"cấu hình" bao gồm cả prompt, model, chỉ mục**. Một pipeline triển khai trưởng thành xử lý được các điều đó.
 

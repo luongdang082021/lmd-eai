@@ -12,15 +12,6 @@ official: no
 
 Mã: [lab_agent_loop.py](examples/lab_agent_loop.py), [lab_injection_guard.py](examples/lab_injection_guard.py). Nền: bài [Function calling](#/lesson/03-function-calling) và [An toàn](#/lesson/04-safety).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Agent**: Chương trình dùng model để tự quyết định gọi công cụ nào, làm bước nào, lặp đến khi xong.
-- **ReAct**: Vòng lặp: nghĩ, hành động bằng công cụ, quan sát kết quả.
-- **LangGraph**: Thư viện dựng agent dưới dạng đồ thị các bước.
-- **Checkpointer**: Nơi lưu trạng thái để agent tiếp tục sau khi dừng.
-- **Human-in-the-loop**: Có người xác nhận trước các hành động quan trọng.
-- **Indirect prompt injection**: Lệnh độc hại nằm trong tài liệu hoặc web mà agent đọc.
-
 ## Bối cảnh thực tế
 "Agent" là từ bị lạm dụng. Trong thực tế, phần lớn giá trị đến từ **workflow có cấu trúc** (các bước cố định, mỗi bước có thể dùng LLM). Agent thật sự (model tự chọn công cụ và số bước) mang lại linh hoạt nhưng đổi lại **khó dự đoán, khó kiểm thử, đắt hơn, rủi ro hơn**. Kỹ sư có kinh nghiệm bắt đầu từ đơn giản nhất và chỉ tăng tự chủ khi có bằng chứng cần thiết.
 

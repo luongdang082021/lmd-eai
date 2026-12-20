@@ -12,13 +12,6 @@ official: yes
 
 Mã mẫu: [a01_task_manager.py](examples/a01_task_manager.py). Đây là gợi ý tự soạn; hãy đối chiếu đề chính thức khi nộp. Nếu thấy khó, hãy ôn [Python từ con số 0](#/lesson/00c-python-zero) và [Python cho kỹ sư AI](#/lesson/00d-python-for-ai).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **CLI**: Chương trình chạy bằng dòng lệnh, không có giao diện đồ họa.
-- **Lõi nghiệp vụ**: Phần code xử lý logic chính, tách khỏi phần nhập xuất, nên test được dễ dàng.
-- **Test đơn vị (unit test)**: Đoạn code nhỏ tự kiểm tra một hàm có chạy đúng không.
-- **Type hint**: Chú thích kiểu dữ liệu (số, chữ) giúp đọc và kiểm tra code dễ hơn.
-
 ## Bối cảnh thực tế
 Công cụ dòng lệnh nhỏ như thế này là bài kiểm tra tốt về **kỷ luật kỹ thuật**: nó đơn giản nên không có chỗ che giấu. Người review nhìn vào đó và thấy ngay bạn có nghĩ đến dữ liệu hỏng, dữ liệu rỗng, hai tiến trình ghi cùng lúc, hay chỉ làm "đường vui vẻ" (happy path). Những thói quen này chuyển thẳng sang việc xây hệ thống LLM: xử lý đầu ra sai định dạng, lưu trạng thái hội thoại, ghi log an toàn.
 

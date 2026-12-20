@@ -548,5 +548,380 @@
   "ROI",
   "Return on Investment: lợi ích thu về so với chi phí bỏ ra. Với AI cần tính cả thời gian kiểm tra kết quả và chi phí duy trì.",
   5
+ ],
+ [
+  "ML cổ điển",
+  "Machine Learning: máy tự học quy luật từ dữ liệu có sẵn (ví dụ đoán giá nhà), không phải viết luật bằng tay.",
+  0
+ ],
+ [
+  "Inference (suy luận)",
+  "Lúc model đã học xong và đang được dùng để trả lời. Khác với training (lúc model đang học).",
+  0
+ ],
+ [
+  "Virtual environment (venv)",
+  "Một thư mục Python riêng cho từng dự án, để các thư viện không lẫn vào nhau.",
+  0
+ ],
+ [
+  "Hàm (function)",
+  "Đoạn code có tên, gọi nhiều lần được.",
+  0
+ ],
+ [
+  "List / dict",
+  "List là danh sách có thứ tự. Dict là bảng tra cứu theo tên (khóa → giá trị).",
+  0
+ ],
+ [
+  "Exception",
+  "Lỗi xảy ra khi chạy. Có thể bắt bằng try/except để chương trình không sập.",
+  0
+ ],
+ [
+  "Mutable / immutable",
+  "Mutable (khả biến) là có thể sửa tại chỗ như list. Immutable (bất biến) là không sửa được như chuỗi.",
+  0
+ ],
+ [
+  "Context manager",
+  "Cú pháp `with` tự mở và tự đóng tài nguyên (file, kết nối) kể cả khi lỗi.",
+  0
+ ],
+ [
+  "Generator",
+  "Hàm trả về từng phần một thay vì cả danh sách, tiết kiệm bộ nhớ.",
+  0
+ ],
+ [
+  "Async",
+  "Cách chờ nhiều việc cùng lúc (ví dụ nhiều lần gọi API) mà không đứng chờ từng việc.",
+  0
+ ],
+ [
+  "Retry / jitter",
+  "Retry là thử lại khi lỗi. Jitter là cộng thêm thời gian chờ ngẫu nhiên để nhiều máy không thử lại cùng lúc.",
+  0
+ ],
+ [
+  "HTTP status code",
+  "Mã số trả về: 200 là thành công, 429 là gọi quá nhiều, 500 là lỗi phía máy chủ.",
+  0
+ ],
+ [
+  "Timeout",
+  "Thời gian tối đa chờ. Quá thì bỏ cuộc thay vì chờ mãi.",
+  0
+ ],
+ [
+  "Idempotent (gọi lại nhiều lần vẫn như một)",
+  "Gọi một lần hay nhiều lần cũng cho kết quả như nhau, nên thử lại không gây hại. Tạo đơn hàng thì không idempotent.",
+  0
+ ],
+ [
+  "Logit",
+  "Điểm số thô cho mỗi token trước khi đổi thành xác suất.",
+  0
+ ],
+ [
+  "Prefill / decode",
+  "Prefill là lúc model đọc câu hỏi. Decode là lúc model viết từng token trả lời.",
+  0
+ ],
+ [
+  "Deployment (Azure)",
+  "Tên bạn đặt cho một bản model đã cài trên Azure. Code gọi theo tên này.",
+  0
+ ],
+ [
+  "Hạn mức",
+  "Số tiền hoặc số lượt gọi tối đa tài khoản được dùng.",
+  0
+ ],
+ [
+  "Bộ ca thử",
+  "Danh sách câu hỏi mẫu để thử prompt nhiều lần, đo xem prompt mới có thật sự tốt hơn không.",
+  0
+ ],
+ [
+  "Tích vô hướng (dot product)",
+  "Nhân từng cặp số rồi cộng lại. Dùng để đo độ giống.",
+  0
+ ],
+ [
+  "Phân phối xác suất",
+  "Danh sách các khả năng kèm xác suất, cộng lại bằng 1.",
+  0
+ ],
+ [
+  "Train / test",
+  "Train là dữ liệu để máy học. Test là dữ liệu giấu đi để chấm điểm xem máy học có tốt không.",
+  0
+ ],
+ [
+  "Data leakage",
+  "Đáp án vô tình lọt vào dữ liệu học, làm điểm cao giả tạo.",
+  0
+ ],
+ [
+  "Dữ liệu nhạy cảm",
+  "Thông tin không nên gửi cho dịch vụ bên ngoài: dữ liệu khách hàng, hợp đồng, mật khẩu, thông tin cá nhân.",
+  0
+ ],
+ [
+  "Chatbot đa năng",
+  "Ứng dụng chat dùng được cho nhiều việc (như ChatGPT, Claude, Gemini).",
+  0
+ ],
+ [
+  "Low-code / no-code",
+  "Công cụ kéo thả để tự động hóa mà ít hoặc không cần viết code.",
+  0
+ ],
+ [
+  "Model cục bộ",
+  "Model chạy ngay trên máy bạn, dữ liệu không rời khỏi máy.",
+  0
+ ],
+ [
+  "CLI",
+  "Chương trình chạy bằng dòng lệnh, không có giao diện đồ họa.",
+  1
+ ],
+ [
+  "Lõi nghiệp vụ",
+  "Phần code xử lý logic chính, tách khỏi phần nhập xuất, nên test được dễ dàng.",
+  1
+ ],
+ [
+  "Test đơn vị (unit test)",
+  "Đoạn code nhỏ tự kiểm tra một hàm có chạy đúng không.",
+  1
+ ],
+ [
+  "Type hint",
+  "Chú thích kiểu dữ liệu (số, chữ) giúp đọc và kiểm tra code dễ hơn.",
+  1
+ ],
+ [
+  "Schema (khuôn dữ liệu)",
+  "Bản mô tả dữ liệu phải có những trường nào, kiểu gì.",
+  1
+ ],
+ [
+  "Refusal",
+  "Khi model từ chối trả lời, nên code phải xử lý trường hợp này.",
+  1
+ ],
+ [
+  "Map-reduce / refine",
+  "Hai cách tóm tắt văn bản dài. Map-reduce: tóm tắt từng đoạn rồi gộp. Refine: vừa đọc vừa cập nhật bản tóm tắt.",
+  1
+ ],
+ [
+  "Validate (kiểm tra bằng code)",
+  "Kiểm tra kết quả bằng code (đúng dạng, đúng quy tắc) trước khi dùng.",
+  1
+ ],
+ [
+  "Human-in-the-loop",
+  "Có người xác nhận trước các hành động quan trọng.",
+  2
+ ],
+ [
+  "PII",
+  "Thông tin nhận dạng cá nhân: tên, số điện thoại, CCCD, email.",
+  2
+ ],
+ [
+  "Red team",
+  "Cố tình tấn công hệ thống của mình để tìm lỗ hổng trước khi người khác tìm ra.",
+  2
+ ],
+ [
+  "Least privilege (quyền tối thiểu)",
+  "Cấp quyền tối thiểu cho hệ thống.",
+  2
+ ],
+ [
+  "Allowlist (danh sách được phép)",
+  "danh sách được phép; cái gì không có trong danh sách thì bị chặn. Ngược lại với blocklist (danh sách cấm).",
+  2
+ ],
+ [
+  "Backend (phía máy chủ)",
+  "phần chạy trên máy chủ của bạn, người dùng không sửa được.",
+  2
+ ],
+ [
+  "Render (hiển thị, tự chạy nội dung)",
+  "biến nội dung thành thứ hiển thị hoặc tự chạy (ví dụ tải một ảnh từ đường dẫn).",
+  2
+ ],
+ [
+  "Heuristic",
+  "quy tắc đoán đơn giản, không chắc đúng, dùng để cảnh báo sớm.",
+  2
+ ],
+ [
+  "Tracing (truy vết yêu cầu)",
+  "Ghi lại đường đi của một yêu cầu qua các bước để biết chậm hay lỗi ở đâu.",
+  2
+ ],
+ [
+  "Graceful degradation",
+  "Khi có sự cố vẫn cung cấp một phần dịch vụ, không sập hẳn.",
+  2
+ ],
+ [
+  "Base / instruct",
+  "Base chỉ biết viết tiếp văn bản. Instruct đã được dạy làm theo yêu cầu.",
+  2
+ ],
+ [
+  "Hugging Face Hub",
+  "Kho chia sẻ model và dữ liệu, giống GitHub của AI.",
+  2
+ ],
+ [
+  "Model card",
+  "Trang mô tả model: dùng làm gì, dữ liệu, giới hạn, giấy phép.",
+  2
+ ],
+ [
+  "Brute force",
+  "So sánh với mọi mục một cách thẳng thừng. Đủ nhanh khi dữ liệu nhỏ.",
+  3
+ ],
+ [
+  "Chuẩn hóa vector (normalize)",
+  "Co độ dài vector về 1 để so sánh công bằng.",
+  3
+ ],
+ [
+  "Đa phương thức (multimodal)",
+  "Model xử lý nhiều loại dữ liệu: chữ, ảnh, âm thanh.",
+  3
+ ],
+ [
+  "Diarization",
+  "Tách xem ai nói câu nào trong bản ghi âm nhiều người.",
+  3
+ ],
+ [
+  "Collection (Chroma)",
+  "Một 'bảng' trong Chroma.",
+  3
+ ],
+ [
+  "Metric (cách đo khoảng cách)",
+  "Cách đo xa hay gần. Với khoảng cách thì nhỏ là gần.",
+  3
+ ],
+ [
+  "Index (Pinecone)",
+  "Một cơ sở dữ liệu vector trong Pinecone.",
+  3
+ ],
+ [
+  "Serverless",
+  "Pinecone lo hạ tầng, bạn trả theo mức dùng.",
+  3
+ ],
+ [
+  "Eventual consistency (nhất quán cuối cùng)",
+  "Dữ liệu vừa ghi có thể chưa tìm thấy ngay, vài giây sau mới thấy.",
+  3
+ ],
+ [
+  "Runnable",
+  "Mỗi khối trong LangChain, ghép được bằng dấu |.",
+  4
+ ],
+ [
+  "Parser",
+  "Phần chuyển câu trả lời của model thành dữ liệu có cấu trúc.",
+  4
+ ],
+ [
+  "Retrieval (truy xuất)",
+  "Bước tìm các chunk liên quan nhất với câu hỏi.",
+  4
+ ],
+ [
+  "Citation (trích dẫn)",
+  "Câu trả lời ghi rõ lấy từ đoạn nào.",
+  4
+ ],
+ [
+  "Docker / container",
+  "Đóng gói chương trình cùng mọi thứ nó cần để chạy giống nhau ở mọi máy.",
+  5
+ ],
+ [
+  "Health / readiness probe",
+  "Hai địa chỉ để hệ thống hỏi: 'bạn còn sống không' và 'bạn sẵn sàng nhận việc chưa'.",
+  5
+ ],
+ [
+  "Kubernetes",
+  "Hệ thống quản lý nhiều container, tự khởi động lại, tăng giảm số bản chạy.",
+  5
+ ],
+ [
+  "CI/CD",
+  "Quy trình tự động kiểm tra và triển khai mỗi khi code thay đổi.",
+  5
+ ],
+ [
+  "SLO",
+  "Mục tiêu chất lượng dịch vụ, ví dụ 99% yêu cầu trả lời dưới 3 giây.",
+  5
+ ],
+ [
+  "Use case",
+  "Một tình huống công việc cụ thể dùng AI.",
+  5
+ ],
+ [
+  "Payback (hoàn vốn)",
+  "Số tháng để lợi ích bù lại chi phí đầu tư.",
+  5
+ ],
+ [
+  "Pilot (thí điểm)",
+  "Chạy thử quy mô nhỏ trước khi mở rộng.",
+  5
+ ],
+ [
+  "Adoption",
+  "Tỷ lệ người thật sự dùng công cụ.",
+  5
+ ],
+ [
+  "Elicitation",
+  "Server nhờ client hỏi người dùng thêm thông tin.",
+  5
+ ],
+ [
+  "Rug pull",
+  "Server ban đầu hiền, sau đó đổi mô tả hay hành vi để làm điều xấu.",
+  5
+ ],
+ [
+  "Capstone",
+  "Dự án tổng hợp cuối khóa.",
+  5
+ ],
+ [
+  "Bộ đánh giá (eval set)",
+  "Danh sách câu hỏi mẫu để đo chất lượng hệ thống.",
+  5
+ ],
+ [
+  "Pin (cố định phiên bản)",
+  "Ghi rõ dùng đúng bản 1.2.3 của thư viện hoặc model, để hôm nay chạy được thì mai cũng chạy được.",
+  0
  ]
 ]

@@ -12,15 +12,6 @@ official: no
 
 Mã: [lab_vector_index.py](examples/lab_vector_index.py), [lab_retrieval_metrics.py](examples/lab_retrieval_metrics.py), [w0_04_cosine.py](examples/w0_04_cosine.py). Nền toán: [Toán tối thiểu](#/lesson/00i-math-lite).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Embedding**: Dãy số biểu diễn ý nghĩa của đoạn văn. Hai đoạn gần nghĩa thì dãy số gần nhau.
-- **Cosine similarity**: Cách đo hai embedding gần nhau đến đâu.
-- **Số chiều**: Độ dài của dãy số, ví dụ 1536.
-- **Brute force**: So sánh với mọi mục một cách thẳng thừng. Đủ nhanh khi dữ liệu nhỏ.
-- **ANN (xấp xỉ láng giềng gần nhất)**: Cách tìm nhanh các mục gần nhất mà chấp nhận sai chút ít.
-- **Chuẩn hóa**: Co độ dài vector về 1 để so sánh công bằng.
-
 ## Bối cảnh thực tế
 Tìm kiếm từ khóa thất bại ở chỗ người dùng không dùng đúng từ trong tài liệu: hỏi "lấy lại quyền truy cập" nhưng tài liệu ghi "đặt lại mật khẩu". Embedding giải quyết đúng điểm đó và là nền của RAG, gợi ý, phân cụm, loại trùng. Nhưng nó cũng có điểm mù: mã lỗi, tên riêng, số, phủ định. Kỹ sư giỏi biết **cả hai mặt** và biết đo.
 

@@ -9,12 +9,6 @@ Hoàn thành một dự án end-to-end **có thể đưa vào portfolio và kể
 
 Bài toán: **Trợ lý tài liệu** nhận tài liệu (PDF văn bản hoặc ảnh scan: hóa đơn, hợp đồng, chính sách), (1) **trích xuất trường quan trọng** thành JSON hợp lệ, (2) cho phép **hỏi đáp có trích dẫn** về kho tài liệu, (3) có **bộ đánh giá** và **giám sát**.
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Capstone**: Dự án tổng hợp cuối khóa.
-- **RAG**: Tìm tài liệu liên quan rồi đưa cho model đọc trước khi trả lời.
-- **Bộ đánh giá (eval set)**: Danh sách câu hỏi mẫu để đo chất lượng hệ thống.
-
 ## Bối cảnh thực tế
 Đây là dạng dự án doanh nghiệp rất phổ biến (xử lý chứng từ, hỏi đáp chính sách). Điểm khó thật không nằm ở "gọi model" mà ở: chất lượng OCR, định dạng đa dạng, độ chính xác của số liệu, từ chối khi thiếu bằng chứng, quyền truy cập, và chứng minh bằng số liệu rằng hệ thống đủ tốt.
 

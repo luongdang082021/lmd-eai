@@ -12,15 +12,6 @@ official: no
 
 Mã: [lab_chunking.py](examples/lab_chunking.py), [lab_retrieval_metrics.py](examples/lab_retrieval_metrics.py), [lab_rag_eval.py](examples/lab_rag_eval.py), [lab_injection_guard.py](examples/lab_injection_guard.py).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **RAG**: Tìm các đoạn tài liệu liên quan rồi đưa cho model đọc trước khi trả lời, để model dựa vào tài liệu thật.
-- **Chunk**: Đoạn nhỏ được cắt ra từ tài liệu.
-- **Retrieval (truy xuất)**: Bước tìm các chunk liên quan nhất với câu hỏi.
-- **Citation (trích dẫn)**: Câu trả lời ghi rõ lấy từ đoạn nào.
-- **Metadata**: Thông tin kèm mỗi chunk (nguồn, ngày, quyền xem).
-- **Faithfulness (độ bám nguồn)**: Câu trả lời có đúng với tài liệu, không bịa thêm không.
-
 ## Bối cảnh thực tế
 RAG (Retrieval-Augmented Generation) cho model trả lời dựa trên **tài liệu của bạn** thay vì trí nhớ. Nó phù hợp khi kiến thức riêng, đổi thường xuyên và cần trích nguồn. Kinh nghiệm cốt lõi: **chất lượng câu trả lời bị chặn trên bởi chất lượng truy xuất**. Model giỏi đến đâu cũng không trả lời đúng điều không có trong ngữ cảnh. Vì thế đa số công sức nên dành cho dữ liệu, chia đoạn và đánh giá truy xuất.
 

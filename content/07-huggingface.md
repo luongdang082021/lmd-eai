@@ -10,14 +10,6 @@ official: no
 - Quyết định đúng giữa **prompt, RAG, tinh chỉnh** cho một vấn đề cụ thể.
 - Nhận ra rủi ro an toàn khi tải model/mã từ bên ngoài.
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Hugging Face Hub**: Kho chia sẻ model và dữ liệu, giống GitHub của AI.
-- **Tokenizer**: Bộ cắt văn bản thành token. Mỗi model có bộ riêng và phải dùng đúng.
-- **LoRA / QLoRA**: Cách tinh chỉnh model mà chỉ huấn luyện một phần nhỏ các con số, tiết kiệm bộ nhớ.
-- **Model card**: Trang mô tả model: dùng làm gì, dữ liệu, giới hạn, giấy phép.
-- **safetensors**: Định dạng file model an toàn hơn vì không chạy code khi mở.
-
 ## Bối cảnh thực tế
 Hugging Face là "GitHub của model": hàng trăm nghìn model, bộ dữ liệu và demo. Nó có mặt ở hầu hết dự án AI thực tế: mô hình embedding cục bộ, bộ phân loại nhỏ, mô hình dịch, bộ xếp hạng lại (reranker), thậm chí LLM đầy đủ. Kỹ năng quan trọng không phải thuộc API mà là **chọn model đúng, kiểm tra giấy phép, đo chất lượng, và dùng an toàn**.
 

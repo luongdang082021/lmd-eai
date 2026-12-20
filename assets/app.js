@@ -62,22 +62,24 @@ function assignments() {
 }
 
 function glossaryPage(term = "") {
-  const q = term.trim().toLowerCase();
-  const items = glossary.filter(([name, text]) => !q || (name + " " + text).toLowerCase().includes(q));
-  app.innerHTML = `<h1>Từ điển thuật ngữ</h1>
-    <p class="mute">${glossary.length} thuật ngữ; số tuần ghi bên phải là nơi bắt đầu dùng. Nội dung tự biên soạn.</p>
-    <input id="gsearch" type="search" placeholder="Tìm thuật ngữ..." value="${term.replace(/"/g, "&quot;")}" aria-label="Tìm thuật ngữ">
-    <div id="glist">${items.map(([name, text, week]) =>
-      `<div class="card"><b>${name}</b> <span class="tag">Tuần ${week}</span><br>${text}</div>`).join("") ||
-      '<p class="mute">Không tìm thấy.</p>'}</div>`;
-  const input = document.getElementById("gsearch");
-  input.oninput = () => {
-    const keep = input.value;
-    const list = glossary.filter(([n, t]) => (n + " " + t).toLowerCase().includes(keep.trim().toLowerCase()));
-    document.getElementById("glist").innerHTML = list.map(([n, t, w]) =>
-      `<div class="card"><b>${n}</b> <span class="tag">Tuần ${w}</span><br>${t}</div>`).join("") ||
-      '<p class="mute">Không tìm thấy.</p>';
+  const card = ([n, t, w]) => `<div class="card"><b>${n}</b> <span class="tag">Tuần ${w}</span><br>${t}</div>`;
+  const render = (keep) => {
+    const q = keep.trim().toLowerCase();
+    const items = glossary.filter(([n, t]) => !q || (n + " " + t).toLowerCase().includes(q));
+    if (!items.length) return '<p class="mute">Không tìm thấy.</p>';
+    if (q) return items.map(card).join("");
+    return Object.entries(WEEKS).map(([w, name]) => {
+      const part = items.filter(i => i[2] == w).sort((a, b) => a[0].localeCompare(b[0]));
+      return part.length ? `<h2>Tuần ${w}: ${name}</h2>${part.map(card).join("")}` : "";
+    }).join("");
   };
+  app.innerHTML = `<h1>Từ điển thuật ngữ</h1>
+    <p>Trang này giải thích mọi thuật ngữ trong khóa. Từ chuyên ngành được <b>giữ nguyên từ gốc tiếng Anh</b> (vì bạn sẽ gặp đúng từ đó ở tài liệu và công cụ), kèm nghĩa tiếng Việt dễ hiểu. Không cần tra ở nơi khác.</p>
+    <p class="mute">${glossary.length} thuật ngữ, xếp theo tuần bắt đầu dùng. Gõ vào ô tìm để lọc theo từ gốc hoặc theo nghĩa.</p>
+    <input id="gsearch" type="search" placeholder="Tìm thuật ngữ..." value="${term.replace(/"/g, "&quot;")}" aria-label="Tìm thuật ngữ">
+    <div id="glist">${render(term)}</div>`;
+  const input = document.getElementById("gsearch");
+  input.oninput = () => { document.getElementById("glist").innerHTML = render(input.value); };
 }
 
 function quizPage(topic = "") {

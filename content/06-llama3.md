@@ -13,15 +13,6 @@ official: yes
 
 Mã: [lab_model_sizing.py](examples/lab_model_sizing.py), [a05_resume_llama3.py](examples/a05_resume_llama3.py), [a06_delay_classifier.py](examples/a06_delay_classifier.py).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Open-weight**: Công bố trọng số để tải về chạy. Chưa chắc là mã nguồn mở hoàn toàn: phải đọc giấy phép.
-- **Lượng tử hóa (quantization)**: Làm tròn các con số của model để file nhỏ và chạy nhẹ hơn, đổi lại chất lượng giảm chút ít.
-- **GGUF**: Định dạng file model dùng cho chương trình chạy trên máy cá nhân.
-- **Chat template**: Khuôn định dạng hội thoại mà mỗi model yêu cầu. Dùng sai khuôn thì model trả lời lung tung.
-- **KV cache**: Bộ nhớ lưu kết quả tính của các token đã đọc. Xem bài Transformer.
-- **Base / instruct**: Base chỉ biết viết tiếp văn bản. Instruct đã được dạy làm theo yêu cầu.
-
 ## Bối cảnh thực tế
 Lý do thường thấy để tự chạy model: dữ liệu **không được rời** hệ thống (quy định, hợp đồng), cần chạy **ngoại tuyến**/biên, muốn **kiểm soát chi phí** ở khối lượng rất lớn, hoặc muốn **tùy biến sâu** (tinh chỉnh). Lý do sai thường thấy: "nghe nói miễn phí". Chạy model cục bộ có chi phí thật: phần cứng, vận hành, kỹ sư, và thường **chất lượng thấp hơn** model API hàng đầu ở tác vụ khó. Quyết định tốt dựa trên số liệu, không trên cảm giác.
 

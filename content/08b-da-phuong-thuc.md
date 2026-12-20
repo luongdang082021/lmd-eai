@@ -12,15 +12,6 @@ official: no
 
 Mã: [lab_ocr_quality.py](examples/lab_ocr_quality.py). Nối với bài [RAG](#/lesson/12-rag) (ingest tài liệu scan) và [Dự án tổng hợp](#/lesson/17-capstone).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Đa phương thức (multimodal)**: Model xử lý nhiều loại dữ liệu: chữ, ảnh, âm thanh.
-- **OCR**: Đọc chữ trong ảnh hoặc bản scan.
-- **VLM**: Vision-Language Model: model hiểu cả ảnh lẫn chữ.
-- **CER / WER**: Tỷ lệ lỗi theo ký tự / theo từ khi đọc chữ hoặc nhận dạng giọng nói. Thấp là tốt.
-- **Diarization**: Tách xem ai nói câu nào trong bản ghi âm nhiều người.
-- **Deepfake**: Ảnh hoặc giọng nói giả do AI tạo, rất giống thật.
-
 ## Bối cảnh thực tế
 Phần lớn dữ liệu doanh nghiệp không phải văn bản sạch: hóa đơn scan, hợp đồng PDF ảnh, ảnh chụp bảng trắng, ghi âm cuộc họp, cuộc gọi tổng đài, ảnh sản phẩm. Khả năng **đọc ảnh và nghe giọng nói** mở ra các ứng dụng: trích xuất chứng từ, tóm tắt cuộc họp, hỗ trợ khách hàng bằng ảnh chụp lỗi, tạo hình minh họa. Cũng mở ra rủi ro mới: giả mạo giọng nói/hình ảnh và lộ dữ liệu cá nhân trong ảnh.
 

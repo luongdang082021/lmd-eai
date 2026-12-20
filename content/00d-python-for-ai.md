@@ -12,14 +12,6 @@ official: no
 
 Code chạy được: [w0_07_python_for_ai.py](examples/w0_07_python_for_ai.py) và [lab_resilience.py](examples/lab_resilience.py).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Context manager**: Cú pháp `with` tự mở và tự đóng tài nguyên (file, kết nối) kể cả khi lỗi.
-- **Generator**: Hàm trả về từng phần một thay vì cả danh sách, tiết kiệm bộ nhớ.
-- **Pydantic**: Thư viện kiểm tra dữ liệu có đúng dạng mô tả không (ví dụ trường `age` phải là số).
-- **Async**: Cách chờ nhiều việc cùng lúc (ví dụ nhiều lần gọi API) mà không đứng chờ từng việc.
-- **Retry / jitter**: Retry là thử lại khi lỗi. Jitter là cộng thêm thời gian chờ ngẫu nhiên để nhiều máy không thử lại cùng lúc.
-
 ## Bối cảnh thực tế
 Đầu ra của LLM là chuỗi ký tự. Từ chuỗi đó đến một quyết định trong hệ thống (tạo ticket, ghi database) có cả một quãng đường **kiểm tra dữ liệu**. Đội nào bỏ qua quãng đường này sẽ gặp lỗi lúc 2 giờ sáng, khi mô hình trả về `"urgency": "cao"` thay vì một số. Kỹ năng cốt lõi ở đây: **không tin dữ liệu từ bên ngoài, kể cả từ model của bạn**.
 

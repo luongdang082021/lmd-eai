@@ -11,14 +11,6 @@ official: no
 
 Thử số: [w0_08_sampling.py](examples/w0_08_sampling.py), [w0_05_tokens.py](examples/w0_05_tokens.py).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Token**: Mảnh nhỏ của văn bản mà model đọc, thường ngắn hơn một từ. Tiền thu theo số token.
-- **Context window**: Số token tối đa model xử lý trong một lần gọi, gồm cả câu hỏi và câu trả lời.
-- **Temperature**: Tham số chỉnh độ ngẫu nhiên. Thấp (0) thì ổn định, cao thì đa dạng.
-- **Logit**: Điểm số thô cho mỗi token trước khi đổi thành xác suất.
-- **Prefill / decode**: Prefill là lúc model đọc câu hỏi. Decode là lúc model viết từng token trả lời.
-
 ## Bối cảnh thực tế
 Khi hiểu cơ chế, bạn thôi "cầu nguyện với prompt". Bạn biết vì sao đặt `temperature=0` vẫn có thể ra kết quả khác nhau, vì sao tài liệu dài làm câu trả lời tệ hơn dù "vừa" cửa sổ ngữ cảnh, vì sao câu trả lời dài làm ứng dụng chậm hơn nhiều so với prompt dài. Đây là loại hiểu biết phân biệt người dùng API với kỹ sư.
 

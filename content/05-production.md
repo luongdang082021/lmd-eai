@@ -12,15 +12,6 @@ official: yes
 
 Mã: [lab_resilience.py](examples/lab_resilience.py), [lab_llm_gateway.py](examples/lab_llm_gateway.py), [lab_cost_estimator.py](examples/lab_cost_estimator.py), [a04_tools_batch_retry.py](examples/a04_tools_batch_retry.py). Đều chạy offline.
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Retry / backoff / jitter**: Thử lại khi lỗi, chờ lâu dần, kèm ngẫu nhiên để không dồn dập.
-- **Circuit breaker**: Ngắt tạm thời khi dịch vụ đang lỗi liên tục, khỏi gọi mãi gây thêm lỗi.
-- **Rate limit**: Giới hạn số lần gọi trong một khoảng thời gian.
-- **Prompt caching**: Phần đầu prompt lặp lại được tính rẻ hơn.
-- **Tracing**: Ghi lại đường đi của một yêu cầu qua các bước để biết chậm hay lỗi ở đâu.
-- **Graceful degradation**: Khi có sự cố vẫn cung cấp một phần dịch vụ, không sập hẳn.
-
 ## Bối cảnh thực tế
 Bản demo gọi API một lần và in kết quả. Hệ thống thật gọi hàng nghìn lần mỗi giờ, từ nhiều người dùng, qua một nhà cung cấp có lúc chậm, lúc lỗi, lúc giới hạn tốc độ, và hóa đơn đến cuối tháng. Khoảng cách giữa hai thứ đó chính là "production". Ba câu hỏi phải trả lời được **trước** khi ra mắt: *Khi nhà cung cấp lỗi thì người dùng thấy gì? Một yêu cầu tốn bao nhiêu tiền và bao lâu? Sáng mai chất lượng giảm thì tôi có biết không?*
 

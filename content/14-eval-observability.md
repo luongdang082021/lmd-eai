@@ -12,15 +12,6 @@ official: no
 
 Mã: [lab_prompt_eval.py](examples/lab_prompt_eval.py), [lab_rag_eval.py](examples/lab_rag_eval.py), [lab_retrieval_metrics.py](examples/lab_retrieval_metrics.py).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Golden set**: Bộ câu hỏi mẫu có đáp án chuẩn.
-- **Regression**: Lỗi cũ quay lại sau khi sửa chỗ khác.
-- **LLM-as-judge**: Dùng model khác để chấm điểm.
-- **Observability**: Khả năng nhìn thấy hệ thống đang làm gì: log, số đo, dấu vết.
-- **Faithfulness / context precision / context recall**: Ba cách chấm một hệ RAG: có bám nguồn không, tài liệu tìm được có đúng chỗ không, có tìm đủ không.
-- **Khoảng tin cậy**: Mức dao động của kết quả đo; ít mẫu thì dao động lớn.
-
 ## Bối cảnh thực tế
 Điều phân biệt kỹ sư LLM giỏi với người "thử vài câu thấy ổn" là **đo lường**. Hệ thống LLM không có kết quả đúng/sai tuyệt đối như hàm thông thường, nên không có đo lường thì mọi thay đổi (prompt mới, model mới, chunk mới) là cược. Đa số sự cố production đến từ thay đổi "chắc là tốt hơn" mà không ai kiểm chứng.
 

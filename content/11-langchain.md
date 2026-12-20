@@ -10,14 +10,6 @@ official: no
 - Kiểm thử chain **không gọi mạng** bằng model giả.
 - Quyết định **có nên dùng LangChain** hay gọi SDK trực tiếp, và quản lý rủi ro đổi phiên bản.
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **LangChain**: Thư viện Python nối model, prompt, công cụ thành một quy trình.
-- **Chain**: Chuỗi các bước nối nhau.
-- **Runnable**: Mỗi khối trong LangChain, ghép được bằng dấu |.
-- **Parser**: Phần chuyển câu trả lời của model thành dữ liệu có cấu trúc.
-- **SDK**: Bộ thư viện chính thức của nhà cung cấp để gọi dịch vụ của họ.
-
 ## Bối cảnh thực tế
 LangChain là bộ khung ghép các thành phần LLM (prompt, model, retriever, tool, parser) và tích hợp nhiều nhà cung cấp. Nó **tăng tốc** khi bạn cần đổi nhà cung cấp, ghép retriever/tool, theo dõi bằng LangSmith. Nó **gây phiền** khi trừu tượng che mất điều đang xảy ra, và API thay đổi nhanh (đặc biệt giữa các bản lớn). Kỹ sư giỏi dùng nó có chủ đích, **cố định phiên bản (pin)**, và vẫn hiểu lời gọi API bên dưới.
 

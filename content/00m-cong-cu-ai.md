@@ -10,14 +10,6 @@ official: no
 - Biết các khái niệm bạn sẽ gặp: model, ứng dụng, API, agent, plugin/kết nối, bộ nhớ, tìm kiếm web.
 - Hiểu vì sao tên và tính năng thay đổi liên tục, và cách **giữ kiến thức bền** khi công cụ đổi.
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Chatbot đa năng**: Ứng dụng chat dùng được cho nhiều việc (như ChatGPT, Claude, Gemini).
-- **Agent**: AI tự chọn và dùng công cụ để làm nhiều bước, không chỉ trả lời một câu.
-- **Connector / MCP**: Cách nối AI với ứng dụng của bạn (email, lịch, tài liệu). MCP là một chuẩn chung cho việc này.
-- **Low-code / no-code**: Công cụ kéo thả để tự động hóa mà ít hoặc không cần viết code.
-- **Model cục bộ**: Model chạy ngay trên máy bạn, dữ liệu không rời khỏi máy.
-
 ## Bối cảnh thực tế
 Danh sách sản phẩm AI thay đổi theo tháng. Nếu bạn học thuộc "công cụ X làm Y", kiến thức hết hạn rất nhanh. Cách bền vững là học **các loại và các tiêu chí** rồi tự kiểm tra tính năng hiện hành trên trang chính thức. Bài này không liệt kê giá hay phiên bản vì chúng sẽ lỗi thời; nó cho bạn khung phân loại.
 

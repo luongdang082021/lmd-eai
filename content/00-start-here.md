@@ -7,9 +7,9 @@ official: no
 Tuần 0 và các bài gắn nhãn "Tự đề xuất" là nội dung **tự biên soạn**; lịch chính thức của khóa chỉ gồm Tuần 1-2. Tài liệu này giả định bạn học để **đi làm được**, nên bài nào cũng đi từ "vì sao" đến "chạy thật" đến "hỏng ở đâu".
 
 ## Cách đọc thuật ngữ trong khóa này
-- Thuật ngữ chuyên ngành được **giữ nguyên tiếng Anh** (ví dụ prompt, token, embedding, RAG), vì bạn sẽ gặp đúng các từ này ở mọi tài liệu và công cụ. Lần đầu xuất hiện, từ đó có giải thích ngắn bằng tiếng Việt.
-- Đầu mỗi bài (từ Tuần 0 trở đi) có mục **Từ khó trong bài** để đọc trước.
-- Chưa hiểu một từ ở giữa bài? Mở [Từ điển](#/glossary); mỗi từ có định nghĩa một hai câu.
+- Thuật ngữ chuyên ngành được **giữ nguyên tiếng Anh** (ví dụ prompt, token, embedding, RAG), vì bạn sẽ gặp đúng các từ này ở mọi tài liệu và công cụ.
+- Toàn bộ thuật ngữ được giải thích ở **một trang riêng**: [Từ điển thuật ngữ](#/glossary). Mỗi từ có từ gốc, nghĩa tiếng Việt dễ hiểu và tuần bắt đầu dùng.
+- Gặp từ lạ giữa bài: mở trang đó (nút "Từ điển" trên thanh menu), gõ từ cần tìm.
 
 ## Mục tiêu năng lực sau khóa
 Khóa này là **một lộ trình duy nhất** đi từ nền tảng (máy học, LLM hoạt động thế nào, dùng AI hằng ngày) đến xây và vận hành ứng dụng LLM, rồi áp dụng có trách nhiệm vào công việc thật. Người không viết code vẫn đi cùng lộ trình: đọc lướt phần code, làm các lab "không cần code" và tập trung vào mô hình tư duy, kiểm chứng, rủi ro, ROI. Có ba tầng năng lực, và mỗi tuần nhắm vào một tầng:

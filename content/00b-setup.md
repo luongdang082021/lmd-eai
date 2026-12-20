@@ -9,13 +9,6 @@ official: no
 - Quản lý bí mật đúng cách: biến môi trường, `.env`, không bao giờ commit key.
 - Dùng Git theo quy trình làm việc nhóm: nhánh, commit nhỏ, pull request.
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Biến môi trường**: Giá trị cài ở máy (ví dụ API key) để code đọc, khỏi viết thẳng trong file code.
-- **Virtual environment (venv)**: Một thư mục Python riêng cho từng dự án, để các thư viện không lẫn vào nhau.
-- **Pin (cố định phiên bản)**: Ghi rõ dùng đúng bản 1.2.3 của thư viện, để hôm nay chạy được thì mai cũng chạy được.
-- **API key**: Mật khẩu để chương trình của bạn gọi dịch vụ. Lộ key là người khác dùng tiền của bạn.
-
 ## Bối cảnh thực tế
 "Chạy được trên máy tôi" là câu tốn thời gian nhất của mọi đội. Dự án không tái lập được sẽ chết khi có người mới vào, khi đổi máy, hoặc khi CI chạy. Với dự án AI còn thêm một rủi ro: **API key lộ trên GitHub bị quét bởi bot trong vài phút** và có thể bị lạm dụng, tốn tiền và vi phạm dữ liệu. Thói quen đúng phải có từ ngày đầu.
 

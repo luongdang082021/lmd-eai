@@ -11,14 +11,6 @@ official: no
 
 Code chạy được: [w0_01_python_basics.py](examples/w0_01_python_basics.py). Đáp án bài tập: [w0_01b_python_solutions.py](examples/w0_01b_python_solutions.py) (tự làm trước khi xem).
 
-## Từ khó trong bài (đọc trước cho đỡ vướng)
-Thuật ngữ giữ nguyên tiếng Anh vì bạn sẽ gặp chúng ở mọi tài liệu. Phần giải thích ngắn dưới đây giúp bạn khỏi phải tra.
-- **Biến**: Cái hộp có tên để cất một giá trị.
-- **Hàm (function)**: Đoạn code có tên, gọi nhiều lần được.
-- **List / dict**: List là danh sách có thứ tự. Dict là bảng tra cứu theo tên (khóa → giá trị).
-- **Exception**: Lỗi xảy ra khi chạy. Có thể bắt bằng try/except để chương trình không sập.
-- **Mutable / immutable**: Mutable (khả biến) là có thể sửa tại chỗ như list. Immutable (bất biến) là không sửa được như chuỗi.
-
 ## Bối cảnh thực tế
 Công việc AI engineer có khoảng 80% là Python "thường": nhận JSON, làm sạch, gọi API, kiểm tra kết quả, ghi log. Ít khi bạn viết thuật toán phức tạp; bạn viết **keo dán đáng tin cậy** giữa các hệ thống. Điều làm bạn chậm không phải cú pháp mà là các lỗi tinh vi về dữ liệu.
 
